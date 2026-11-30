@@ -153,7 +153,7 @@ test("storefront Creator Application localizes every screen in English and Swedi
     assert.match(block, /render 'creator-application-translations'/);
     assert.match(block, /creator_application\.heading_initial' \| t/);
     assert.match(block, /creator_application\.loading_status' \| t/);
-    assert.match(block, /2026-11-30-application-dedupe-v1/);
+    assert.match(block, /2026-11-30-terms-new-tab-v1/);
   }
 });
 
@@ -229,6 +229,8 @@ test("Creator Application links to the managed terms page and blocks unread acce
   assert.match(block, /data-terms-url="\/apps\/customhouse\/creator-terms"/);
   assert.match(script, /data-creator-terms-link/);
   assert.match(script, /target="_blank"/);
+  assert.match(script, /\["click", "auxclick", "contextmenu"\]/);
+  assert.match(script, /termsLink\?\.addEventListener\(eventName, markCreatorTermsOpened\)/);
   assert.match(script, /Please open and read the T&C\./);
   assert.match(script, /termsReadConfirmed/);
   assert.match(settings, /Creator Terms &amp; Conditions/);
