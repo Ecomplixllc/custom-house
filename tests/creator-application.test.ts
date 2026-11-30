@@ -104,6 +104,10 @@ test("storefront Creator Application localizes every screen in English and Swedi
     `${extensionRoot}/assets/creator-application.js`,
     "utf8",
   );
+  const dashboard = readFileSync(
+    `${extensionRoot}/blocks/creator-dashboard.liquid`,
+    "utf8",
+  );
   const blocks = [
     readFileSync(`${extensionRoot}/blocks/creator-application.liquid`, "utf8"),
     readFileSync(`${extensionRoot}/blocks/creator-application-guard.liquid`, "utf8"),
@@ -121,15 +125,19 @@ test("storefront Creator Application localizes every screen in English and Swedi
     swedish.approved_intro,
     "Dela din kreativitet med världen. Bygg din kollektion. Få ersättning för varje försäljning.",
   );
-  assert.equal(swedish.earn_more, "Få ersättning");
+  assert.equal(swedish.creator_presence, "Creatornärvaro");
+  assert.equal(swedish.display_name, "Creator publikt namn");
+  assert.equal(swedish.creator_name, "Creator publikt namn");
+  assert.equal(swedish.earn_more, "Tjäna mer");
   assert.equal(
     swedish.earn_more_text,
-    "Få 20 % ersättning för varje försäljning från din kollektion.",
+    "Få 20 % ersättning på varje försäljning från din kollektion.",
   );
   assert.doesNotMatch(
-    Object.values(swedish).join("\n"),
+    `${Object.values(swedish).join("\n")}\n${dashboard}`,
     /kreatör|provision|tjäna pengar/i,
   );
+  assert.match(dashboard, /<span>Creator publikt namn \*<\/span>/);
   assert.equal(swedish.submit_application, "Skicka in ansökan");
   assert.equal(swedish.under_review, "Ansökan granskas");
   assert.match(catalog, /data-creator-application-translations/);
