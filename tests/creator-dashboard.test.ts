@@ -15,6 +15,7 @@ import {
   configureCreatorPitchPrintLabels,
   createCreatorDraftAutosaveController,
   loadDashboardState,
+  normalizePitchPrintLocale,
   normalizeCreatorSetupEvent,
   normalizePitchPrintSaveEvent,
   pitchPrintSaveFlags,
@@ -150,7 +151,7 @@ test("creator dashboard does not retry authentication failures", async () => {
   assert.equal(requests, 1);
 });
 
-test("creator PitchPrint labels describe the final action as design submission", () => {
+test("creator PitchPrint labels use Swedish by default and preserve explicit English", () => {
   const clientGlobal = {
     langEdits: {
       button_label_cancel: "Keep editing",
@@ -162,11 +163,17 @@ test("creator PitchPrint labels describe the final action as design submission",
 
   assert.deepEqual(clientGlobal.langEdits, {
     button_label_cancel: "Keep editing",
-    submit_tip: "SUBMIT DESIGN",
-    finish_message: "This is how your design will look. Submit it for admin review now?",
-    confirm_design: "Submit Design",
-    confirm: "Submit Design",
+    submit_tip: "SKICKA IN DESIGN",
+    finish_message: "Så här kommer din design att se ut. Vill du skicka in den för granskning nu?",
+    confirm_design: "Skicka in design",
+    confirm: "Skicka in design",
   });
+  configureCreatorPitchPrintLabels(clientGlobal, "en-US");
+  assert.equal(clientGlobal.langEdits.submit_tip, "SUBMIT DESIGN");
+  assert.equal(clientGlobal.langEdits.confirm, "Submit Design");
+  assert.equal(normalizePitchPrintLocale("sv-SE"), "sv");
+  assert.equal(normalizePitchPrintLocale("en_GB"), "en");
+  assert.equal(normalizePitchPrintLocale("de-DE"), "sv");
 });
 
 function cssMediaBlockAfterComment(
@@ -210,6 +217,19 @@ test("logged-out dashboard state", () => {
     state: "LOGGED_OUT",
     message: "Please sign in to access your creator dashboard.",
   });
+});
+
+test("creator dashboard state messages render Swedish without changing state values", () => {
+  assert.deepEqual(resolveDashboardState({ state: "LOGGED_OUT" }, "sv-SE"), {
+    state: "LOGGED_OUT",
+    message: "Logga in för att öppna din Creator Dashboard.",
+  });
+  const approved = resolveDashboardState(
+    { state: "APPROVED", displayName: "Ada" },
+    "sv",
+  );
+  assert.equal(approved.state, "APPROVED");
+  assert.equal(approved.message, "Välkommen, Ada.");
 });
 
 test("creator dashboard matches the mobile and iPad responsive shell", () => {
@@ -446,13 +466,13 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(block, /customhouse-dashboard-skeleton/);
   assert.match(block, /customhouse-dashboard-hero__kicker/);
   assert.doesNotMatch(styles, /\.customhouse-dashboard-hero span:first-child\s*\{[^}]*display: block;/s);
-  assert.match(block, /<details class="customhouse-dashboard-stat" data-stat-icon="money">[\s\S]*Total Sales/);
-  assert.match(block, /View store/);
+  assert.match(block, /<details class="customhouse-dashboard-stat" data-stat-icon="money">[\s\S]*creator_dashboard\.total_sales/);
+  assert.match(block, /creator_dashboard\.view_store/);
   assert.match(block, /open_in_new/);
-  assert.match(block, /Copy link/);
+  assert.match(block, /creator_dashboard\.copy_link/);
   assert.match(block, /content_copy/);
   assert.match(block, /ios_share/);
-  assert.match(block, />\s*<span>Share<\/span>/);
+  assert.match(block, /creator_dashboard\.share/);
   assert.match(block, /data-dashboard-share-store/);
   assert.match(block, /data-dashboard-share-menu/);
   assert.match(styles, /\.customhouse-store-card__heading\s*\{[^}]*grid-template-columns: 64px minmax\(0, 1fr\);[^}]*align-items: center;/s);
@@ -462,7 +482,7 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(styles, /\.customhouse-store-card__actions span:not\(\.material-symbols-outlined\)\s*\{[^}]*display: inline-flex;[^}]*align-items: center;[^}]*color: inherit;[^}]*font-size: \.72rem;[^}]*line-height: 1\.1;/s);
   assert.match(script, /bindStoreCopy\(root, storeCopyUrl, profile\.querySelector\("\[data-dashboard-copy-store-message\]"\)\)/);
   assert.match(block, /Remove photo/);
-  assert.match(block, /aria-label="Loading creator dashboard"/);
+  assert.match(block, /aria-label="\{\{ 'creator_dashboard\.loading' \| t \| escape \}\}"/);
   assert.doesNotMatch(block, />Loading\.\.\.<\/p>/);
   assert.match(block, /class="customhouse-dashboard-tabs-rail" data-dashboard-tabs-rail/);
   assert.match(block, /data-dashboard-tabs-rail[\s\S]*data-dashboard-tab-panel="overview"[\s\S]*data-dashboard-tab-panel="add-product"[\s\S]*data-dashboard-tab-panel="my-products"[\s\S]*data-dashboard-tab-panel="sales"[\s\S]*data-dashboard-tab-panel="account"/);
@@ -506,7 +526,7 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.doesNotMatch(block, /lXteLY/);
   assert.match(block, /Material\+Symbols\+Outlined/);
   assert.match(block, /material-symbols-outlined notranslate" translate="no"/);
-  assert.match(block, /customhouse-logout-icon" translate="no" aria-hidden="true">logout<\/span>Logout/);
+  assert.match(block, /customhouse-logout-icon" translate="no" aria-hidden="true">logout<\/span>\{\{ 'creator_dashboard\.logout' \| t \}\}/);
   assert.match(block, />edit<\/span>/);
   assert.match(block, /← Back to Account/);
   assert.match(block, /customhouse-profile-editor-layout/);
@@ -676,10 +696,10 @@ test("creator dashboard submits final designs and confirms refreshed My Products
   assert.match(script, /openSubmitFeedbackModal\(root, \{ success: true \}\)/);
   assert.match(script, /openSubmitFeedbackModal\(root, \{ success: false, message \}\)/);
   assert.match(script, /if \(!hasFinalSubmitIntent\(product, token\)\) \{[\s\S]*handlePitchPrintDraftSessionSaved[\s\S]*return;/s);
-  assert.match(script, /configureCreatorPitchPrintLabels\(window\.PPCLIENT\)/);
-  assert.match(script, /submit_tip: "SUBMIT DESIGN"/);
-  assert.match(script, /confirm_design: "Submit Design"/);
-  assert.match(script, /confirm: "Submit Design"/);
+  assert.match(script, /configureCreatorPitchPrintLabels\(window\.PPCLIENT, document\.documentElement\.lang\)/);
+  assert.match(script, /submit_tip: language === "en" \? "SUBMIT DESIGN" : "SKICKA IN DESIGN"/);
+  assert.match(script, /confirm_design: language === "en" \? "Submit Design" : "Skicka in design"/);
+  assert.match(script, /confirm: language === "en" \? "Submit Design" : "Skicka in design"/);
   assert.match(script, /data-dashboard-review-edit/);
   assert.match(script, /data-dashboard-review-draft/);
   assert.match(script, /data-dashboard-review-submit/);
@@ -2309,6 +2329,24 @@ test("PitchPrint client options expose the persisted method and color at every s
     },
     customHouseConfig,
   });
+
+  assert.equal(options.langCode, "sv");
+  assert.equal(
+    creatorPitchPrintClientOptions({
+      apiKey: "public-key",
+      designId: "pp-design",
+      mode: "new",
+      locale: "en-US",
+      identity: { userId: "creator-one" },
+      product: {
+        id: "creator-product-one",
+        shopifyProductId: "gid://shopify/Product/1",
+        baseProductTitle: "T-shirt",
+      },
+      customHouseConfig,
+    }).langCode,
+    "en",
+  );
 
   for (const boundary of [options, options.product, options.userData]) {
     assert.equal(boundary.productionMethod, "EMBROIDERY");

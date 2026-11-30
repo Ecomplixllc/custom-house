@@ -4,6 +4,7 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 
 import { authenticate } from "../shopify.server";
+import { useLocalization } from "../localization";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
@@ -14,22 +15,24 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
+  const { locale, t } = useLocalization();
+  const localizedHref = (path: string) => `${path}?locale=${locale}`;
 
   return (
     <AppProvider embedded apiKey={apiKey}>
       <s-app-nav>
-        <s-link href="/app">Dashboard</s-link>
-        <s-link href="/app/creators">Creators</s-link>
-        <s-link href="/app/creator-content">Creator Content</s-link>
-        <s-link href="/app/referrals">Referrals</s-link>
-        <s-link href="/app/products">Products</s-link>
-        <s-link href="/app/creator-products">Creator Products</s-link>
-        <s-link href="/app/creator-products/compatibility">
-          Compatibility / Legacy Repair
+        <s-link href={localizedHref("/app")}>{t("admin.nav.dashboard")}</s-link>
+        <s-link href={localizedHref("/app/creators")}>{t("admin.nav.creators")}</s-link>
+        <s-link href={localizedHref("/app/creator-content")}>{t("admin.nav.creatorContent")}</s-link>
+        <s-link href={localizedHref("/app/referrals")}>{t("admin.nav.referrals")}</s-link>
+        <s-link href={localizedHref("/app/products")}>{t("admin.nav.products")}</s-link>
+        <s-link href={localizedHref("/app/creator-products")}>{t("admin.nav.creatorProducts")}</s-link>
+        <s-link href={localizedHref("/app/creator-products/compatibility")}>
+          {t("admin.nav.compatibility")}
         </s-link>
-        <s-link href="/app/creator-orders">Creator Orders</s-link>
-        <s-link href="/app/payouts">Payouts</s-link>
-        <s-link href="/app/settings">Settings</s-link>
+        <s-link href={localizedHref("/app/creator-orders")}>{t("admin.nav.creatorOrders")}</s-link>
+        <s-link href={localizedHref("/app/payouts")}>{t("admin.nav.payouts")}</s-link>
+        <s-link href={localizedHref("/app/settings")}>{t("admin.nav.settings")}</s-link>
       </s-app-nav>
       <Outlet />
     </AppProvider>

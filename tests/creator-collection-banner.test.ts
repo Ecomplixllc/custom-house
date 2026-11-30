@@ -528,8 +528,8 @@ test("creator dashboard renders compact collection banner management UI", () => 
   assert.match(block, /name="bannerImage"/);
   assert.match(block, /name="bannerTitle"/);
   assert.match(block, /name="bannerSubtitle"/);
-  assert.match(block, /No collection banner yet/);
-  assert.match(block, /Recommended 1920 x 600 px/);
+  assert.match(block, /'creator_dashboard\.no_banner' \| t/);
+  assert.match(block, /'creator_dashboard\.recommended_banner' \| t/);
   assert.match(block, /data-dashboard-banner-selected/);
   assert.match(block, /data-dashboard-banner-updated/);
   assert.match(block, /data-dashboard-banner-remove/);
@@ -650,7 +650,7 @@ test("public hero subtitle uses banner subtitle and falls back to existing tagli
   });
 
   assert.match(withSubtitle, /<p>Explore my latest custom designs\.<\/p>/);
-  assert.match(withoutSubtitle, /<p>Explore every piece from Ari\. Unique creator designs, ready to purchase\.<\/p>/);
+  assert.match(withoutSubtitle, /<p>Utforska alla produkter från Ari\. Unika Creator-designer, redo att köpas\.<\/p>/);
 });
 
 test("public social links render safe supported URLs and hide missing values", async () => {
@@ -735,7 +735,7 @@ test("public creator collection products still render with hero changes", async 
   assert.match(markup, /customhouse-public-grid/);
   assert.match(markup, /Creator Hoodie/);
   assert.match(markup, /Premium Hoodie/);
-  assert.match(markup, /View Product/);
+  assert.match(markup, /Spana in/);
 });
 
 test("admin creator list and detail expose read-only collection banner status", () => {

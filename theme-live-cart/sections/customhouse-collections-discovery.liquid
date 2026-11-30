@@ -19,41 +19,41 @@
     endfor
   endif
 
-  assign hero_usp_titles = 'Premium quality||Your design||Worldwide shipping' | split: '||'
-  assign hero_usp_descriptions = 'Built to last||Print, embroidery or patch||Fast and reliable' | split: '||'
-  assign filter_toggle_label = 'Filters'
+  assign hero_usp_titles = 'Premiumkvalitet||Din design||Leverans över hela världen' | split: '||'
+  assign hero_usp_descriptions = 'Byggd för att hålla||Tryck, brodyr eller patch||Snabbt och pålitligt' | split: '||'
+  assign filter_toggle_label = 'Filter'
   assign filter_keys = 'category,fit,brand,color,method' | split: ','
-  assign filter_labels = 'Category,Fit,Brand,Color,Print method' | split: ','
-  assign filter_all_label = 'All'
-  assign filter_price_label = 'Price'
-  assign sort_label = 'Sort by'
-  assign sort_options = 'Most relevant||Newest||Price low to high||Price high to low' | split: '||'
-  assign product_layout_label = 'Product layout'
-  assign grid_view_label = 'Grid view'
-  assign list_view_label = 'List view'
-  assign view_product_label = 'View product'
-  assign no_options_label = 'No options available'
-  assign empty_results_label = 'No base products match these filters.'
-  assign min_price_label = 'Min price'
-  assign max_price_label = 'Max price'
+  assign filter_labels = 'Kategori,Passform,Varumärke,Färg,Tryckmetod' | split: ','
+  assign filter_all_label = 'Alla'
+  assign filter_price_label = 'Pris'
+  assign sort_label = 'Sortera efter'
+  assign sort_options = 'Mest relevant||Nyast||Pris: lägst till högst||Pris: högst till lägst' | split: '||'
+  assign product_layout_label = 'Produktlayout'
+  assign grid_view_label = 'Rutnätsvy'
+  assign list_view_label = 'Listvy'
+  assign view_product_label = 'Spana in'
+  assign no_options_label = 'Inga alternativ tillgängliga'
+  assign empty_results_label = 'Inga basprodukter matchar dessa filter.'
+  assign min_price_label = 'Lägsta pris'
+  assign max_price_label = 'Högsta pris'
 
-  if request.locale.iso_code == 'sv'
-    assign hero_usp_titles = 'Premiumkvalitet||Din design||Leverans över hela världen' | split: '||'
-    assign hero_usp_descriptions = 'Byggd för att hålla||Tryck, brodyr eller patch||Snabbt och pålitligt' | split: '||'
-    assign filter_toggle_label = 'Filter'
-    assign filter_labels = 'Kategori,Passform,Varumärke,Färg,Tryckmetod' | split: ','
-    assign filter_all_label = 'Alla'
-    assign filter_price_label = 'Pris'
-    assign sort_label = 'Sortera efter'
-    assign sort_options = 'Mest relevant||Nyast||Pris: lägst till högst||Pris: högst till lägst' | split: '||'
-    assign product_layout_label = 'Produktlayout'
-    assign grid_view_label = 'Rutnätsvy'
-    assign list_view_label = 'Listvy'
-    assign view_product_label = 'Spana in'
-    assign no_options_label = 'Inga alternativ tillgängliga'
-    assign empty_results_label = 'Inga basprodukter matchar dessa filter.'
-    assign min_price_label = 'Lägsta pris'
-    assign max_price_label = 'Högsta pris'
+  if request.locale.iso_code == 'en'
+    assign hero_usp_titles = 'Premium quality||Your design||Worldwide shipping' | split: '||'
+    assign hero_usp_descriptions = 'Built to last||Print, embroidery or patch||Fast and reliable' | split: '||'
+    assign filter_toggle_label = 'Filters'
+    assign filter_labels = 'Category,Fit,Brand,Color,Print method' | split: ','
+    assign filter_all_label = 'All'
+    assign filter_price_label = 'Price'
+    assign sort_label = 'Sort by'
+    assign sort_options = 'Most relevant||Newest||Price low to high||Price high to low' | split: '||'
+    assign product_layout_label = 'Product layout'
+    assign grid_view_label = 'Grid view'
+    assign list_view_label = 'List view'
+    assign view_product_label = 'View product'
+    assign no_options_label = 'No options available'
+    assign empty_results_label = 'No base products match these filters.'
+    assign min_price_label = 'Min price'
+    assign max_price_label = 'Max price'
   endif
 %}
 
@@ -71,8 +71,8 @@
   data-chd-max-price-label="{{ max_price_label | escape }}"
 >
   <div class="chd-container">
-    <nav class="chd-breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">›</span><span>Collections</span><span aria-hidden="true">›</span><strong>Base products</strong>
+    <nav class="chd-breadcrumb" aria-label="{{ 'customhouse.breadcrumb' | t | escape }}">
+      <a href="{{ routes.root_url }}">{{ 'customhouse.home' | t }}</a><span aria-hidden="true">›</span><span>{{ 'customhouse.collections' | t }}</span><span aria-hidden="true">›</span><strong>{{ 'customhouse.base_products' | t }}</strong>
     </nav>
 
     <header class="chd-hero">
@@ -98,17 +98,17 @@
       </div>
     </header>
 
-    <nav class="chd-categories" aria-label="Product categories" role="tablist">
+    <nav class="chd-categories" aria-label="{{ 'customhouse.product_categories' | t | escape }}" role="tablist">
       <div class="chd-categories__track">
         {% liquid
           assign default_category_handles = 't-shirts,hoodies,pants,caps,accessories' | split: ','
           assign default_category_labels_english = 'T-SHIRTS,HOODIES,PANTS,CAPS,ACCESSORIES' | split: ','
           assign default_category_descriptions_english = 'Everyday premium tees||Heavyweight layers||Built for movement||Finish the look||Details that stand out' | split: '||'
-          assign category_labels = default_category_labels_english
-          assign category_descriptions = 'Design your t-shirt||Design your hoodie||Joggers, sweatpants & more||Design your cap||Stickers, bags & more' | split: '||'
-          if request.locale.iso_code == 'sv'
-            assign category_labels = 'T-SHIRTAR,HOODIES,BYXOR,KEPSAR,ACCESSOARER' | split: ','
-            assign category_descriptions = 'Designa din t-shirt||Designa din hoodie||Joggingbyxor, mjukisbyxor och mer||Designa din keps||Klistermärken, väskor och mer' | split: '||'
+          assign category_labels = 'T-SHIRTAR,HOODIES,BYXOR,KEPSAR,ACCESSOARER' | split: ','
+          assign category_descriptions = 'Designa din t-shirt||Designa din hoodie||Joggingbyxor, mjukisbyxor och mer||Designa din keps||Klistermärken, väskor och mer' | split: '||'
+          if request.locale.iso_code == 'en'
+            assign category_labels = default_category_labels_english
+            assign category_descriptions = 'Design your t-shirt||Design your hoodie||Joggers, sweatpants & more||Design your cap||Stickers, bags & more' | split: '||'
           endif
         %}
         {% for category_handle in default_category_handles %}
@@ -243,7 +243,7 @@
                   <h2><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
                   <strong class="chd-product-card__price">{{ product.price_min | money }}{% if product.price_varies %}+{% endif %}</strong>
                   <div class="chd-product-card__actions">
-                    {% if pitchprint_enabled == true %}<a class="chd-button chd-button--customize" href="{{ product.url }}?open_customizer=1"><span aria-hidden="true">✎</span> Customize</a>{% endif %}
+                    {% if pitchprint_enabled == true %}<a class="chd-button chd-button--customize" href="{{ product.url }}?open_customizer=1"><span aria-hidden="true">✎</span> {{ 'customhouse.customize' | t }}</a>{% endif %}
                     <a class="chd-button chd-button--view" href="{{ product.url }}">{{ view_product_label | escape }} <span aria-hidden="true">→</span></a>
                   </div>
                 </div>
@@ -265,7 +265,7 @@
       <svg class="chd-cta__crown" viewBox="0 0 90 70" aria-hidden="true"><path d="M8 56 2 22l24 18L45 7l19 33 24-18-7 34H8Zm0 9h73"/></svg>
       <h2>{{ section.settings.cta_heading | escape }}</h2>
       <p>{{ section.settings.cta_copy | escape }}</p>
-      <a class="chd-button chd-button--cta" href="{{ section.settings.design_studio_url | default: '/pages/design-studio' | escape }}">Start designing <span aria-hidden="true">→</span></a>
+      <a class="chd-button chd-button--cta" href="{{ section.settings.design_studio_url | default: '/pages/design-studio' | escape }}">{{ 'customhouse.start_designing' | t }} <span aria-hidden="true">→</span></a>
     </aside>
 
   </div>

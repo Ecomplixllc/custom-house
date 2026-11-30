@@ -12,6 +12,13 @@ const MESSAGES = {
   publicContract: "This customized product needs to be added again before checkout.",
 } as const;
 
+const SWEDISH_MESSAGES = {
+  nonReturn:
+    "Bekräfta att du förstår att den här anpassade produkten inte kan returneras.",
+  terms: "Godkänn villkoren innan du fortsätter.",
+  fee: "Produktionsavgiften för den här Creator-produkten saknas eller är ogiltig. Ta bort produkten och lägg till den igen.",
+} as const;
+
 type Contract = {
   version: number;
   creatorProductId: string;
@@ -258,8 +265,11 @@ function publicFeeLine({
   };
 }
 
-function errors(lines: Line[]): ValidationError[] {
-  const result = cartValidationsGenerateRun({ cart: { lines } } as never);
+function errors(lines: Line[], language = "EN"): ValidationError[] {
+  const result = cartValidationsGenerateRun({
+    localization: { language: { isoCode: language } },
+    cart: { lines },
+  } as never);
   return result.operations[0]?.validationAdd.errors ?? [];
 }
 
@@ -325,6 +335,20 @@ describe("CustomHouse Creator cart validation", () => {
   test("requires Terms acceptance on each Creator line", () => {
     expect(errors([creatorLine({ terms: null }), feeLine()])).toContainEqual({
       message: MESSAGES.terms,
+      target: "$.cart",
+    });
+  });
+
+  test("uses Swedish checkout validation messages for Swedish and unknown locales", () => {
+    expect(errors([creatorLine({ nonReturn: null, terms: null })], "SV")).toEqual(
+      expect.arrayContaining([
+        { message: SWEDISH_MESSAGES.nonReturn, target: "$.cart" },
+        { message: SWEDISH_MESSAGES.terms, target: "$.cart" },
+        { message: SWEDISH_MESSAGES.fee, target: "$.cart" },
+      ]),
+    );
+    expect(errors([creatorLine({ terms: null })], "DE")).toContainEqual({
+      message: SWEDISH_MESSAGES.terms,
       target: "$.cart",
     });
   });

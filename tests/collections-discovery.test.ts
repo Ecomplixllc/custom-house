@@ -67,7 +67,7 @@ test("Collections discovery renders eligible products from every configured cate
 test("Collections discovery renders Swedish category copy while preserving custom block overrides", () => {
   const section = readFileSync("theme-live-cart/sections/customhouse-collections-discovery.liquid", "utf8");
 
-  assert.match(section, /request\.locale\.iso_code == 'sv'/);
+  assert.match(section, /request\.locale\.iso_code == 'en'/);
   assert.match(section, /T-SHIRTAR,HOODIES,BYXOR,KEPSAR,ACCESSOARER/);
   assert.match(section, /Designa din t-shirt\|\|Designa din hoodie/);
   assert.match(section, /Joggingbyxor, mjukisbyxor och mer/);

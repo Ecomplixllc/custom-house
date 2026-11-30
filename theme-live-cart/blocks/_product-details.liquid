@@ -206,7 +206,7 @@
                   </button>
                 {%- endfor -%}
               {%- else -%}
-                <button class="marked-product-actions__pill is-active" type="button" aria-pressed="true">One Size</button>
+                <button class="marked-product-actions__pill is-active" type="button" aria-pressed="true">{{ 'customhouse.one_size' | t }}</button>
               {%- endif -%}
             </div>
           </div>
@@ -224,9 +224,9 @@
         >
 
         <div class="marked-product-actions__block marked-product-actions__block--quantity">
-          <label class="marked-product-actions__label" for="Quantity-{{ section.id }}">Quantity:</label>
+          <label class="marked-product-actions__label" for="Quantity-{{ section.id }}">{{ 'customhouse.quantity' | t }}:</label>
           <div class="marked-product-actions__quantity">
-            <button class="marked-product-actions__qty-button" type="button" data-quantity-minus aria-label="Decrease quantity">&minus;</button>
+            <button class="marked-product-actions__qty-button" type="button" data-quantity-minus aria-label="{{ 'customhouse.decrease_quantity' | t | escape }}">&minus;</button>
             <input
               id="Quantity-{{ section.id }}"
               class="marked-product-actions__qty-input"
@@ -236,7 +236,7 @@
               min="1"
               inputmode="numeric"
             >
-            <button class="marked-product-actions__qty-button" type="button" data-quantity-plus aria-label="Increase quantity">+</button>
+            <button class="marked-product-actions__qty-button" type="button" data-quantity-plus aria-label="{{ 'customhouse.increase_quantity' | t | escape }}">+</button>
           </div>
         </div>
 
@@ -941,6 +941,12 @@
 <script>
   (function () {
     const productInfo = document.getElementById('ProductInformation-{{ section.id }}');
+    const localizedText = {
+      customizeFirst: {{ 'customhouse.customize_first' | t | json }},
+      variantAddRejected: {{ 'customhouse.variant_add_rejected' | t | json }},
+      addedRedirecting: {{ 'customhouse.added_redirecting' | t | json }},
+      variantAddError: {{ 'customhouse.variant_add_error' | t | json }}
+    };
 
     if (!productInfo || productInfo.dataset.markedProductReady === 'true') return;
 
@@ -1004,7 +1010,7 @@
       const trigger = productRoot && productRoot.querySelector('[data-pitchprint-customize-trigger]');
 
       if (!trigger) {
-        setCartStatus('Please use Customize before adding this product to the cart.', true);
+        setCartStatus(localizedText.customizeFirst, true);
         return;
       }
 
@@ -1215,11 +1221,11 @@
           throw new Error(
             payload.description ||
             payload.message ||
-            'Shopify did not allow this variant to be added.'
+            localizedText.variantAddRejected
           );
         }
 
-        setCartStatus('Added to cart. Redirecting…', false);
+        setCartStatus(localizedText.addedRedirecting, false);
         redirectToCart();
       } catch (error) {
         const errorMessage = error && error.message ? error.message : '';
@@ -1228,13 +1234,13 @@
           errorMessage.toLowerCase().includes('cart');
 
         if (isPostAddThemeCartError || await cartContainsVariant(variantId)) {
-          setCartStatus('Added to cart. Redirecting…', false);
+          setCartStatus(localizedText.addedRedirecting, false);
           redirectToCart();
           return;
         }
 
         setCartStatus(
-          errorMessage || 'This variant could not be added. Check Shopify overselling and market availability.',
+          errorMessage || localizedText.variantAddError,
           true
         );
         updatePurchaseState(getCurrentVariant(productActions));

@@ -21,6 +21,7 @@ import {
   DEFAULT_CREATOR_TERMS_BODY,
   DEFAULT_CREATOR_TERMS_TITLE,
 } from "./creator-terms.ts";
+import { localeFromRequest, type AppLocale } from "./localization.ts";
 
 const SAFE_HEADERS = {
   "Cache-Control": "no-store",
@@ -69,6 +70,27 @@ function failure(code: string, message: string, status: number): Response {
     { ok: false, success: false, error: { code, message } },
     { status, headers: SAFE_HEADERS },
   );
+}
+
+function localizedProxyMessage(
+  locale: AppLocale,
+  code: string,
+  fallback: string,
+) {
+  if (locale === "en") return fallback;
+  const messages: Record<string, string> = {
+    METHOD_NOT_ALLOWED: "Den här begäran stöds inte.",
+    MISSING_PROXY_SIGNATURE: "Begäran från butiken kunde inte verifieras.",
+    INVALID_PROXY_SIGNATURE: "Begäran från butiken kunde inte verifieras.",
+    PROXY_AUTHENTICATION_UNAVAILABLE: "Begäran från butiken kunde inte verifieras just nu.",
+    SHOP_NOT_INSTALLED: "Marketplace-appen är inte tillgänglig just nu.",
+    UNSUPPORTED_MEDIA_TYPE: "Skicka begäran som JSON.",
+    INVALID_JSON: "Begäran innehåller inte giltig JSON.",
+    DESIGN_CART_NOT_READY: "Det går inte att köpa den här Creator-designen ännu.",
+    PROXY_ROUTE_NOT_FOUND: "Sidan kunde inte hittas.",
+    INTERNAL_ERROR: "Begäran kunde inte slutföras. Försök igen.",
+  };
+  return messages[code] || fallback;
 }
 
 function html(body: string, status = 200): Response {
@@ -154,15 +176,253 @@ function formatMinorAmount(amountMinor: bigint, currencyCode: string) {
   return formatMinorMoney(amountMinor, currencyCode);
 }
 
-function methodLabel(method: string) {
-  if (method === "EMBROIDERY") return "Embroidery";
-  if (method === "DTF") return "DTF printing";
-  if (method === "DTG") return "DTG printing";
+function methodLabel(method: string, locale: AppLocale = "sv") {
+  if (method === "EMBROIDERY") return locale === "en" ? "Embroidery" : "Brodyr";
+  if (method === "DTF") return locale === "en" ? "DTF printing" : "DTF-tryck";
+  if (method === "DTG") return locale === "en" ? "DTG printing" : "DTG-tryck";
   return method;
+}
+
+function storefrontCopy(locale: AppLocale) {
+  return locale === "en"
+    ? {
+        viewProduct: "View Product",
+        noProducts: "No published products yet",
+        collectionPreparing: "This creator collection is getting ready.",
+        collectionSummary: "Collection summary",
+        product: "Product",
+        products: "Products",
+        creator: "Creator",
+        shareCollection: "Share my collection",
+        copyLink: "Copy link",
+        oneSize: "One size",
+        size: "Size",
+        sizeOptions: "Size options",
+        color: "Color",
+        printingMethod: "Printing method",
+        designedPlacements: "Designed placements",
+        unavailable: "Unavailable",
+        quantity: "Quantity",
+        decreaseQuantity: "Decrease quantity",
+        increaseQuantity: "Increase quantity",
+        addToCart: "Add to Cart",
+        lockedArtwork: "Creator artwork is locked for purchase.",
+        madeToOrder: "This customized Creator product is made to order and cannot be returned.",
+        nonReturn: "I understand that this is a customized / made-to-order product and cannot be returned.",
+        acceptTermsStart: "I accept the",
+        terms: "Terms & Conditions",
+        moreFrom: "More from",
+        previousProducts: "Previous creator products",
+        nextProducts: "Next creator products",
+        productionTime: "Production Time",
+        productionTimeValue: "3-5 Business Days",
+        shippingTime: "Shipping Time",
+        shippingTimeValue: "3-7 Business Days",
+        madeToOrderTitle: "Made to Order",
+        madeToOrderValue: "Customized creator item",
+        orderPromises: "Order promises",
+        verifiedCreator: "Verified creator",
+        by: "by",
+        preparing: "Preparing design...",
+        adding: "Adding to cart...",
+        added: "Added to cart",
+        selectOption: "Please select an available option.",
+        optionUnavailable: "This option is currently unavailable.",
+        designUnavailable: "This design is temporarily unavailable.",
+        connectionProblem: "Connection problem. Please try again.",
+        itemUnavailable: "This item is temporarily unavailable.",
+      }
+    : {
+        viewProduct: "Spana in",
+        noProducts: "Inga publicerade produkter ännu",
+        collectionPreparing: "Den här Creator-kollektionen förbereds.",
+        collectionSummary: "Sammanfattning av kollektionen",
+        product: "Produkt",
+        products: "Produkter",
+        creator: "Creator",
+        shareCollection: "Dela min kollektion",
+        copyLink: "Kopiera länk",
+        oneSize: "En storlek",
+        size: "Storlek",
+        sizeOptions: "Storleksalternativ",
+        color: "Färg",
+        printingMethod: "Tryckmetod",
+        designedPlacements: "Designplaceringar",
+        unavailable: "Inte tillgänglig",
+        quantity: "Antal",
+        decreaseQuantity: "Minska antal",
+        increaseQuantity: "Öka antal",
+        addToCart: "Lägg i varukorgen",
+        lockedArtwork: "Creator-designen är låst och redo att köpas.",
+        madeToOrder: "Den här anpassade Creator-produkten tillverkas på beställning och kan inte returneras.",
+        nonReturn: "Jag förstår att detta är en anpassad produkt som tillverkas på beställning och inte kan returneras.",
+        acceptTermsStart: "Jag godkänner",
+        terms: "villkoren",
+        moreFrom: "Mer från",
+        previousProducts: "Föregående Creator-produkter",
+        nextProducts: "Nästa Creator-produkter",
+        productionTime: "Produktionstid",
+        productionTimeValue: "3–5 arbetsdagar",
+        shippingTime: "Leveranstid",
+        shippingTimeValue: "3–7 arbetsdagar",
+        madeToOrderTitle: "Tillverkas på beställning",
+        madeToOrderValue: "Anpassad Creator-produkt",
+        orderPromises: "Beställningsinformation",
+        verifiedCreator: "Verifierad Creator",
+        by: "av",
+        preparing: "Förbereder designen...",
+        adding: "Lägger i varukorgen...",
+        added: "Tillagd i varukorgen",
+        selectOption: "Välj ett tillgängligt alternativ.",
+        optionUnavailable: "Det här alternativet är inte tillgängligt just nu.",
+        designUnavailable: "Designen är tillfälligt otillgänglig.",
+        connectionProblem: "Anslutningsproblem. Försök igen.",
+        itemUnavailable: "Produkten är tillfälligt otillgänglig.",
+      };
+}
+
+function creatorContentCopy(locale: AppLocale) {
+  return locale === "en"
+    ? {
+        all: "All",
+        viewCreator: "View Creator",
+        featuredEmpty: "Featured Creators will appear here when selected by Custom House.",
+        searchWithin: "Search",
+        searchOptions: "Search options for",
+        noMatchingOptions: "No matching options.",
+        previousOptions: "Previous options for",
+        nextOptions: "Next options for",
+        productType: "Product type",
+        tag: "Tag",
+        size: "Size",
+        color: "Color",
+        availability: "Availability",
+        inStock: "In stock",
+        soldOut: "Sold out",
+        price: "Price",
+        min: "Min",
+        max: "Max",
+        buyProduct: "View product",
+        breadcrumbs: "Breadcrumbs",
+        home: "Home",
+        collections: "Collections",
+        fromCommunity: "FROM OUR COMMUNITY",
+        heroDescription: "Explore our Creator Community and discover unique designs from Creators around the world.",
+        benefits: "Creator Community benefits",
+        moreThanMerch: "MORE THAN MERCH.",
+        moreThanMerchText: "Creativity, passion and your personality.",
+        discoverCreators: "DISCOVER CREATORS",
+        discoverCreatorsText: "Explore Creators and new designs",
+        limitedDrops: "LIMITED DROPS",
+        limitedDropsText: "Unique releases and collaborations",
+        fastShipping: "FAST SHIPPING",
+        fastShippingText: "Full tracking for your package.",
+        searchProducts: "Search Creators, collections, designs or tags",
+        interests: "Creator interests",
+        discoverCommunity: "DISCOVER OUR COMMUNITY",
+        featuredCreators: "Featured Creators",
+        previousFeatured: "Previous featured Creators",
+        nextFeatured: "Next featured Creators",
+        filter: "FILTER",
+        products: "PRODUCTS",
+        sortProducts: "Sort products",
+        newest: "Newest",
+        priceLowHigh: "Price: low to high",
+        priceHighLow: "Price: high to low",
+        productFilters: "Product filters",
+        clearAll: "CLEAR ALL",
+        closeFilters: "Close filters",
+        noProducts: "No published Creator products match these filters.",
+        productPages: "Product pages",
+        previous: "PREVIOUS",
+        next: "NEXT",
+        page: "PAGE",
+        of: "OF",
+        incompleteCatalog: "INCOMPLETE CATALOG",
+        loadingProducts: "LOADING PRODUCTS…",
+        moreUnavailable: "MORE PRODUCTS ARE UNAVAILABLE",
+      }
+    : {
+        all: "Alla",
+        viewCreator: "Visa Creator",
+        featuredEmpty: "Utvalda Creators visas här när de markeras av Custom House.",
+        searchWithin: "Sök bland",
+        searchOptions: "Sök bland alternativen för",
+        noMatchingOptions: "Inga matchande alternativ.",
+        previousOptions: "Föregående alternativ för",
+        nextOptions: "Nästa alternativ för",
+        productType: "Produkttyp",
+        tag: "Tagg",
+        size: "Storlek",
+        color: "Färg",
+        availability: "Tillgänglighet",
+        inStock: "I lager",
+        soldOut: "Slutsåld",
+        price: "Pris",
+        min: "Min",
+        max: "Max",
+        buyProduct: "KÖP PRODUKT",
+        breadcrumbs: "Brödsmulor",
+        home: "Hem",
+        collections: "Kollektioner",
+        fromCommunity: "FRÅN VÅRT COMMUNITY",
+        heroDescription: "Utforska vårt creatorcommunity och hitta unika designs från Creators runt om i världen.",
+        benefits: "Fördelar med Creator Community",
+        moreThanMerch: "MER ÄN BARA MERCH.",
+        moreThanMerchText: "Kreativitet, passion och din personlighet.",
+        discoverCreators: "UPPTÄCK CREATORS",
+        discoverCreatorsText: "Utforska Creators och nya designs",
+        limitedDrops: "BEGRÄNSADE DROPS",
+        limitedDropsText: "Unika releaser och samarbeten",
+        fastShipping: "SNABBA LEVERANSER",
+        fastShippingText: "Full spårbarhet på ditt paket.",
+        searchProducts: "Sök efter Creators, kollektioner, designs eller taggar",
+        interests: "Creator-intressen",
+        discoverCommunity: "UPPTÄCK VÅRT COMMUNITY",
+        featuredCreators: "Utvalda Creators",
+        previousFeatured: "Föregående utvalda Creators",
+        nextFeatured: "Nästa utvalda Creators",
+        filter: "FILTER",
+        products: "PRODUKTER",
+        sortProducts: "Sortera produkter",
+        newest: "Nyast",
+        priceLowHigh: "Pris: lägst till högst",
+        priceHighLow: "Pris: högst till lägst",
+        productFilters: "Produktfilter",
+        clearAll: "RENSA ALLA",
+        closeFilters: "Stäng filter",
+        noProducts: "Inga publicerade Creator-produkter matchar dessa filter.",
+        productPages: "Produktsidor",
+        previous: "FÖREGÅENDE",
+        next: "NÄSTA",
+        page: "SIDA",
+        of: "AV",
+        incompleteCatalog: "OFULLSTÄNDIG KATALOG",
+        loadingProducts: "LADDAR PRODUKTER…",
+        moreUnavailable: "FLER PRODUKTER ÄR INTE TILLGÄNGLIGA",
+      };
 }
 
 function jsonAttr(value: unknown) {
   return escapeHtml(JSON.stringify(value));
+}
+
+function scriptJson(value: unknown) {
+  return JSON.stringify(value)
+    .replaceAll("<", "\\u003c")
+    .replaceAll(">", "\\u003e")
+    .replaceAll("&", "\\u0026")
+    .replaceAll("\u2028", "\\u2028")
+    .replaceAll("\u2029", "\\u2029");
+}
+
+function urlWithLocale(value: string, locale: AppLocale) {
+  if (!value || value === "#") return value;
+  const url = new URL(value, "https://customhouse.local");
+  url.searchParams.set("locale", locale);
+  return value.startsWith("http")
+    ? url.toString()
+    : `${url.pathname}${url.search}${url.hash}`;
 }
 
 export function collectionShareTargets(
@@ -602,7 +862,7 @@ function publicCss() {
 export function creatorTermsHtml(input: {
   title: string;
   body: string;
-}) {
+}, locale: AppLocale = "sv") {
   const paragraphs = String(input.body || "")
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
@@ -610,12 +870,12 @@ export function creatorTermsHtml(input: {
     .map((paragraph) => `<p>${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`)
     .join("");
   return `<!doctype html>
-    <html lang="en">
+    <html lang="${locale}">
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>${escapeHtml(input.title)} | Custom House</title>
-        <meta name="description" content="Creator Terms &amp; Conditions for Custom House applicants.">
+        <meta name="description" content="${locale === "en" ? "Creator Terms &amp; Conditions for Custom House applicants." : "Villkor för dig som ansöker om att bli Creator hos Custom House."}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
@@ -633,7 +893,7 @@ export function creatorTermsHtml(input: {
       <body data-customhouse>
         <main class="customhouse-terms-page" data-customhouse>
           <article class="customhouse-terms-card">
-            <small>Creator application</small>
+            <small>${locale === "en" ? "Creator application" : "Creator-ansökan"}</small>
             <h1>${escapeHtml(input.title)}</h1>
             <div class="customhouse-terms-content">${paragraphs}</div>
           </article>
@@ -669,12 +929,14 @@ export function creatorContentPaginationModel(
 
 export function creatorContentHtml(
   input: Awaited<ReturnType<typeof loadPublicCreatorContent>>,
-  options: { assetOrigin?: string } = {},
+  options: { assetOrigin?: string; locale?: AppLocale } = {},
 ) {
+  const locale = options.locale || "sv";
+  const copy = creatorContentCopy(locale);
   const assetOrigin = String(options.assetOrigin || "").replace(/\/+$/, "");
   const heroImageUrl = `${assetOrigin}/images/customhouse-creator-community-hero.png`;
   const categoryChips = [
-    { value: "All", label: "Alla" },
+    { value: "All", label: copy.all },
     ...input.categories.map((category) => ({ value: category, label: category })),
   ]
     .map(
@@ -692,7 +954,7 @@ export function creatorContentHtml(
             .join("")
             .toUpperCase();
           return `<article class="customhouse-creator-content__creator">
-            <a class="customhouse-creator-content__creator-media" href="${escapeHtml(creator.viewUrl)}" aria-label="Visa ${escapeHtml(creator.displayName)}">
+            <a class="customhouse-creator-content__creator-media" href="${escapeHtml(urlWithLocale(creator.viewUrl, locale))}" aria-label="${escapeHtml(copy.viewCreator)}: ${escapeHtml(creator.displayName)}">
               ${
                 creator.profileImageUrl
                   ? `<img src="${escapeHtml(creator.profileImageUrl)}" alt="${escapeHtml(creator.displayName)}" loading="lazy">`
@@ -704,11 +966,11 @@ export function creatorContentHtml(
               <small>@${escapeHtml(creator.publicHandle)}</small>
               ${creator.categories.length ? `<p>${escapeHtml(creator.categories.slice(0, 2).join(" · "))}</p>` : ""}
             </div>
-            <a class="customhouse-creator-content__creator-action" href="${escapeHtml(creator.viewUrl)}">VISA CREATOR</a>
+            <a class="customhouse-creator-content__creator-action" href="${escapeHtml(urlWithLocale(creator.viewUrl, locale))}">${escapeHtml(copy.viewCreator).toUpperCase()}</a>
           </article>`;
         })
         .join("")
-    : `<p class="customhouse-creator-content__empty-inline">Utvalda creators visas här när de markeras av Customhouse.</p>`;
+    : `<p class="customhouse-creator-content__empty-inline">${escapeHtml(copy.featuredEmpty)}</p>`;
   const checkboxGroup = (
     title: string,
     name: string,
@@ -720,7 +982,7 @@ export function creatorContentHtml(
           <div class="customhouse-creator-content__filter-options">
             <div class="customhouse-creator-content__filter-tools" data-creator-content-filter-tools hidden>
               <div class="customhouse-creator-content__filter-search">
-                <input type="search" autocomplete="off" placeholder="Sök bland ${escapeHtml(title.toLocaleLowerCase())}" aria-label="Sök bland alternativen för ${escapeHtml(title)}" data-creator-content-filter-search>
+                <input type="search" autocomplete="off" placeholder="${escapeHtml(copy.searchWithin)} ${escapeHtml(title.toLocaleLowerCase())}" aria-label="${escapeHtml(copy.searchOptions)} ${escapeHtml(title)}" data-creator-content-filter-search>
                 <span aria-hidden="true">⌕</span>
               </div>
             </div>
@@ -732,11 +994,11 @@ export function creatorContentHtml(
               )
               .join("")}
             </div>
-            <p class="customhouse-creator-content__filter-no-results" data-creator-content-filter-no-results hidden>Inga matchande alternativ.</p>
+            <p class="customhouse-creator-content__filter-no-results" data-creator-content-filter-no-results hidden>${escapeHtml(copy.noMatchingOptions)}</p>
             <div class="customhouse-creator-content__filter-pagination" data-creator-content-filter-pagination hidden>
-              <button type="button" aria-label="Föregående alternativ för ${escapeHtml(title)}" data-creator-content-filter-page-prev>←</button>
+              <button type="button" aria-label="${escapeHtml(copy.previousOptions)} ${escapeHtml(title)}" data-creator-content-filter-page-prev>←</button>
               <span data-creator-content-filter-page-status aria-live="polite">1 / 1</span>
-              <button type="button" aria-label="Nästa alternativ för ${escapeHtml(title)}" data-creator-content-filter-page-next>→</button>
+              <button type="button" aria-label="${escapeHtml(copy.nextOptions)} ${escapeHtml(title)}" data-creator-content-filter-page-next>→</button>
             </div>
           </div>
         </details>`
@@ -750,44 +1012,44 @@ export function creatorContentHtml(
     })),
   );
   const productTypeFilters = checkboxGroup(
-    "Produkttyp",
+    copy.productType,
     "productType",
     input.filters.productTypes.map((value) => ({ value, label: value })),
   );
   const tagFilters = checkboxGroup(
-    "Tagg",
+    copy.tag,
     "tags",
     input.filters.tags.map((value) => ({ value: value.toLocaleLowerCase(), label: value })),
   );
   const sizeFilters = checkboxGroup(
-    "Storlek",
+    copy.size,
     "size",
     input.filters.sizes.map((value) => ({ value, label: value })),
   );
   const colorFilters = checkboxGroup(
-    "Färg",
+    copy.color,
     "color",
     input.filters.colors.map((value) => ({ value, label: value })),
   );
   const availabilityFilters = input.products.length
     ? checkboxGroup(
-        "Tillgänglighet",
+        copy.availability,
         "availability",
         [
-          { value: "available", label: "I lager" },
+          { value: "available", label: copy.inStock },
           ...(input.filters.availability
-            ? [{ value: "unavailable", label: "Slutsåld" }]
+            ? [{ value: "unavailable", label: copy.soldOut }]
             : []),
         ],
       )
     : "";
   const priceFilter = input.filters.price
     ? `<details class="customhouse-creator-content__filter-group customhouse-creator-content__filter-group--price">
-        <summary><span data-creator-content-filter-title>Pris</span></summary>
+        <summary><span data-creator-content-filter-title>${escapeHtml(copy.price)}</span></summary>
         <div class="customhouse-creator-content__filter-options">
         <div>
-          <label>Min<input type="number" min="${escapeHtml(String(input.filters.price.min))}" max="${escapeHtml(String(input.filters.price.max))}" placeholder="${escapeHtml(String(input.filters.price.min))}" data-creator-content-price-min></label>
-          <label>Max<input type="number" min="${escapeHtml(String(input.filters.price.min))}" max="${escapeHtml(String(input.filters.price.max))}" placeholder="${escapeHtml(String(input.filters.price.max))}" data-creator-content-price-max></label>
+          <label>${escapeHtml(copy.min)}<input type="number" min="${escapeHtml(String(input.filters.price.min))}" max="${escapeHtml(String(input.filters.price.max))}" placeholder="${escapeHtml(String(input.filters.price.min))}" data-creator-content-price-min></label>
+          <label>${escapeHtml(copy.max)}<input type="number" min="${escapeHtml(String(input.filters.price.min))}" max="${escapeHtml(String(input.filters.price.max))}" placeholder="${escapeHtml(String(input.filters.price.max))}" data-creator-content-price-max></label>
         </div>
         <small>${escapeHtml(input.filters.price.currencyCode)}</small>
         </div>
@@ -827,33 +1089,33 @@ export function creatorContentHtml(
             data-price-max="${escapeHtml(String(product.price.max))}"
             data-available="${product.available ? "true" : "false"}"
             data-published="${escapeHtml(product.publishedAt || "")}">
-            <a class="customhouse-creator-content__product-media" href="${escapeHtml(product.viewUrl)}">
+            <a class="customhouse-creator-content__product-media" href="${escapeHtml(urlWithLocale(product.viewUrl, locale))}">
               ${
                 product.imageUrl
                   ? `<img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.title)}" loading="lazy">`
                   : `<span aria-hidden="true">CH</span>`
               }
-              ${product.available ? "" : `<em>SLUTSÅLD</em>`}
+              ${product.available ? "" : `<em>${escapeHtml(copy.soldOut).toUpperCase()}</em>`}
             </a>
             <div class="customhouse-creator-content__product-body">
-              <a class="customhouse-creator-content__product-creator" href="${escapeHtml(product.creatorUrl)}">
+              <a class="customhouse-creator-content__product-creator" href="${escapeHtml(urlWithLocale(product.creatorUrl, locale))}">
                 <span class="customhouse-creator-content__mini-avatar">
                   ${product.creatorAvatarUrl ? `<img src="${escapeHtml(product.creatorAvatarUrl)}" alt="" loading="lazy">` : escapeHtml(creatorInitial)}
                 </span>
                 <span><small>CustomHouse Creator</small><strong>${escapeHtml(product.creatorDisplayName)}</strong></span>
               </a>
-              <h3><a href="${escapeHtml(product.viewUrl)}">${escapeHtml(product.title)}</a></h3>
+              <h3><a href="${escapeHtml(urlWithLocale(product.viewUrl, locale))}">${escapeHtml(product.title)}</a></h3>
               ${product.creatorContentTags.length ? `<div class="customhouse-creator-content__product-tags">${product.creatorContentTags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
               <p class="customhouse-creator-content__product-type">${escapeHtml(product.productType)}</p>
               <strong class="customhouse-creator-content__price">${escapeHtml(price)}</strong>
-              <a class="customhouse-creator-content__buy" href="${escapeHtml(product.viewUrl)}">KÖP PRODUKT</a>
+              <a class="customhouse-creator-content__buy" href="${escapeHtml(urlWithLocale(product.viewUrl, locale))}">${escapeHtml(copy.buyProduct).toUpperCase()}</a>
             </div>
           </article>`;
         })
         .join("")
     : "";
   return html(`<!doctype html>
-    <html lang="sv">
+    <html lang="${locale}">
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -882,62 +1144,63 @@ export function creatorContentHtml(
       <body>
         <main class="customhouse-creator-content-page" data-customhouse data-creator-content-root data-next-offset="${escapeHtml(String(input.nextOffset ?? ""))}">
           <div class="customhouse-creator-content__container">
-            <nav class="customhouse-creator-content__breadcrumb" aria-label="Brödsmulor"><a href="/">HEM</a><span>›</span><a href="/pages/collections">KOLLEKTIONER</a><span>›</span><span>CREATOR COMMUNITY</span></nav>
+            <nav class="customhouse-creator-content__breadcrumb" aria-label="${escapeHtml(copy.breadcrumbs)}"><a href="${escapeHtml(urlWithLocale("/", locale))}">${escapeHtml(copy.home).toUpperCase()}</a><span>›</span><a href="${escapeHtml(urlWithLocale("/pages/collections", locale))}">${escapeHtml(copy.collections).toUpperCase()}</a><span>›</span><span>CREATOR COMMUNITY</span></nav>
             <section class="customhouse-creator-content__hero">
               <div class="customhouse-creator-content__hero-copy">
-                <p class="customhouse-creator-content__eyebrow">FRÅN VÅRT COMMUNITY</p>
+                <p class="customhouse-creator-content__eyebrow">${escapeHtml(copy.fromCommunity)}</p>
                 <h1>CREATOR <span>COMMUNITY</span></h1>
-                <p>Utforska vårt creatorcommunity och hitta unika designs från creators runt om i världen.</p>
+                <p>${escapeHtml(copy.heroDescription)}</p>
               </div>
               <div class="customhouse-creator-content__hero-art" aria-hidden="true"><img src="${escapeHtml(heroImageUrl)}" alt="" width="1254" height="1254" loading="eager" fetchpriority="high"></div>
             </section>
-            <section class="customhouse-creator-content__benefits" aria-label="Fördelar med Creator Community">
-              <div class="customhouse-creator-content__benefit"><b>◇</b><span><strong>MER ÄN BARA MERCH.</strong><small>Kreativitet, passion och din personlighet.</small></span></div>
-              <div class="customhouse-creator-content__benefit"><b>◎</b><span><strong>UPPTÄCK CREATORS</strong><small>Utforska creators och nya designs</small></span></div>
-              <div class="customhouse-creator-content__benefit"><b>✦</b><span><strong>BEGRÄNSADE DROPS</strong><small>Unika releases och samarbeten</small></span></div>
-              <div class="customhouse-creator-content__benefit"><b>▱</b><span><strong>SNABBA LEVERANSER</strong><small>Full spårbarhet på ditt paket.</small></span></div>
+            <section class="customhouse-creator-content__benefits" aria-label="${escapeHtml(copy.benefits)}">
+              <div class="customhouse-creator-content__benefit"><b>◇</b><span><strong>${escapeHtml(copy.moreThanMerch)}</strong><small>${escapeHtml(copy.moreThanMerchText)}</small></span></div>
+              <div class="customhouse-creator-content__benefit"><b>◎</b><span><strong>${escapeHtml(copy.discoverCreators)}</strong><small>${escapeHtml(copy.discoverCreatorsText)}</small></span></div>
+              <div class="customhouse-creator-content__benefit"><b>✦</b><span><strong>${escapeHtml(copy.limitedDrops)}</strong><small>${escapeHtml(copy.limitedDropsText)}</small></span></div>
+              <div class="customhouse-creator-content__benefit"><b>▱</b><span><strong>${escapeHtml(copy.fastShipping)}</strong><small>${escapeHtml(copy.fastShippingText)}</small></span></div>
             </section>
             <div class="customhouse-creator-content__discovery">
               <label class="customhouse-creator-content__search">
-                <input type="search" aria-label="Sök efter creators, kollektioner, designs eller taggar" placeholder="Sök efter creators, kollektioner, designs eller taggar…" autocomplete="off" data-creator-content-search>
+                <input type="search" aria-label="${escapeHtml(copy.searchProducts)}" placeholder="${escapeHtml(copy.searchProducts)}…" autocomplete="off" data-creator-content-search>
                 <span aria-hidden="true">⌕</span>
               </label>
-              <div class="customhouse-creator-content__chips" aria-label="Creator-intressen">${categoryChips}</div>
-              <div class="customhouse-creator-content__section-heading"><div><p>UPPTÄCK VÅRT COMMUNITY</p><h2>Utvalda Creators</h2></div></div>
+              <div class="customhouse-creator-content__chips" aria-label="${escapeHtml(copy.interests)}">${categoryChips}</div>
+              <div class="customhouse-creator-content__section-heading"><div><p>${escapeHtml(copy.discoverCommunity)}</p><h2>${escapeHtml(copy.featuredCreators)}</h2></div></div>
               <div class="customhouse-creator-content__featured-carousel">
-                <button class="customhouse-creator-content__featured-arrow" type="button" data-creator-content-featured-prev aria-label="Föregående utvalda creators" disabled><span aria-hidden="true">←</span></button>
-                <section class="customhouse-creator-content__featured" aria-label="Utvalda Creators" data-creator-content-featured-track>${featuredCreators}</section>
-                <button class="customhouse-creator-content__featured-arrow" type="button" data-creator-content-featured-next aria-label="Nästa utvalda creators"><span aria-hidden="true">→</span></button>
+                <button class="customhouse-creator-content__featured-arrow" type="button" data-creator-content-featured-prev aria-label="${escapeHtml(copy.previousFeatured)}" disabled><span aria-hidden="true">←</span></button>
+                <section class="customhouse-creator-content__featured" aria-label="${escapeHtml(copy.featuredCreators)}" data-creator-content-featured-track>${featuredCreators}</section>
+                <button class="customhouse-creator-content__featured-arrow" type="button" data-creator-content-featured-next aria-label="${escapeHtml(copy.nextFeatured)}"><span aria-hidden="true">→</span></button>
               </div>
               <div class="customhouse-creator-content__toolbar">
-                <div class="customhouse-creator-content__toolbar-left"><button class="customhouse-creator-content__filter-open" type="button" data-creator-content-filter-open aria-controls="CreatorContentFilters" aria-expanded="false">FILTER</button><strong><span data-creator-content-count>${input.products.length}</span> PRODUKTER</strong></div>
-                <label><span class="visually-hidden">Sortera produkter</span><select data-creator-content-sort><option value="newest">Nyast</option><option value="price-asc">Pris: lägst till högst</option><option value="price-desc">Pris: högst till lägst</option></select></label>
+                <div class="customhouse-creator-content__toolbar-left"><button class="customhouse-creator-content__filter-open" type="button" data-creator-content-filter-open aria-controls="CreatorContentFilters" aria-expanded="false">${escapeHtml(copy.filter)}</button><strong><span data-creator-content-count>${input.products.length}</span> ${escapeHtml(copy.products)}</strong></div>
+                <label><span class="visually-hidden">${escapeHtml(copy.sortProducts)}</span><select data-creator-content-sort><option value="newest">${escapeHtml(copy.newest)}</option><option value="price-asc">${escapeHtml(copy.priceLowHigh)}</option><option value="price-desc">${escapeHtml(copy.priceHighLow)}</option></select></label>
               </div>
               <div class="customhouse-creator-content__active-filters" data-creator-content-active-filters></div>
               <div class="customhouse-creator-content__results">
-                <aside id="CreatorContentFilters" class="customhouse-creator-content__filters" data-creator-content-filter-drawer aria-label="Produktfilter" aria-hidden="true" inert>
-                  <div class="customhouse-creator-content__filter-head"><h3>FILTER</h3><button type="button" data-creator-content-clear>RENSA ALLA</button><button class="customhouse-creator-content__filter-close" type="button" data-creator-content-filter-close aria-label="Stäng filter">✕</button></div>
+                <aside id="CreatorContentFilters" class="customhouse-creator-content__filters" data-creator-content-filter-drawer aria-label="${escapeHtml(copy.productFilters)}" aria-hidden="true" inert>
+                  <div class="customhouse-creator-content__filter-head"><h3>${escapeHtml(copy.filter)}</h3><button type="button" data-creator-content-clear>${escapeHtml(copy.clearAll)}</button><button class="customhouse-creator-content__filter-close" type="button" data-creator-content-filter-close aria-label="${escapeHtml(copy.closeFilters)}">✕</button></div>
                   ${creatorFilters}${tagFilters}${productTypeFilters}${sizeFilters}${colorFilters}${priceFilter}${availabilityFilters}
                 </aside>
                 <div>
                   <div class="customhouse-creator-content__grid" data-creator-content-grid>${productCards}</div>
-                  <div class="customhouse-creator-content__empty${input.products.length ? "" : " is-visible"}" data-creator-content-empty><p>Inga publicerade Creator-produkter matchar dessa filter.</p></div>
-                  <nav class="customhouse-creator-content__pagination" data-creator-content-pagination aria-label="Produktsidor">
-                    <button type="button" data-creator-content-page-prev disabled><span aria-hidden="true">←</span> FÖREGÅENDE</button>
+                  <div class="customhouse-creator-content__empty${input.products.length ? "" : " is-visible"}" data-creator-content-empty><p>${escapeHtml(copy.noProducts)}</p></div>
+                  <nav class="customhouse-creator-content__pagination" data-creator-content-pagination aria-label="${escapeHtml(copy.productPages)}">
+                    <button type="button" data-creator-content-page-prev disabled><span aria-hidden="true">←</span> ${escapeHtml(copy.previous)}</button>
                     <div class="customhouse-creator-content__pagination-pages" data-creator-content-pages><button type="button" aria-current="page" data-creator-content-page="1">1</button></div>
-                    <span class="customhouse-creator-content__pagination-status" data-creator-content-page-status aria-live="polite">SIDA 1 AV 1</span>
-                    <button type="button" data-creator-content-page-next disabled>NÄSTA <span aria-hidden="true">→</span></button>
+                    <span class="customhouse-creator-content__pagination-status" data-creator-content-page-status aria-live="polite">${escapeHtml(copy.page)} 1 ${escapeHtml(copy.of)} 1</span>
+                    <button type="button" data-creator-content-page-next disabled>${escapeHtml(copy.next)} <span aria-hidden="true">→</span></button>
                   </nav>
                 </div>
               </div>
             </div>
           </div>
-          <button class="customhouse-creator-content__drawer-overlay" type="button" data-creator-content-filter-close aria-label="Stäng filter"></button>
+          <button class="customhouse-creator-content__drawer-overlay" type="button" data-creator-content-filter-close aria-label="${escapeHtml(copy.closeFilters)}"></button>
         </main>
         <script>
           (() => {
             const root = document.querySelector("[data-creator-content-root]");
             if (!root) return;
+            const i18n = ${scriptJson(copy)};
             const search = root.querySelector("[data-creator-content-search]");
             let cards = Array.from(root.querySelectorAll("[data-creator-content-product]"));
             const grid = root.querySelector("[data-creator-content-grid]");
@@ -1110,8 +1373,8 @@ export function creatorContentHtml(
               root.querySelectorAll("[data-creator-content-filter]:checked").forEach((input) => labels.push(input.parentElement?.innerText.trim() || input.value));
               const min = root.querySelector("[data-creator-content-price-min]")?.value;
               const max = root.querySelector("[data-creator-content-price-max]")?.value;
-              if (min) labels.push("Min " + min);
-              if (max) labels.push("Max " + max);
+              if (min) labels.push(i18n.min + " " + min);
+              if (max) labels.push(i18n.max + " " + max);
               activeFilters.innerHTML = labels.map((label) => '<button type="button" data-creator-content-clear>' + String(label).replace(/[&<>"']/g, "") + '</button>').join("");
             };
             const visiblePageNumbers = (model) => {
@@ -1130,7 +1393,7 @@ export function creatorContentHtml(
               if (pagination) pagination.hidden = total === 0;
               if (previousPage) previousPage.disabled = model.page <= 1;
               if (nextPage) nextPage.disabled = model.page >= model.pageCount;
-              if (paginationStatus) paginationStatus.textContent = (catalogLoadError ? "OFULLSTÄNDIG KATALOG · " : "") + "SIDA " + model.page + " AV " + model.pageCount;
+              if (paginationStatus) paginationStatus.textContent = (catalogLoadError ? i18n.incompleteCatalog + " · " : "") + i18n.page + " " + model.page + " " + i18n.of + " " + model.pageCount;
               if (!paginationPages) return;
               paginationPages.replaceChildren();
               visiblePageNumbers(model).forEach((page) => {
@@ -1145,7 +1408,7 @@ export function creatorContentHtml(
                 const button = document.createElement("button");
                 button.type = "button";
                 button.dataset.creatorContentPage = String(page);
-                button.setAttribute("aria-label", "Sida " + page);
+                button.setAttribute("aria-label", i18n.page + " " + page);
                 if (page === model.page) button.setAttribute("aria-current", "page");
                 button.textContent = String(page);
                 paginationPages.append(button);
@@ -1217,7 +1480,7 @@ export function creatorContentHtml(
               if (!nextOffset) return false;
               if (pageRequest) return pageRequest;
               pagination?.setAttribute("aria-busy", "true");
-              if (paginationStatus) paginationStatus.textContent = "LADDAR PRODUKTER…";
+              if (paginationStatus) paginationStatus.textContent = i18n.loadingProducts;
               pageRequest = (async () => {
                 try {
                 const pageUrl = new URL(window.location.href);
@@ -1286,7 +1549,7 @@ export function creatorContentHtml(
                 return true;
                 } catch {
                   catalogLoadError = true;
-                  if (paginationStatus) paginationStatus.textContent = "FLER PRODUKTER ÄR INTE TILLGÄNGLIGA";
+                  if (paginationStatus) paginationStatus.textContent = i18n.moreUnavailable;
                   return false;
                 } finally {
                   pagination?.removeAttribute("aria-busy");
@@ -1417,18 +1680,26 @@ export function collectionHtml(input: {
       };
     };
   }>;
-}) {
+}, locale: AppLocale = "sv") {
+  const copy = storefrontCopy(locale);
   const collectionName =
     input.collection.displayName?.trim() ||
     `${input.creator.displayName} Designs`;
   const heroTitle = input.collection.bannerTitle?.trim() || collectionName;
   const heroDescription =
     input.collection.bannerSubtitle?.trim() ||
-    `Explore every piece from ${input.creator.displayName}. Unique creator designs, ready to purchase.`;
+    (locale === "en"
+      ? `Explore every piece from ${input.creator.displayName}. Unique creator designs, ready to purchase.`
+      : `Utforska alla produkter från ${input.creator.displayName}. Unika Creator-designer, redo att köpas.`);
   const heroImageUrl = publicImageUrl(input.collection.bannerImageUrl);
   const productCount = input.products.length;
-  const collectionPath = getCreatorCollectionStorefrontUrl(input.collection) || "";
-  const shareText = `Shop ${collectionName} on CustomHouse.`;
+  const collectionPath = urlWithLocale(
+    getCreatorCollectionStorefrontUrl(input.collection) || "",
+    locale,
+  );
+  const shareText = locale === "en"
+    ? `Shop ${collectionName} on CustomHouse.`
+    : `Upptäck ${collectionName} på CustomHouse.`;
   const shareTargets = collectionShareTargets(collectionPath, shareText);
   const cards = input.products.length
     ? input.products
@@ -1440,7 +1711,10 @@ export function collectionHtml(input: {
               ? formatMoney(price.amount, price.currencyCode)
               : `${formatMoney(price.amount, price.currencyCode)} - ${formatMoney(max?.amount || price.amount, price.currencyCode)}`
             : "";
-          const href = getCreatorProductStorefrontUrl(input.collection, product) || "#";
+          const href = urlWithLocale(
+            getCreatorProductStorefrontUrl(input.collection, product) || "#",
+            locale,
+          );
           const preview = productPreviewImages(product)[0] || product.previewUrl;
           return `<a class="customhouse-public-card" href="${href}">
             <span class="customhouse-public-card-favorite material-symbols-outlined" aria-hidden="true">favorite</span>
@@ -1455,14 +1729,14 @@ export function collectionHtml(input: {
               <h3>${escapeHtml(product.title)}</h3>
               <p>${escapeHtml(product.baseProductTitle)}</p>
               ${priceLabel ? `<strong>${priceLabel}</strong>` : ""}
-              <span class="customhouse-public-button">View Product</span>
+              <span class="customhouse-public-button">${copy.viewProduct}</span>
             </span>
           </a>`;
         })
         .join("")
-    : `<div class="customhouse-public-empty"><strong>No published products yet</strong><p>This creator collection is getting ready.</p></div>`;
+    : `<div class="customhouse-public-empty"><strong>${copy.noProducts}</strong><p>${copy.collectionPreparing}</p></div>`;
   return html(`<!doctype html>
-    <html lang="en">
+    <html lang="${locale}">
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1479,14 +1753,14 @@ export function collectionHtml(input: {
               <h1>${escapeHtml(heroTitle)}</h1>
               <p>${escapeHtml(heroDescription)}</p>
               ${socialLinksHtml(input.creator)}
-              <div class="customhouse-public-stats" aria-label="Collection summary">
+              <div class="customhouse-public-stats" aria-label="${copy.collectionSummary}">
                 <span class="customhouse-public-stat">
                   <span class="customhouse-public-stat-icon material-symbols-outlined" aria-hidden="true">shopping_bag</span>
-                  <span><strong>${productCount}</strong><span>${productCount === 1 ? "Product" : "Products"}</span></span>
+                  <span><strong>${productCount}</strong><span>${productCount === 1 ? copy.product : copy.products}</span></span>
                 </span>
                 <span class="customhouse-public-stat">
                   <span class="customhouse-public-stat-icon material-symbols-outlined" aria-hidden="true">groups</span>
-                  <span><strong>1</strong><span>Creator</span></span>
+                  <span><strong>1</strong><span>${copy.creator}</span></span>
                 </span>
               </div>
               <div
@@ -1497,15 +1771,15 @@ export function collectionHtml(input: {
               >
                 <button class="customhouse-public-share-toggle" type="button" data-customhouse-share-toggle aria-expanded="false">
                   <span class="material-symbols-outlined" aria-hidden="true">ios_share</span>
-                  Share my collection
+                  ${copy.shareCollection}
                 </button>
-                <button class="customhouse-public-share-copy" type="button" data-customhouse-share-copy>Copy link</button>
+                <button class="customhouse-public-share-copy" type="button" data-customhouse-share-copy>${copy.copyLink}</button>
                 <div class="customhouse-public-share-menu" data-customhouse-share-menu role="menu" hidden>
                   <a data-customhouse-share-platform="facebook" role="menuitem" href="${escapeHtml(shareTargets.facebook)}" target="_blank" rel="noopener noreferrer">Facebook</a>
                   <a data-customhouse-share-platform="x" role="menuitem" href="${escapeHtml(shareTargets.x)}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
                   <a data-customhouse-share-platform="whatsapp" role="menuitem" href="${escapeHtml(shareTargets.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                   <a data-customhouse-share-platform="linkedin" role="menuitem" href="${escapeHtml(shareTargets.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  <button type="button" data-customhouse-share-copy data-customhouse-share-instagram-copy role="menuitem">Copy link for Instagram</button>
+                  <button type="button" data-customhouse-share-copy data-customhouse-share-instagram-copy role="menuitem">${copy.copyLink}${locale === "en" ? " for Instagram" : " för Instagram"}</button>
                 </div>
                 <p class="customhouse-public-share-status" data-customhouse-share-status role="status" aria-live="polite"></p>
               </div>
@@ -1651,7 +1925,8 @@ function productHtml(input: {
       feeVariantId: string | null;
     }>;
   } | null;
-}) {
+}, locale: AppLocale = "sv") {
+  const copy = storefrontCopy(locale);
   const seo = creatorProductSeo({
     title: input.title,
     description: input.description,
@@ -1764,30 +2039,30 @@ function productHtml(input: {
   const singleSizeLabel =
     normalizedSingleSize && !/^default title$/i.test(normalizedSingleSize)
       ? normalizedSingleSize
-      : "One size";
+      : copy.oneSize;
   const sizeControls = optionControls || (firstAvailable
     ? `<label class="customhouse-field customhouse-field--single-option">
         <span class="customhouse-option-header">
-          <span>Size:</span>
+          <span>${copy.size}:</span>
           <strong>${escapeHtml(singleSizeLabel)}</strong>
         </span>
-        <span class="customhouse-option-pills" aria-label="Size options">
+        <span class="customhouse-option-pills" aria-label="${copy.sizeOptions}">
           <button class="customhouse-option-pill is-active" type="button" disabled aria-pressed="true"><span>${escapeHtml(singleSizeLabel)}</span></button>
         </span>
       </label>`
     : "");
   const lockedDetails = setup
-    ? `<dl class="customhouse-locked-details" aria-label="Creator product details">
+    ? `<dl class="customhouse-locked-details" aria-label="${locale === "en" ? "Creator product details" : "Information om Creator-produkten"}">
         <div>
-          <dt>Color</dt>
+          <dt>${copy.color}</dt>
           <dd><span class="customhouse-swatch" style="--ch-swatch:${swatchColor(fixedColor)}" aria-hidden="true"></span>${escapeHtml(fixedColor)}</dd>
         </div>
         <div>
-          <dt>Printing method</dt>
-          <dd>${escapeHtml(methodLabel(defaultProductionMethod))}</dd>
+          <dt>${copy.printingMethod}</dt>
+          <dd>${escapeHtml(methodLabel(defaultProductionMethod, locale))}</dd>
         </div>
         <div>
-          <dt>Designed placements</dt>
+          <dt>${copy.designedPlacements}</dt>
           <dd>${escapeHtml(String(placementCount))}</dd>
         </div>
       </dl>`
@@ -1795,17 +2070,23 @@ function productHtml(input: {
   const productionMethodControls = fixedProductionMethods.length
     ? `<input data-customhouse-production-method type="hidden" name="selectedProductionMethod" value="${escapeHtml(defaultProductionMethod)}">`
     : `<label class="customhouse-field">
-        <span>Printing method</span>
+        <span>${copy.printingMethod}</span>
         <select data-customhouse-production-method name="selectedProductionMethod" disabled required>
-          <option value="">Unavailable</option>
+          <option value="">${copy.unavailable}</option>
         </select>
-        <span class="customhouse-option-pills" aria-label="Printing method options">
-          <button class="customhouse-option-pill" type="button" disabled><span>Unavailable</span></button>
+        <span class="customhouse-option-pills" aria-label="${copy.printingMethod}">
+          <button class="customhouse-option-pill" type="button" disabled><span>${copy.unavailable}</span></button>
         </span>
       </label>`;
-  const productUrl = getCreatorProductStorefrontUrl(input.collection, input) || "";
+  const productUrl = urlWithLocale(
+    getCreatorProductStorefrontUrl(input.collection, input) || "",
+    locale,
+  );
   const postUrl = `${productUrl}/prepare-cart`;
-  const collectionUrl = getCreatorCollectionStorefrontUrl(input.collection) || "/";
+  const collectionUrl = urlWithLocale(
+    getCreatorCollectionStorefrontUrl(input.collection) || "/",
+    locale,
+  );
   const collectionName = input.collection.displayName || input.creator.displayName;
   const priceLabel = variantPriceLabel(firstAvailable);
   const previewImages = productPreviewImages(input);
@@ -1830,7 +2111,10 @@ function productHtml(input: {
   const moreProducts = (input.relatedProducts || [])
     .filter((product) => product.id !== input.id)
     .map((product) => {
-      const href = getCreatorProductStorefrontUrl(input.collection, product) || "#";
+      const href = urlWithLocale(
+        getCreatorProductStorefrontUrl(input.collection, product) || "#",
+        locale,
+      );
       const preview = productPreviewImages(product)[0] || null;
       const minPrice = product.baseProduct?.priceRange.minVariantPrice;
       const maxPrice = product.baseProduct?.priceRange.maxVariantPrice;
@@ -1852,7 +2136,7 @@ function productHtml(input: {
           <h3>${escapeHtml(product.title)}</h3>
           ${priceLabel ? `<strong class="customhouse-more__price">${priceLabel}</strong>` : ""}
         </span>
-        <span class="customhouse-more__button">View Product</span>
+        <span class="customhouse-more__button">${copy.viewProduct}</span>
       </a>`;
     })
     .join("");
@@ -1860,17 +2144,17 @@ function productHtml(input: {
     ? `<section class="customhouse-more" data-customhouse-more>
         <header class="customhouse-more__header">
           <span class="customhouse-more__crown" aria-hidden="true">♕</span>
-          <h2 class="customhouse-more__title">More from <strong>${escapeHtml(collectionName)}</strong></h2>
+          <h2 class="customhouse-more__title">${copy.moreFrom} <strong>${escapeHtml(collectionName)}</strong></h2>
         </header>
         <div class="customhouse-more__grid">${moreProducts}</div>
-        <div class="customhouse-more__controls" aria-label="More creator products">
-          <button class="customhouse-more__arrow" type="button" data-customhouse-more-prev aria-label="Previous creator products">←</button>
-          <button class="customhouse-more__arrow" type="button" data-customhouse-more-next aria-label="Next creator products">→</button>
+        <div class="customhouse-more__controls" aria-label="${copy.moreFrom} ${escapeHtml(collectionName)}">
+          <button class="customhouse-more__arrow" type="button" data-customhouse-more-prev aria-label="${copy.previousProducts}">←</button>
+          <button class="customhouse-more__arrow" type="button" data-customhouse-more-next aria-label="${copy.nextProducts}">→</button>
         </div>
       </section>`
     : "";
   return html(`<!doctype html>
-    <html lang="en">
+    <html lang="${locale}">
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1897,41 +2181,41 @@ function productHtml(input: {
                   }
                 </div>
               </div>
-              <div class="customhouse-service-row" aria-label="Order promises">
-                <span><strong>Production Time</strong><small>3-5 Business Days</small></span>
-                <span><strong>Shipping Time</strong><small>3-7 Business Days</small></span>
-                <span><strong>Made to Order</strong><small>Customized creator item</small></span>
+              <div class="customhouse-service-row" aria-label="${copy.orderPromises}">
+                <span><strong>${copy.productionTime}</strong><small>${copy.productionTimeValue}</small></span>
+                <span><strong>${copy.shippingTime}</strong><small>${copy.shippingTimeValue}</small></span>
+                <span><strong>${copy.madeToOrderTitle}</strong><small>${copy.madeToOrderValue}</small></span>
               </div>
             </div>
             <div class="customhouse-product-panel">
               <a class="customhouse-public-link customhouse-creator-line" href="${collectionUrl}">
                 <span>Custom House</span>
-                <strong>by ${escapeHtml(input.creator.displayName)}</strong>
-                <span class="customhouse-verified" aria-label="Verified creator">✓</span>
+                <strong>${copy.by} ${escapeHtml(input.creator.displayName)}</strong>
+                <span class="customhouse-verified" aria-label="${copy.verifiedCreator}">✓</span>
               </a>
               <h1>${escapeHtml(input.title)}</h1>
               ${priceLabel ? `<p class="customhouse-product-price" data-customhouse-variant-price>${priceLabel}</p>` : `<p class="customhouse-product-price" data-customhouse-variant-price></p>`}
               <p class="customhouse-product-description">${escapeHtml(input.description || input.baseProductTitle)}</p>
-              <p class="customhouse-locked-note">Creator artwork is locked for purchase.</p>
+              <p class="customhouse-locked-note">${copy.lockedArtwork}</p>
               ${lockedDetails}
               <form class="customhouse-product-form" data-customhouse-creator-cart data-prepare-url="${postUrl}" data-variants="${jsonAttr(variants)}" data-production-methods="${jsonAttr(productionMethods)}" data-placement-count="${escapeHtml(String(placementCount))}" data-creator-pricing-mode="${escapeHtml(input.creatorPricingMode || "")}">
                 ${sizeControls}
                 <input type="hidden" name="variantId" value="${escapeHtml(firstAvailable?.cartId || "")}">
                 ${productionMethodControls}
                 <label class="customhouse-field customhouse-field--quantity">
-                  <span>Quantity</span>
+                  <span>${copy.quantity}</span>
                   <span class="customhouse-qty-row">
                     <span class="customhouse-qty">
-                      <button type="button" data-customhouse-qty="-1" aria-label="Decrease quantity">-</button>
+                      <button type="button" data-customhouse-qty="-1" aria-label="${copy.decreaseQuantity}">-</button>
                       <input name="quantity" type="number" min="1" max="20" value="1" required>
-                      <button type="button" data-customhouse-qty="1" aria-label="Increase quantity">+</button>
+                      <button type="button" data-customhouse-qty="1" aria-label="${copy.increaseQuantity}">+</button>
                     </span>
                   </span>
                 </label>
-                <p class="customhouse-made-to-order-note">This customized Creator product is made to order and cannot be returned.</p>
-                <label class="customhouse-acknowledgement"><input name="nonReturnAcknowledged" type="checkbox" required> <span>I understand that this is a customized / made-to-order product and cannot be returned.</span></label>
-                <label class="customhouse-acknowledgement"><input name="termsAccepted" type="checkbox" required> <span>I accept the <a href="/policies/terms-of-service" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label>
-                <button class="customhouse-add-button" type="submit">Add to Cart</button>
+                <p class="customhouse-made-to-order-note">${copy.madeToOrder}</p>
+                <label class="customhouse-acknowledgement"><input name="nonReturnAcknowledged" type="checkbox" required> <span>${copy.nonReturn}</span></label>
+                <label class="customhouse-acknowledgement"><input name="termsAccepted" type="checkbox" required> <span>${copy.acceptTermsStart} <a href="/policies/terms-of-service" target="_blank" rel="noopener">${copy.terms}</a>.</span></label>
+                <button class="customhouse-add-button" type="submit">${copy.addToCart}</button>
                 <p data-customhouse-cart-message role="status" aria-live="polite"></p>
               </form>
             </div>
@@ -1940,6 +2224,7 @@ function productHtml(input: {
         </main>
         <script>
           (() => {
+            const i18n = ${scriptJson(copy)};
             const form = document.querySelector("[data-customhouse-creator-cart]");
             const mainImage = document.querySelector("[data-customhouse-gallery-main]");
             document.querySelectorAll("[data-customhouse-gallery-thumb]").forEach((thumb) => {
@@ -2033,11 +2318,11 @@ function productHtml(input: {
             }
 
             function customerMessage(code, fallback) {
-              if (code === "INVALID_VARIANT") return "Please select an available option.";
-              if (code === "VARIANT_UNAVAILABLE") return "This option is currently unavailable.";
-              if (code === "PITCHPRINT_PROJECT_MISSING" || code === "PITCHPRINT_PREP_FAILED") return "This design is temporarily unavailable.";
-              if (code === "NETWORK_ERROR") return "Connection problem. Please try again.";
-              return fallback || "This item is temporarily unavailable.";
+              if (code === "INVALID_VARIANT") return i18n.selectOption;
+              if (code === "VARIANT_UNAVAILABLE") return i18n.optionUnavailable;
+              if (code === "PITCHPRINT_PROJECT_MISSING" || code === "PITCHPRINT_PREP_FAILED") return i18n.designUnavailable;
+              if (code === "NETWORK_ERROR") return i18n.connectionProblem;
+              return fallback || i18n.itemUnavailable;
             }
 
             function selectedVariant() {
@@ -2088,7 +2373,7 @@ function productHtml(input: {
                       Math.round(Number(variant.price.amount || 0) * 100) + (Number.isFinite(productionSurchargeMinor) ? productionSurchargeMinor : 0),
                       variant.price.currencyCode
                     )
-                  : "Unavailable";
+                  : i18n.unavailable;
               }
             }
 
@@ -2132,7 +2417,7 @@ function productHtml(input: {
                 if (error instanceof TypeError || error?.name === "AbortError") {
                   throw new CustomHouseCartError(
                     "NETWORK_ERROR",
-                    "Connection problem. Please try again.",
+                    i18n.connectionProblem,
                     { stage, url, method: options?.method || "GET" }
                   );
                 }
@@ -2176,7 +2461,7 @@ function productHtml(input: {
                 try {
                   parsed = JSON.parse(raw);
                 } catch {
-                  throw new CustomHouseCartError("INVALID_JSON_RESPONSE", "This item is temporarily unavailable.", meta);
+                  throw new CustomHouseCartError("INVALID_JSON_RESPONSE", i18n.itemUnavailable, meta);
                 }
               }
               if (!contentType.includes("application/json")) {
@@ -2263,11 +2548,11 @@ function productHtml(input: {
               if (pending) return;
               pending = true;
               button.disabled = true;
-              message.textContent = "Preparing design...";
+              message.textContent = i18n.preparing;
               try {
                 const prepareUrl = form.dataset.prepareUrl;
                 if (!prepareUrl || /undefined/.test(prepareUrl)) {
-                  throw new CustomHouseCartError("INVALID_PREPARE_CART_URL", "This item is temporarily unavailable.", {
+                  throw new CustomHouseCartError("INVALID_PREPARE_CART_URL", i18n.itemUnavailable, {
                     stage: "PREPARE_CART",
                     url: prepareUrl || ""
                   });
@@ -2283,7 +2568,7 @@ function productHtml(input: {
                     termsAccepted: Boolean(form.termsAccepted?.checked)
                   })
                 });
-                const prepared = await readPrepareCartResponse(response, "PREPARE_CART", "This item is temporarily unavailable.");
+                const prepared = await readPrepareCartResponse(response, "PREPARE_CART", i18n.itemUnavailable);
                 const preparedPayload = prepared?.data || prepared;
                 const preparedCart = preparedPayload?.cart || prepared.cart || {};
                 const preparedItems = Array.isArray(preparedPayload.items)
@@ -2300,29 +2585,29 @@ function productHtml(input: {
                       properties: preparedPayload.properties || preparedCart.properties
                     }];
                 if (!cartId) {
-                  throw new CustomHouseCartError("MISSING_CART_VARIANT_ID", "This item is temporarily unavailable.", {
+                  throw new CustomHouseCartError("MISSING_CART_VARIANT_ID", i18n.itemUnavailable, {
                     stage: "SHOPIFY_CART_ADD"
                   });
                 }
                 if (String(cartId).startsWith("gid://")) {
-                  throw new CustomHouseCartError("INVALID_CART_VARIANT_ID", "This item is temporarily unavailable.", {
+                  throw new CustomHouseCartError("INVALID_CART_VARIANT_ID", i18n.itemUnavailable, {
                     stage: "SHOPIFY_CART_ADD"
                   });
                 }
                 if (!cartItems.every((item) => item?.id && !String(item.id).startsWith("gid://"))) {
-                  throw new CustomHouseCartError("INVALID_CART_ITEM", "This item is temporarily unavailable.", {
+                  throw new CustomHouseCartError("INVALID_CART_ITEM", i18n.itemUnavailable, {
                     stage: "SHOPIFY_CART_ADD"
                   });
                 }
-                message.textContent = "Adding to cart...";
+                message.textContent = i18n.adding;
                 const cartAddUrl = (window.Shopify?.routes?.root || "/") + "cart/add.js";
                 const cartResponse = await fetchStage("SHOPIFY_CART_ADD", cartAddUrl, {
                   method: "POST",
                   headers: { "Content-Type": "application/json", "Accept": "application/json" },
                   body: JSON.stringify({ items: cartItems })
                 });
-                await readShopifyAjaxResponse(cartResponse, "SHOPIFY_CART_ADD", "This item is temporarily unavailable.", cartId);
-                message.textContent = "Added to cart";
+                await readShopifyAjaxResponse(cartResponse, "SHOPIFY_CART_ADD", i18n.itemUnavailable, cartId);
+                message.textContent = i18n.added;
                 document.dispatchEvent(new CustomEvent("cart:refresh"));
                 document.dispatchEvent(new CustomEvent("customhouse:cart-added"));
                 const cartUrl = (window.Shopify?.routes?.root || "/") + "cart.js";
@@ -2360,8 +2645,8 @@ function productHtml(input: {
                 const wrapped = error instanceof CustomHouseCartError
                   ? error
                   : error instanceof TypeError
-                    ? new CustomHouseCartError("NETWORK_ERROR", "Connection problem. Please try again.", { stage: "UNKNOWN" })
-                    : new CustomHouseCartError("UNKNOWN_CART_ERROR", "Unable to add this item to cart.", { stage: "UNKNOWN" });
+                    ? new CustomHouseCartError("NETWORK_ERROR", i18n.connectionProblem, { stage: "UNKNOWN" })
+                    : new CustomHouseCartError("UNKNOWN_CART_ERROR", i18n.itemUnavailable, { stage: "UNKNOWN" });
                 console.warn("customhouse_creator_cart_error", {
                   stage: wrapped.stage,
                   code: wrapped.code,
@@ -2508,9 +2793,12 @@ export async function handleStorefrontProxy(
   splat = "",
   authenticateProxy?: ProxyAuthenticator,
 ): Promise<Response> {
+  const locale = localeFromRequest(request);
+  const proxyFailure = (code: string, message: string, status: number) =>
+    failure(code, localizedProxyMessage(locale, code, message), status);
   try {
     if (request.method !== "GET" && request.method !== "POST") {
-      return failure(
+      return proxyFailure(
         "METHOD_NOT_ALLOWED",
         "This request method is not supported.",
         405,
@@ -2551,7 +2839,7 @@ export async function handleStorefrontProxy(
         });
       case "creatorTerms":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator Terms only supports GET requests.",
             405,
@@ -2567,14 +2855,14 @@ export async function handleStorefrontProxy(
               creatorTermsHtml({
                 title: config?.creatorTermsTitle || DEFAULT_CREATOR_TERMS_TITLE,
                 body: config?.creatorTermsBody || DEFAULT_CREATOR_TERMS_BODY,
-              }),
+              }, locale),
             ),
             context,
           );
         }
       case "creatorContent":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator Content only supports GET requests.",
             405,
@@ -2605,13 +2893,13 @@ export async function handleStorefrontProxy(
           return storefrontThemeResponse(
             creatorContentHtml({
               ...content,
-            }, { assetOrigin: requestUrl.origin }),
+            }, { assetOrigin: requestUrl.origin, locale }),
             context,
           );
         }
       case "creators":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator listings only support GET requests.",
             405,
@@ -2628,7 +2916,7 @@ export async function handleStorefrontProxy(
         }
       case "creator":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator profiles only support GET requests.",
             405,
@@ -2688,13 +2976,13 @@ export async function handleStorefrontProxy(
               collection,
               creator,
               products,
-            }),
+            }, locale),
             context,
           );
         }
       case "creatorProduct":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator products only support GET requests.",
             405,
@@ -2773,13 +3061,13 @@ export async function handleStorefrontProxy(
               relatedProducts: related.products
                 .filter((item) => item.id !== product.id)
                 .slice(0, 12),
-            }),
+            }, locale),
             context,
           );
         }
       case "creatorProductCart":
         if (request.method !== "POST") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Adding a creator product to cart requires POST.",
             405,
@@ -2829,7 +3117,7 @@ export async function handleStorefrontProxy(
         }
       case "design":
         if (request.method !== "GET") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Creator designs only support GET requests.",
             405,
@@ -2859,20 +3147,20 @@ export async function handleStorefrontProxy(
         }
       case "designCart":
         if (request.method !== "POST") {
-          return failure(
+          return proxyFailure(
             "METHOD_NOT_ALLOWED",
             "Adding a creator design to cart requires POST.",
             405,
           );
         }
         await safeJsonBody(request);
-        return failure(
+        return proxyFailure(
           "DESIGN_CART_NOT_READY",
           "Creator design purchasing is not available yet.",
           501,
         );
       case "notFound":
-        return failure(
+        return proxyFailure(
           "PROXY_ROUTE_NOT_FOUND",
           "The requested storefront route was not found.",
           404,
@@ -2880,10 +3168,10 @@ export async function handleStorefrontProxy(
     }
   } catch (error) {
     if (error instanceof DomainError) {
-      return failure(error.code, error.message, error.status);
+      return proxyFailure(error.code, error.message, error.status);
     }
     if (error instanceof Response && [401, 403].includes(error.status)) {
-      return failure(
+      return proxyFailure(
         "INVALID_PROXY_SIGNATURE",
         "The storefront request could not be verified.",
         error.status,
@@ -2893,7 +3181,7 @@ export async function handleStorefrontProxy(
       route: new URL(request.url).pathname,
       category: "request_failed",
     });
-    return failure(
+    return proxyFailure(
       "INTERNAL_ERROR",
       "The storefront request could not be completed.",
       500,

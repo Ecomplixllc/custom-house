@@ -69,7 +69,7 @@
       <div class="customhouse-product-v2__media-column">
         <div class="customhouse-product-v2__gallery{% if media_count <= 1 %} customhouse-product-v2__gallery--single{% endif %}" data-product-gallery>
           {% if media_count > 1 %}
-            <div class="customhouse-product-v2__thumbs" aria-label="Product media thumbnails">
+            <div class="customhouse-product-v2__thumbs" aria-label="{{ 'customhouse.product_media_thumbnails' | t | escape }}">
               {% for media in product.media %}
                 {% liquid
                   assign thumb_alt = media.alt | default: product.title | escape
@@ -137,13 +137,13 @@
                   </figure>
                 {% endfor %}
               {% else %}
-                <div class="customhouse-product-v2__media-placeholder">Product image coming soon</div>
+                <div class="customhouse-product-v2__media-placeholder">{{ 'customhouse.product_image_coming' | t }}</div>
               {% endif %}
             </div>
           </div>
         </div>
 
-        <div class="customhouse-product-v2__gallery-benefits" aria-label="Production highlights">
+        <div class="customhouse-product-v2__gallery-benefits" aria-label="{{ 'customhouse.production_highlights' | t | escape }}">
           <div class="customhouse-product-v2__micro-benefit">
             <span class="customhouse-product-v2__micro-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 4v5c0 4.8-3.2 8.2-8 9-4.8-.8-8-4.2-8-9V7l8-4z"></path><path d="M9 12l2 2 4-5"></path></svg>
@@ -570,7 +570,7 @@
   </div>
 
   {% if section.settings.show_sticky_mobile_cta %}
-    <div class="customhouse-product-v2__sticky-cta" aria-label="Product actions">
+    <div class="customhouse-product-v2__sticky-cta" aria-label="{{ 'customhouse.product_actions' | t | escape }}">
       {% if section.settings.customizer_button_link != blank %}
         <a class="customhouse-product-v2__button customhouse-product-v2__button--customizer" href="{{ section.settings.customizer_button_link }}" data-customhouse-customizer-trigger data-customhouse-customizer-hook="{{ section.settings.customizer_app_hook | escape }}">
           {{ section.settings.customizer_button_text | escape }}

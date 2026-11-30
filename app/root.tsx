@@ -5,18 +5,27 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLoaderData,
   useRouteError,
+  useRouteLoaderData,
 } from "react-router";
-import type { LinksFunction } from "react-router";
+import type { LinksFunction, LoaderFunctionArgs } from "react-router";
 import adminStylesHref from "./styles/admin.css?url";
+import { LocalizationProvider } from "./localization";
+import { localeFromRequest, translate } from "./services/localization";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: adminStylesHref },
 ];
 
+export const loader = ({ request }: LoaderFunctionArgs) => ({
+  locale: localeFromRequest(request),
+});
+
 export default function App() {
+  const { locale } = useLoaderData<typeof loader>();
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -29,7 +38,9 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <Outlet />
+        <LocalizationProvider locale={locale}>
+          <Outlet />
+        </LocalizationProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -39,26 +50,25 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const locale = useRouteLoaderData<typeof loader>("root")?.locale || "sv";
   const status = isRouteErrorResponse(error) ? error.status : 500;
+  const keyPrefix =
+    status === 404
+      ? "error.notFound"
+      : status === 401
+        ? "error.unauthorized"
+        : status === 403
+          ? "error.forbidden"
+          : "error.generic";
   const title =
-    status === 404
-      ? "Page not found"
-      : status === 401
-        ? "Please sign in again"
-        : status === 403
-          ? "Access denied"
-          : "Something went wrong";
-  const message =
-    status === 404
-      ? "The page you requested could not be found."
-      : status === 401
-        ? "Your session may have expired. Please sign in and try again."
-        : status === 403
-          ? "You do not have permission to access this page."
-          : "We could not complete this request. Please try again.";
+    translate(locale, `${keyPrefix}.title` as Parameters<typeof translate>[1]);
+  const message = translate(
+    locale,
+    `${keyPrefix}.message` as Parameters<typeof translate>[1],
+  );
 
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -68,10 +78,10 @@ export function ErrorBoundary() {
       <body>
         <main className="error-shell">
           <section className="error-card">
-          <p className="error-code">Error {status}</p>
+          <p className="error-code">{translate(locale, "error.code", { status })}</p>
           <h1>{title}</h1>
           <p>{message}</p>
-          <a href="/">Return to the app</a>
+          <a href="/">{translate(locale, "error.returnToApp")}</a>
           </section>
         </main>
         <Scripts />

@@ -15,7 +15,7 @@
   data-shopify-last-name="{{ customer.last_name | escape }}"
   data-shopify-email="{{ customer.email | escape }}"
 >
-  <div class="customhouse-dashboard-loading" data-dashboard-loading role="status" aria-label="Loading creator dashboard">
+  <div class="customhouse-dashboard-loading" data-dashboard-loading role="status" aria-label="{{ 'creator_dashboard.loading' | t | escape }}">
     <div class="customhouse-dashboard-skeleton">
       <span></span>
       <span></span>
@@ -26,11 +26,11 @@
     </div>
   </div>
   <p class="customhouse-dashboard-message" data-dashboard-message aria-live="polite" hidden></p>
-  <p class="customhouse-dashboard-gate"><a class="customhouse-action" data-dashboard-login href="{{ creator_dashboard_login_url }}" hidden>Customer login</a></p>
-  <p class="customhouse-dashboard-gate"><a class="customhouse-action" data-dashboard-apply href="{{ block.settings.application_url | default: '/pages/become-a-creator' }}" hidden>Become a Creator</a></p>
+  <p class="customhouse-dashboard-gate"><a class="customhouse-action" data-dashboard-login href="{{ creator_dashboard_login_url }}" hidden>{{ 'creator_dashboard.customer_login' | t }}</a></p>
+  <p class="customhouse-dashboard-gate"><a class="customhouse-action" data-dashboard-apply href="{{ block.settings.application_url | default: '/pages/become-a-creator' }}" hidden>{{ 'creator_dashboard.become_creator' | t }}</a></p>
 
   <div class="customhouse-dashboard-shell" data-dashboard-profile hidden>
-    <aside class="customhouse-dashboard-sidebar" aria-label="Creator dashboard navigation">
+    <aside class="customhouse-dashboard-sidebar" aria-label="{{ 'creator_dashboard.navigation' | t | escape }}">
       <a class="customhouse-dashboard-brand" href="{{ routes.root_url }}">
         <img
           class="customhouse-dashboard-brand-image"
@@ -47,32 +47,32 @@
           <span class="customhouse-avatar-fallback" data-dashboard-avatar-fallback>S</span>
         </div>
         <h3 data-dashboard-name></h3>
-        <span class="customhouse-hero-status" data-dashboard-hero-status hidden>Approved Creator</span>
+        <span class="customhouse-hero-status" data-dashboard-hero-status hidden>{{ 'creator_dashboard.approved_creator' | t }}</span>
       </div>
       <nav class="customhouse-sidebar-nav">
-        <button class="is-active" data-dashboard-tab-target="overview" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">home</span>Dashboard</button>
-        <button data-dashboard-tab-target="add-product" data-dashboard-new-product type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">add_circle</span>Add Product</button>
-        <button data-dashboard-tab-target="my-products" data-dashboard-manage-collection type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">inventory_2</span>My Products</button>
-        <button data-dashboard-tab-target="referrals" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">group_add</span>Referrals</button>
-        <button data-dashboard-tab-target="sales" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">monitoring</span>Sales & Earnings</button>
-        <button data-dashboard-tab-target="withdraw" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">payments</span>Withdraw</button>
-        <button data-dashboard-tab-target="account" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">account_circle</span>Account</button>
+        <button class="is-active" data-dashboard-tab-target="overview" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">home</span>{{ 'creator_dashboard.dashboard' | t }}</button>
+        <button data-dashboard-tab-target="add-product" data-dashboard-new-product type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">add_circle</span>{{ 'creator_dashboard.add_product' | t }}</button>
+        <button data-dashboard-tab-target="my-products" data-dashboard-manage-collection type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">inventory_2</span>{{ 'creator_dashboard.my_products' | t }}</button>
+        <button data-dashboard-tab-target="referrals" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">group_add</span>{{ 'creator_dashboard.referrals' | t }}</button>
+        <button data-dashboard-tab-target="sales" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">monitoring</span>{{ 'creator_dashboard.sales_earnings' | t }}</button>
+        <button data-dashboard-tab-target="withdraw" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">payments</span>{{ 'creator_dashboard.withdraw' | t }}</button>
+        <button data-dashboard-tab-target="account" type="button"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">account_circle</span>{{ 'creator_dashboard.account' | t }}</button>
       </nav>
       <nav class="customhouse-sidebar-nav customhouse-sidebar-nav--secondary">
-        <a href="/pages/contact"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">help</span>Support</a>
-        <a href="{{ routes.account_logout_url }}"><span class="material-symbols-outlined notranslate customhouse-logout-icon" translate="no" aria-hidden="true">logout</span>Logout</a>
+        <a href="/pages/contact"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">help</span>{{ 'creator_dashboard.support' | t }}</a>
+        <a href="{{ routes.account_logout_url }}"><span class="material-symbols-outlined notranslate customhouse-logout-icon" translate="no" aria-hidden="true">logout</span>{{ 'creator_dashboard.logout' | t }}</a>
       </nav>
       <div class="customhouse-sidebar-cta">
-        <strong>Create. Design. Earn.</strong>
-        <p>Turn your ideas into amazing products and earn with every sale.</p>
-        <button data-dashboard-tab-target="add-product" data-dashboard-new-product type="button">Start Designing <span aria-hidden="true">→</span></button>
+        <strong>{{ 'creator_dashboard.create_design_earn' | t }}</strong>
+        <p>{{ 'creator_dashboard.cta_description' | t }}</p>
+        <button data-dashboard-tab-target="add-product" data-dashboard-new-product type="button">{{ 'creator_dashboard.start_designing' | t }} <span aria-hidden="true">→</span></button>
       </div>
     </aside>
 
     <main class="customhouse-dashboard-main">
       <header class="customhouse-dashboard-topbar">
-        <button class="customhouse-dashboard-menu" type="button" aria-label="Dashboard menu"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">menu</span></button>
-        <a class="customhouse-dashboard-topbar-brand" href="{{ routes.root_url }}" aria-label="Custom House home">
+        <button class="customhouse-dashboard-menu" type="button" aria-label="{{ 'creator_dashboard.dashboard_menu' | t | escape }}"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">menu</span></button>
+        <a class="customhouse-dashboard-topbar-brand" href="{{ routes.root_url }}" aria-label="{{ 'creator_dashboard.home' | t | escape }}">
           <img
             class="customhouse-dashboard-brand-image customhouse-dashboard-topbar-brand-image"
             src="https://cdn.shopify.com/s/files/1/1058/3438/1657/files/Screenshot_43-removebg-preview.png?v=1783406189"
@@ -84,11 +84,11 @@
         </a>
         <div class="customhouse-dashboard-topbar-profile">
           <div class="customhouse-creator-notifications" data-dashboard-notifications>
-            <button class="customhouse-notification-dot" data-dashboard-notification-toggle data-has-unread="false" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="customhouse-creator-notification-panel"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">notifications</span></button>
+            <button class="customhouse-notification-dot" data-dashboard-notification-toggle data-has-unread="false" type="button" aria-label="{{ 'creator_dashboard.notifications' | t | escape }}" aria-expanded="false" aria-controls="customhouse-creator-notification-panel"><span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">notifications</span></button>
             <section id="customhouse-creator-notification-panel" data-dashboard-notification-panel hidden>
-              <header><strong>Notifications</strong><button type="button" data-dashboard-notification-close aria-label="Close notifications">×</button></header>
+              <header><strong>{{ 'creator_dashboard.notifications' | t }}</strong><button type="button" data-dashboard-notification-close aria-label="{{ 'creator_dashboard.close_notifications' | t | escape }}">×</button></header>
               <div class="customhouse-notification-list" data-dashboard-notification-list></div>
-              <p class="customhouse-notification-empty" data-dashboard-notification-empty>No new notifications yet.</p>
+              <p class="customhouse-notification-empty" data-dashboard-notification-empty>{{ 'creator_dashboard.no_notifications' | t }}</p>
             </section>
           </div>
           <strong data-dashboard-top-name></strong>
@@ -96,34 +96,34 @@
         </div>
       </header>
 
-      <section class="customhouse-dashboard-tabs-rail" data-dashboard-tabs-rail aria-label="Creator dashboard tabs">
+      <section class="customhouse-dashboard-tabs-rail" data-dashboard-tabs-rail aria-label="{{ 'creator_dashboard.tabs' | t | escape }}">
       <div class="customhouse-dashboard-tab-panel is-active" data-dashboard-tab-panel="overview">
         <section class="customhouse-dashboard-hero">
           <div>
-            <span class="customhouse-dashboard-hero__kicker">Welcome back,</span>
+            <span class="customhouse-dashboard-hero__kicker">{{ 'creator_dashboard.welcome_back' | t }}</span>
             <h2 data-dashboard-heading>{{ block.settings.heading }}</h2>
-            <p>Here's what's happening with your store today.</p>
+            <p>{{ 'creator_dashboard.store_today' | t }}</p>
           </div>
           <div class="customhouse-store-card">
             <div class="customhouse-store-card__heading">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">storefront</span>
               <div class="customhouse-store-card__copy">
-                <strong>Your Store</strong>
+                <strong>{{ 'creator_dashboard.your_store' | t }}</strong>
                 <a class="customhouse-profile-link" data-dashboard-public-link hidden></a>
               </div>
             </div>
             <div class="customhouse-store-card__actions">
               <a class="customhouse-secondary-button" data-dashboard-view-store href="{{ routes.root_url }}" target="_blank" rel="noreferrer" hidden>
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">open_in_new</span>
-                <span>View store</span>
+                <span>{{ 'creator_dashboard.view_store' | t }}</span>
               </a>
               <button type="button" data-dashboard-copy-store>
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">content_copy</span>
-                <span>Copy link</span>
+                <span>{{ 'creator_dashboard.copy_link' | t }}</span>
               </button>
               <button type="button" data-dashboard-share-store aria-expanded="false">
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">ios_share</span>
-                <span>Share</span>
+                <span>{{ 'creator_dashboard.share' | t }}</span>
               </button>
             </div>
             <div class="customhouse-store-share-menu" data-dashboard-share-menu hidden>
@@ -131,35 +131,35 @@
               <a data-dashboard-share-x target="_blank" rel="noreferrer">X</a>
               <a data-dashboard-share-whatsapp target="_blank" rel="noreferrer">WhatsApp</a>
               <a data-dashboard-share-linkedin target="_blank" rel="noreferrer">LinkedIn</a>
-              <button type="button" data-dashboard-share-instagram-copy>Copy link for Instagram</button>
+              <button type="button" data-dashboard-share-instagram-copy>{{ 'creator_dashboard.copy_instagram' | t }}</button>
             </div>
             <span class="customhouse-copy-feedback" data-dashboard-copy-store-message role="status" aria-live="polite"></span>
           </div>
         </section>
 
-        <div class="customhouse-dashboard-grid" aria-label="Creator overview">
+        <div class="customhouse-dashboard-grid" aria-label="{{ 'creator_dashboard.overview' | t | escape }}">
           <details class="customhouse-dashboard-stat" data-stat-icon="money">
             <summary>
-              <span>Total Sales</span>
-              <strong data-dashboard-total-sales>Not configured</strong>
-              <small>All time</small>
+              <span>{{ 'creator_dashboard.total_sales' | t }}</span>
+              <strong data-dashboard-total-sales>{{ 'creator_dashboard.not_configured' | t }}</strong>
+              <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
             <p>Paid creator-product sales after line discounts and refunds.</p>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="wallet">
             <summary>
-              <span>Total Earnings</span>
+              <span>{{ 'creator_dashboard.total_earnings' | t }}</span>
               <span hidden>Commission earnings</span>
-              <strong data-dashboard-total-earnings>Not configured</strong>
-              <small>All time</small>
+              <strong data-dashboard-total-earnings>{{ 'creator_dashboard.not_configured' | t }}</strong>
+              <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
             <p>Includes <span data-dashboard-commission-rate>20%</span> creator sales earnings plus final referral entitlement.</p>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="bag">
             <summary>
-              <span>Total Orders</span>
-              <strong data-dashboard-orders>Not configured</strong>
-              <small>All time</small>
+              <span>{{ 'creator_dashboard.total_orders' | t }}</span>
+              <strong data-dashboard-orders>{{ 'creator_dashboard.not_configured' | t }}</strong>
+              <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
             <p>Unique paid orders containing creator-attributed products.</p>
           </details>
@@ -207,12 +207,12 @@
 
         <section class="customhouse-dashboard-section customhouse-earnings-panel" id="customhouse-earnings-overview">
           <div class="customhouse-section-heading">
-            <h3>Earnings Overview</h3>
-            <span>This Month</span>
+            <h3>{{ 'creator_dashboard.earnings_overview' | t }}</h3>
+            <span>{{ 'creator_dashboard.this_month' | t }}</span>
           </div>
-          <strong data-dashboard-total-earnings>Not configured</strong>
-          <small>Total Earnings</small>
-          <p><b>0%</b> vs last month</p>
+          <strong data-dashboard-total-earnings>{{ 'creator_dashboard.not_configured' | t }}</strong>
+          <small>{{ 'creator_dashboard.total_earnings' | t }}</small>
+          <p><b>0%</b> {{ 'creator_dashboard.vs_last_month' | t }}</p>
           <div class="customhouse-earnings-chart" data-dashboard-earnings-chart aria-label="Commission earnings by date"></div>
         </section>
         </div>
@@ -385,44 +385,44 @@
         </section>
       </section>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-profile-panel" data-dashboard-tab-panel="account" aria-label="Creator profile settings">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-profile-panel" data-dashboard-tab-panel="account" aria-label="{{ 'creator_dashboard.account_settings' | t | escape }}">
         <div class="customhouse-profile-header customhouse-account-hero">
           <div class="customhouse-profile-copy">
             <div class="customhouse-profile-title-row">
-              <h3>Account</h3>
-              <button class="customhouse-profile-edit-icon" data-dashboard-edit-profile-icon type="button" aria-label="Edit creator profile">
+              <h3>{{ 'creator_dashboard.account' | t }}</h3>
+              <button class="customhouse-profile-edit-icon" data-dashboard-edit-profile-icon type="button" aria-label="{{ 'creator_dashboard.edit_profile' | t | escape }}">
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">edit</span>
               </button>
             </div>
-            <p class="customhouse-account-intro">Manage your creator profile and collection settings.</p>
+            <p class="customhouse-account-intro">{{ 'creator_dashboard.manage_profile' | t }}</p>
           </div>
-          <aside class="customhouse-account-summary-card" aria-label="Creator account summary">
+          <aside class="customhouse-account-summary-card" aria-label="{{ 'creator_dashboard.account_summary' | t | escape }}">
             <div class="customhouse-account-summary-avatar">
               <img data-dashboard-account-image alt="" hidden width="72" height="72">
               <span data-dashboard-account-avatar-fallback>CH</span>
             </div>
             <div>
-              <strong data-dashboard-account-summary-name>Creator</strong>
-              <a data-dashboard-account-summary-collection href="{{ routes.root_url }}" hidden>Creator collection</a>
+              <strong data-dashboard-account-summary-name>{{ 'creator_dashboard.creator' | t }}</strong>
+              <a data-dashboard-account-summary-collection href="{{ routes.root_url }}" hidden>{{ 'creator_dashboard.creator_collection' | t }}</a>
             </div>
-            <span class="customhouse-account-status-pill" data-dashboard-account-summary-status>Approved</span>
+            <span class="customhouse-account-status-pill" data-dashboard-account-summary-status>{{ 'creator_dashboard.approved' | t }}</span>
             <p class="customhouse-account-summary-bio" data-dashboard-bio></p>
           </aside>
-          <aside class="customhouse-account-public-card" aria-label="Public creator profile">
+          <aside class="customhouse-account-public-card" aria-label="{{ 'creator_dashboard.public_profile' | t | escape }}">
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">podcasts</span>
             <div>
-              <strong>Your public profile</strong>
-              <small>Share your collection with the world.</small>
+              <strong>{{ 'creator_dashboard.your_public_profile' | t }}</strong>
+              <small>{{ 'creator_dashboard.share_world' | t }}</small>
             </div>
             <a class="customhouse-profile-social-link" data-dashboard-social-link target="_blank" rel="noreferrer" hidden></a>
           </aside>
         </div>
-        <section class="customhouse-account-details" id="customhouse-account-details" data-dashboard-account-details aria-label="Account details">
+        <section class="customhouse-account-details" id="customhouse-account-details" data-dashboard-account-details aria-label="{{ 'creator_dashboard.account_details' | t | escape }}">
           <header class="customhouse-account-section-heading">
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">account_circle</span>
             <div>
-              <h4>Account details</h4>
-              <p>View and manage your information</p>
+              <h4>{{ 'creator_dashboard.account_details' | t }}</h4>
+              <p>{{ 'creator_dashboard.manage_information' | t }}</p>
             </div>
             <button class="customhouse-account-mobile-toggle" data-dashboard-account-toggle="details" type="button" aria-controls="customhouse-account-details" aria-expanded="false" aria-label="Toggle account details">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">chevron_right</span>
@@ -430,76 +430,76 @@
           </header>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">person</span>
-            <span>Display Name</span>
-            <strong data-dashboard-account-display-name>Not provided</strong>
+            <span>{{ 'creator_dashboard.display_name' | t }}</span>
+            <strong data-dashboard-account-display-name>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">verified_user</span>
-            <span>Legal Name</span>
-            <strong data-dashboard-account-legal-name>Not provided</strong>
+            <span>{{ 'creator_dashboard.legal_name' | t }}</span>
+            <strong data-dashboard-account-legal-name>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">mail</span>
-            <span>Email</span>
-            <strong data-dashboard-account-email>Not provided</strong>
+            <span>{{ 'creator_dashboard.email' | t }}</span>
+            <strong data-dashboard-account-email>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">location_city</span>
-            <span>City</span>
-            <strong data-dashboard-account-city>Not provided</strong>
+            <span>{{ 'creator_dashboard.city' | t }}</span>
+            <strong data-dashboard-account-city>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">language</span>
-            <span>Country</span>
-            <strong data-dashboard-account-country>Not provided</strong>
+            <span>{{ 'creator_dashboard.country' | t }}</span>
+            <strong data-dashboard-account-country>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">alternate_email</span>
-            <span>Creator Handle</span>
-            <strong data-dashboard-account-handle>Not provided</strong>
+            <span>{{ 'creator_dashboard.creator_handle' | t }}</span>
+            <strong data-dashboard-account-handle>{{ 'creator_dashboard.not_provided' | t }}</strong>
             <a data-dashboard-account-handle-link href="{{ routes.root_url }}" hidden></a>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">health_and_safety</span>
-            <span>Creator Status</span>
-            <strong data-dashboard-account-status>Approved</strong>
+            <span>{{ 'creator_dashboard.creator_status' | t }}</span>
+            <strong data-dashboard-account-status>{{ 'creator_dashboard.approved' | t }}</strong>
           </div>
           <div>
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">contract</span>
-            <span>Terms Agreement</span>
-            <strong data-dashboard-account-terms>Not provided</strong>
+            <span>{{ 'creator_dashboard.terms_agreement' | t }}</span>
+            <strong data-dashboard-account-terms>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
           <div class="customhouse-account-details__wide">
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">link</span>
-            <span>Portfolio / Social</span>
-            <a data-dashboard-account-portfolio href="#" target="_blank" rel="noreferrer">Not provided</a>
+            <span>{{ 'creator_dashboard.portfolio_social' | t }}</span>
+            <a data-dashboard-account-portfolio href="#" target="_blank" rel="noreferrer">{{ 'creator_dashboard.not_provided' | t }}</a>
           </div>
           <div class="customhouse-account-details__wide">
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">storefront</span>
-            <span>Collection</span>
-            <strong data-dashboard-account-collection-name>Not provided</strong>
-            <a data-dashboard-account-collection href="{{ routes.root_url }}" target="_blank" rel="noreferrer">Not provided</a>
+            <span>{{ 'creator_dashboard.collection' | t }}</span>
+            <strong data-dashboard-account-collection-name>{{ 'creator_dashboard.not_provided' | t }}</strong>
+            <a data-dashboard-account-collection href="{{ routes.root_url }}" target="_blank" rel="noreferrer">{{ 'creator_dashboard.not_provided' | t }}</a>
           </div>
           <div class="customhouse-account-details__full">
             <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">chat</span>
-            <span>Creator Bio</span>
-            <strong data-dashboard-account-bio>Not provided</strong>
+            <span>{{ 'creator_dashboard.creator_bio' | t }}</span>
+            <strong data-dashboard-account-bio>{{ 'creator_dashboard.not_provided' | t }}</strong>
           </div>
         </section>
-        <section class="customhouse-collection-banner-manager" aria-label="Collection banner">
+        <section class="customhouse-collection-banner-manager" aria-label="{{ 'creator_dashboard.collection_banner' | t | escape }}">
           <header class="customhouse-banner-header">
             <div>
-              <h4>Collection Banner</h4>
-              <p>Customize the header of your public collection.</p>
+              <h4>{{ 'creator_dashboard.collection_banner' | t }}</h4>
+              <p>{{ 'creator_dashboard.customize_collection_header' | t }}</p>
             </div>
             <span data-dashboard-banner-updated hidden></span>
           </header>
           <div class="customhouse-banner-preview" data-dashboard-banner-preview>
-            <img data-dashboard-banner-preview-image alt="Collection banner preview" width="1920" height="600" hidden>
+            <img data-dashboard-banner-preview-image alt="{{ 'creator_dashboard.collection_banner' | t | escape }}" width="1920" height="600" hidden>
             <div data-dashboard-banner-preview-empty>
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">image</span>
-              <strong>No collection banner yet</strong>
-              <small>Recommended 1920 x 600 px</small>
+              <strong>{{ 'creator_dashboard.no_banner' | t }}</strong>
+              <small>{{ 'creator_dashboard.recommended_banner' | t }}</small>
             </div>
             <div class="customhouse-banner-preview-copy">
               <strong data-dashboard-banner-preview-title></strong>
@@ -509,36 +509,36 @@
           <form class="customhouse-banner-form" data-dashboard-banner-form>
             <input type="hidden" name="intent" value="save">
             <div class="customhouse-banner-field-group customhouse-banner-upload-group">
-              <span>Banner image</span>
+              <span>{{ 'creator_dashboard.banner_image' | t }}</span>
               <label class="customhouse-banner-upload">
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">upload</span>
-                <strong data-dashboard-banner-upload-label>Upload banner</strong>
+                <strong data-dashboard-banner-upload-label>{{ 'creator_dashboard.upload_banner' | t }}</strong>
                 <input data-dashboard-banner-input type="file" name="bannerImage" accept="image/jpeg,image/png,image/webp">
               </label>
-              <small>JPG, PNG or WebP · Recommended 1920 x 600 px</small>
+              <small>{{ 'creator_dashboard.banner_file_help' | t }}</small>
               <em data-dashboard-banner-selected hidden></em>
             </div>
             <label class="customhouse-banner-field-group">
-              <span>Banner title</span>
-              <input data-dashboard-banner-title name="bannerTitle" maxlength="120" autocomplete="off" placeholder="Featured collection title">
+              <span>{{ 'creator_dashboard.banner_title' | t }}</span>
+              <input data-dashboard-banner-title name="bannerTitle" maxlength="120" autocomplete="off" placeholder="{{ 'creator_dashboard.featured_collection_title' | t | escape }}">
             </label>
             <label class="customhouse-banner-field-group">
-              <span>Description</span>
-              <textarea data-dashboard-banner-subtitle name="bannerSubtitle" maxlength="500" rows="2" placeholder="A short subtitle for your collection"></textarea>
+              <span>{{ 'creator_dashboard.description' | t }}</span>
+              <textarea data-dashboard-banner-subtitle name="bannerSubtitle" maxlength="500" rows="2" placeholder="{{ 'creator_dashboard.collection_subtitle' | t | escape }}"></textarea>
             </label>
             <p data-dashboard-banner-message role="status" aria-live="polite" hidden></p>
             <div class="customhouse-banner-actions">
-              <button type="button" class="customhouse-banner-remove" data-dashboard-banner-remove>Remove banner</button>
-              <button type="submit" data-dashboard-banner-save>Save changes</button>
+              <button type="button" class="customhouse-banner-remove" data-dashboard-banner-remove>{{ 'creator_dashboard.remove_banner' | t }}</button>
+              <button type="submit" data-dashboard-banner-save>{{ 'creator_dashboard.save_changes' | t }}</button>
             </div>
           </form>
         </section>
         <div class="customhouse-account-lower-grid">
           <div class="customhouse-commission-panel">
             <span class="customhouse-commission-icon" aria-hidden="true">$</span>
-            <span>Commission Rate</span>
+            <span>{{ 'creator_dashboard.commission_rate' | t }}</span>
             <strong data-dashboard-commission-rate>20%</strong>
-            <small>on all eligible sales</small>
+            <small>{{ 'creator_dashboard.eligible_sales' | t }}</small>
           </div>
           <form class="customhouse-profile-actions" id="customhouse-account-actions" data-dashboard-image-form>
             <header class="customhouse-account-section-heading">

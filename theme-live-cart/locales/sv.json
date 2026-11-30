@@ -333,6 +333,32 @@
     "blog_post_date": "Datum",
     "blog_post_description": "Ett utdrag ur bloggpostens innehåll"
   },
+  "customhouse": {
+    "home": "Hem",
+    "collections": "Kollektioner",
+    "breadcrumb": "Brödsmulor",
+    "base_products": "Basprodukter",
+    "customize": "Designa nu",
+    "view_product": "Spana in",
+    "start_designing": "Börja designa",
+    "product_categories": "Produktkategorier",
+    "product_media_thumbnails": "Miniatyrbilder för produktmedia",
+    "product_image_coming": "Produktbild kommer snart",
+    "production_highlights": "Produktionsfördelar",
+    "product_actions": "Produktåtgärder",
+    "quantity": "Antal",
+    "one_size": "En storlek",
+    "decrease_quantity": "Minska antal",
+    "increase_quantity": "Öka antal",
+    "customize_first": "Designa produkten innan du lägger den i varukorgen.",
+    "variant_add_rejected": "Shopify tillät inte att den här varianten lades till.",
+    "added_redirecting": "Tillagd i varukorgen. Omdirigerar…",
+    "variant_add_error": "Varianten kunde inte läggas till. Kontrollera överförsäljning och marknadstillgänglighet i Shopify.",
+    "design_studio_steps": "Steg i designverktyget",
+    "collection_not_configured": "Produktkollektionen är inte konfigurerad.",
+    "share_article": "Dela den här artikeln",
+    "share": "Dela"
+  },
   "products": {
     "product": {
       "add_to_cart": "Lägg till i varukorgen",

@@ -1,5 +1,6 @@
 import db from "../db.server.ts";
 import { safeJson } from "./domain.ts";
+import { resolveLocale, type AppLocale } from "./localization.ts";
 
 type WelcomeEmailCreator = {
   id: string;
@@ -51,8 +52,18 @@ export const CREATOR_WELCOME_EMAIL_ENVIRONMENT_KEYS = [
   "CREATOR_WELCOME_EMAIL_WEBHOOK_SECRET",
 ] as const;
 
-export const DEFAULT_CREATOR_WELCOME_SUBJECT = "Welcome to CustomHouse Creator";
-export const DEFAULT_CREATOR_WELCOME_BODY = `Welcome to CustomHouse Creator, {{creator_name}}!
+export const DEFAULT_CREATOR_WELCOME_SUBJECT = "Välkommen till CustomHouse Creator";
+export const DEFAULT_CREATOR_WELCOME_BODY = `Välkommen till CustomHouse Creator, {{creator_name}}!
+
+Nästa steg:
+1. Öppna din Creator Dashboard: {{dashboard_url}}
+2. Fyll i din profil och lägg till en banner för din kollektion.
+3. Skapa din första produkt genom att välja en färg och en tryckmetod.
+
+Tips: använd en tydlig produkttitel, förhandsgranska varje placering och skicka bara in material som du har rätt att använda.`;
+
+export const ENGLISH_CREATOR_WELCOME_SUBJECT = "Welcome to CustomHouse Creator";
+export const ENGLISH_CREATOR_WELCOME_BODY = `Welcome to CustomHouse Creator, {{creator_name}}!
 
 Next steps:
 1. Open your Creator Dashboard: {{dashboard_url}}
@@ -60,6 +71,18 @@ Next steps:
 3. Create your first product by choosing one color and one printing method.
 
 Tips & tricks: use a clear product title, preview every placement, and submit only artwork you have the rights to use.`;
+
+export function creatorWelcomeEmailDefaults(locale?: AppLocale | string | null) {
+  return resolveLocale(locale) === "en"
+    ? {
+        subject: ENGLISH_CREATOR_WELCOME_SUBJECT,
+        body: ENGLISH_CREATOR_WELCOME_BODY,
+      }
+    : {
+        subject: DEFAULT_CREATOR_WELCOME_SUBJECT,
+        body: DEFAULT_CREATOR_WELCOME_BODY,
+      };
+}
 
 export function cleanWelcomeEmailContent(subject: unknown, body: unknown) {
   const clean = (value: unknown, limit: number) =>

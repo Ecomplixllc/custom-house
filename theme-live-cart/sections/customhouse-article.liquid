@@ -844,8 +844,8 @@
               {% endif %}
 
               {% if section.settings.show_share_buttons %}
-                <nav class="customhouse-article__share" aria-label="Share this article">
-                  <span class="customhouse-article__share-label">Share</span>
+                <nav class="customhouse-article__share" aria-label="{{ 'customhouse.share_article' | t | escape }}">
+                  <span class="customhouse-article__share-label">{{ 'customhouse.share' | t }}</span>
                   <a class="customhouse-article__share-link" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener noreferrer">Facebook</a>
                   <a class="customhouse-article__share-link" href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ share_title }}" target="_blank" rel="noopener noreferrer">X</a>
                   <a class="customhouse-article__share-link" href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ share_url }}&amp;title={{ share_title }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>

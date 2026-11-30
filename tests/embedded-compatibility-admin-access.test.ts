@@ -25,7 +25,7 @@ const internalTarget = "/app/creator-products/compatibility";
 test("embedded Admin navigation exposes Compatibility / Legacy Repair", () => {
   assert.match(
     appRoute,
-    /<s-link href="\/app\/creator-products\/compatibility">\s*Compatibility \/ Legacy Repair\s*<\/s-link>/,
+    /<s-link href=\{localizedHref\("\/app\/creator-products\/compatibility"\)\}>\s*\{t\("admin\.nav\.compatibility"\)\}\s*<\/s-link>/,
   );
 });
 
@@ -82,17 +82,17 @@ test("unauthenticated requests cannot reach compatibility data or mutations", ()
 });
 
 test("existing embedded navigation and compatibility back navigation remain intact", () => {
-  for (const label of [
-    "Dashboard",
-    "Creators",
-    "Referrals",
-    "Products",
-    "Creator Products",
-    "Creator Orders",
-    "Payouts",
-    "Settings",
+  for (const key of [
+    "dashboard",
+    "creators",
+    "referrals",
+    "products",
+    "creatorProducts",
+    "creatorOrders",
+    "payouts",
+    "settings",
   ]) {
-    assert.ok(appRoute.includes(`>${label}</s-link>`));
+    assert.ok(appRoute.includes(`t("admin.nav.${key}")`));
   }
   assert.match(
     compatibilityRoute,

@@ -2,6 +2,7 @@ import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "re
 import { Form, Link, useLoaderData } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AdminStyles, SafeAdminError } from "../components/admin-ui";
+import { useLocalization } from "../localization";
 import db from "../db.server";
 import { authenticate } from "../shopify.server";
 import {
@@ -14,6 +15,12 @@ import {
 } from "../services/creator-orders.server";
 import { creatorEarning } from "../services/creator-sales";
 import { formatMinorMoney } from "../services/money";
+import {
+  localeFromRequest,
+  localeTag,
+  translate,
+  type AppLocale,
+} from "../services/localization";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RANGE_DAYS = 30;
@@ -30,8 +37,8 @@ function dayKey(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-function monthDay(date: Date) {
-  return new Intl.DateTimeFormat("en", {
+function monthDay(date: Date, locale: AppLocale) {
+  return new Intl.DateTimeFormat(localeTag(locale), {
     month: "short",
     day: "numeric",
   }).format(date);
@@ -89,8 +96,25 @@ function makeLinePoints(values: number[], max: number) {
     .join(" ");
 }
 
-function readableAction(action: string, entityType: string) {
-  const labels: Record<string, string> = {
+function readableAction(action: string, entityType: string, locale: AppLocale) {
+  const labels: Record<string, Record<string, string>> = {
+    sv: {
+      "application.approved": "Creator-ansökan godkänd",
+      "application.rejected": "Creator-ansökan avvisad",
+      "application.submitted": "Ny Creator-ansökan inskickad",
+      "creator.application.submitted": "Ny Creator-ansökan inskickad",
+      "creator.application.resubmitted": "Creator-ansökan inskickad på nytt",
+      "creator.application.rejected": "Creator-ansökan avvisad",
+      "creator.approved": "Creator godkänd",
+      "creator.reactivated": "Creator återaktiverad",
+      "creator.suspended": "Creator avstängd",
+      "submission.approved": "Designinsändning godkänd",
+      "submission.published": "Produkt publicerad",
+      "submission.rejected": "Designinsändning avvisad",
+      "submission.failed": "Publiceringsjobbet misslyckades",
+      "privacy.data_request": "Dataskyddsbegäran registrerad",
+    },
+    en: {
     "application.approved": "Creator application approved",
     "application.rejected": "Creator application rejected",
     "application.submitted": "New creator application submitted",
@@ -105,19 +129,35 @@ function readableAction(action: string, entityType: string) {
     "submission.rejected": "Design submission rejected",
     "submission.failed": "Publishing job failed",
     "privacy.data_request": "Privacy data request recorded",
+    },
   };
-  return labels[action] ?? `${action.replaceAll(".", " ")} on ${entityType}`;
+  return labels[locale][action] ??
+    (locale === "en"
+      ? `${action.replaceAll(".", " ")} on ${entityType}`
+      : `${action.replaceAll(".", " ")} för ${entityType}`);
 }
 
-function timeAgo(date: Date) {
+function timeAgo(date: Date, locale: AppLocale) {
   const seconds = Math.max(1, Math.floor((Date.now() - date.getTime()) / 1000));
-  if (seconds < 60) return "just now";
+  if (seconds < 60) return translate(locale, "admin.dashboard.justNow");
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  if (minutes < 60) return translate(
+    locale,
+    minutes === 1 ? "admin.dashboard.minuteAgo" : "admin.dashboard.minutesAgo",
+    { count: minutes },
+  );
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  if (hours < 24) return translate(
+    locale,
+    hours === 1 ? "admin.dashboard.hourAgo" : "admin.dashboard.hoursAgo",
+    { count: hours },
+  );
   const days = Math.floor(hours / 24);
-  return `${days} day${days === 1 ? "" : "s"} ago`;
+  return translate(
+    locale,
+    days === 1 ? "admin.dashboard.dayAgo" : "admin.dashboard.daysAgo",
+    { count: days },
+  );
 }
 
 function compactCount(value: number) {
@@ -142,6 +182,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
+  const locale = localeFromRequest(request);
   const shop = session.shop;
   const today = startOfDay(new Date());
   const rangeStart = addDays(today, -(RANGE_DAYS - 1));
@@ -408,17 +449,18 @@ export async function loader({ request }: LoaderFunctionArgs) {
   );
 
   return {
-    dateRange: `${monthDay(rangeStart)} - ${monthDay(today)}, ${today.getFullYear()}`,
+    locale,
+    dateRange: `${monthDay(rangeStart, locale)} – ${monthDay(today, locale)}, ${today.getFullYear()}`,
     metrics: [
       {
-        label: "Total Creators",
+        label: translate(locale, "admin.dashboard.totalCreators"),
         value: formatInteger(totalCreators),
         delta: formatDelta(percentChange(currentCreators, previousCreators)),
         tone: metricTone(percentChange(currentCreators, previousCreators)),
         icon: "creators",
       },
       {
-        label: "Pending Applications",
+        label: translate(locale, "admin.dashboard.pendingApplications"),
         value: formatInteger(pendingApplications),
         delta: formatDelta(
           percentChange(currentApplications, previousApplications),
@@ -429,7 +471,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
         icon: "applications",
       },
       {
-        label: "Total Orders",
+        label: translate(locale, "admin.dashboard.totalOrders"),
         value: formatInteger(totalOrders.length),
         delta: formatDelta(
           percentChange(currentOrders.length, previousOrders.length),
@@ -440,7 +482,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
         icon: "orders",
       },
       {
-        label: "Total Products",
+        label: translate(locale, "admin.dashboard.totalProducts"),
         value: formatInteger(totalProducts),
         delta: formatDelta(
           percentChange(currentProductsCount, previousProductsCount),
@@ -451,7 +493,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
         icon: "products",
       },
       {
-        label: "Total Sales",
+        label: translate(locale, "admin.dashboard.totalSales"),
         value: formatMoney(allSales, currencyCode),
         delta: formatDelta(percentChange(currentSales, previousSales)),
         tone: metricTone(percentChange(currentSales, previousSales)),
@@ -460,7 +502,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     ],
     chart: {
       labels: [days[0], days[5], days[10], days[15], days[20], days[25], days[29]].map(
-        monthDay,
+        (date) => monthDay(date, locale),
       ),
       salesPoints: makeLinePoints(salesValues, chartMax),
       orderPoints: makeLinePoints(
@@ -472,22 +514,22 @@ export async function loader({ request }: LoaderFunctionArgs) {
     },
     status: [
       {
-        label: "Approved",
+        label: translate(locale, "admin.dashboard.approved"),
         value: statusCounts.get("APPROVED") ?? 0,
         color: "#47bd78",
       },
       {
-        label: "Pending",
+        label: translate(locale, "admin.dashboard.pending"),
         value: statusCounts.get("PENDING") ?? 0,
         color: "#ffb74a",
       },
       {
-        label: "Rejected",
+        label: translate(locale, "admin.dashboard.rejected"),
         value: statusCounts.get("REJECTED") ?? 0,
         color: "#ef5350",
       },
       {
-        label: "Suspended",
+        label: translate(locale, "admin.dashboard.suspended"),
         value: statusCounts.get("SUSPENDED") ?? 0,
         color: "#a7afbd",
       },
@@ -499,10 +541,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
       id: item.id,
       message:
         item.entityType === "Creator" && activityCreatorNames.get(item.entityId)
-          ? `${activityCreatorNames.get(item.entityId)} ${readableAction(item.action, item.entityType).replace(/^Creator /, "").replace(/^New creator application submitted$/, "submitted a creator application").replace(/^Creator application resubmitted$/, "resubmitted a creator application").replace(/^Creator application rejected$/, "was rejected as a creator").replace(/^approved$/, "was approved as a creator").replace(/^reactivated$/, "was reactivated").replace(/^suspended$/, "was suspended")}`
-          : readableAction(item.action, item.entityType),
+          ? `${activityCreatorNames.get(item.entityId)} — ${readableAction(item.action, item.entityType, locale)}`
+          : readableAction(item.action, item.entityType, locale),
       actor: item.actorType === "ADMIN" ? "Admin" : item.entityType,
-      time: timeAgo(item.createdAt),
+      time: timeAgo(item.createdAt, locale),
       tone: item.action.includes("failed")
         ? "danger"
         : item.action.includes("rejected")
@@ -528,13 +570,16 @@ export async function loader({ request }: LoaderFunctionArgs) {
       message: item.message,
       actionUrl: item.actionUrl || "/app",
       unread: !item.readAt,
-      time: timeAgo(item.createdAt),
+      time: timeAgo(item.createdAt, locale),
     })),
   };
 }
 
 export default function Dashboard() {
   const data = useLoaderData<typeof loader>();
+  const { t } = useLocalization();
+  const localizedPath = (path: string) =>
+    `${path}${path.includes("?") ? "&" : "?"}locale=${data.locale}`;
   const conicStops = data.status
     .reduce(
       (parts, item) => {
@@ -553,13 +598,13 @@ export default function Dashboard() {
     .stops.join(", ");
 
   return (
-    <s-page heading="Dashboard">
+    <s-page heading={t("admin.dashboard.heading")}>
       <AdminStyles />
       <div className="admin-dashboard">
         <header className="admin-dashboard-header">
           <div>
-            <h1>Dashboard</h1>
-            <p>Welcome back, Admin</p>
+            <h1>{t("admin.dashboard.heading")}</h1>
+            <p>{t("admin.dashboard.welcome")}</p>
           </div>
           <div className="admin-dashboard-tools">
             <button type="button" className="admin-date-pill">
@@ -567,17 +612,17 @@ export default function Dashboard() {
               {data.dateRange}
             </button>
             <details className="admin-notification-menu">
-              <summary className="admin-bell-button" aria-label="Dashboard notifications">
+              <summary className="admin-bell-button" aria-label={t("admin.dashboard.notificationsAria")}>
                 <span className="admin-bell-icon" aria-hidden="true" />
                 {data.notificationBadge ? <strong>{data.notificationBadge}</strong> : null}
               </summary>
               <div className="admin-notification-panel">
                 <header>
-                  <h2>Notifications</h2>
+                  <h2>{t("admin.dashboard.notifications")}</h2>
                   {data.notificationCount > 0 ? (
                     <Form method="post">
                       <button type="submit" name="intent" value="MARK_ALL_NOTIFICATIONS_READ">
-                        Mark all as read
+                        {t("admin.dashboard.markAllRead")}
                       </button>
                     </Form>
                   ) : null}
@@ -598,22 +643,22 @@ export default function Dashboard() {
                         <Form method="post">
                           <input type="hidden" name="notificationId" value={item.id} />
                           <button type="submit" name="intent" value="MARK_NOTIFICATION_READ">
-                            Read
+                            {t("admin.dashboard.read")}
                           </button>
                         </Form>
-                        <Link to={item.actionUrl}>Open</Link>
+                        <Link to={localizedPath(item.actionUrl)}>{t("admin.dashboard.open")}</Link>
                       </article>
                     ))}
                   </div>
                 ) : (
-                  <p className="admin-notification-empty">No notifications yet.</p>
+                  <p className="admin-notification-empty">{t("admin.dashboard.noNotifications")}</p>
                 )}
               </div>
             </details>
           </div>
         </header>
 
-        <section className="admin-kpi-grid" aria-label="Marketplace metrics">
+        <section className="admin-kpi-grid" aria-label={t("admin.dashboard.metricsAria")}>
           {data.metrics.map((metric) => (
             <article className="admin-kpi-card" key={metric.label}>
               <span
@@ -626,7 +671,7 @@ export default function Dashboard() {
                 <small className={`admin-delta admin-delta--${metric.tone}`}>
                   {metric.delta}
                 </small>
-                <em>vs previous 30 days</em>
+                <em>{t("admin.dashboard.previous30Days")}</em>
               </div>
             </article>
           ))}
@@ -635,12 +680,12 @@ export default function Dashboard() {
         <section className="admin-dashboard-main">
           <article className="admin-panel admin-sales-panel">
             <div className="admin-panel-heading">
-              <h2>Sales Overview</h2>
-              <button type="button">Last 30 days</button>
+              <h2>{t("admin.dashboard.salesOverview")}</h2>
+              <button type="button">{t("admin.dashboard.last30Days")}</button>
             </div>
             <div className="admin-chart-legend">
-              <span>Sales</span>
-              <span>Orders</span>
+              <span>{t("admin.dashboard.sales")}</span>
+              <span>{t("admin.dashboard.orders")}</span>
             </div>
             <div className="admin-chart-wrap">
               <div className="admin-chart-scale">
@@ -648,7 +693,7 @@ export default function Dashboard() {
                 <span>{data.chart.midLabel}</span>
                 <span>$0</span>
               </div>
-              <svg viewBox="0 0 560 190" role="img" aria-label="Sales and orders chart">
+              <svg viewBox="0 0 560 190" role="img" aria-label={t("admin.dashboard.salesOrdersChart")}>
                 <path d="M0 40H560M0 95H560M0 150H560" />
                 <polyline className="admin-chart-orders" points={data.chart.orderPoints} />
                 <polyline className="admin-chart-sales" points={data.chart.salesPoints} />
@@ -662,7 +707,7 @@ export default function Dashboard() {
           </article>
 
           <article className="admin-panel admin-status-panel">
-            <h2>Creator Status</h2>
+            <h2>{t("admin.dashboard.creatorStatus")}</h2>
             <div className="admin-status-content">
               <div
                 className="admin-donut"
@@ -690,20 +735,20 @@ export default function Dashboard() {
 
         <section className="admin-panel admin-activity-panel">
           <div className="admin-panel-heading">
-            <h2>Recent Creator Orders</h2>
-            <Link to="/app/creator-orders">View all</Link>
+            <h2>{t("admin.dashboard.recentCreatorOrders")}</h2>
+            <Link to={localizedPath("/app/creator-orders")}>{t("admin.dashboard.viewAll")}</Link>
           </div>
           <div className="dashboard-metric-grid">
             <div className="dashboard-metric-card">
-              <span>New Creator Orders</span>
+              <span>{t("admin.dashboard.newCreatorOrders")}</span>
               <strong>{data.creatorOrders.new}</strong>
             </div>
             <div className="dashboard-metric-card">
-              <span>Ready for Production</span>
+              <span>{t("admin.dashboard.readyForProduction")}</span>
               <strong>{data.creatorOrders.ready}</strong>
             </div>
             <div className="dashboard-metric-card">
-              <span>In Production</span>
+              <span>{t("admin.dashboard.inProduction")}</span>
               <strong>{data.creatorOrders.inProduction}</strong>
             </div>
           </div>
@@ -718,7 +763,7 @@ export default function Dashboard() {
                   <p>
                     {item.orderName} - {item.design}
                   </p>
-                  <Link to={`/app/creator-orders/${item.id}`}>{item.creator}</Link>
+                  <Link to={localizedPath(`/app/creator-orders/${item.id}`)}>{item.creator}</Link>
                   <time>
                     {item.status} | {item.commission}
                   </time>
@@ -727,9 +772,9 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="dashboard-empty">
-              <strong>No creator orders yet.</strong>
+              <strong>{t("admin.dashboard.noCreatorOrders")}</strong>
               <span className="dashboard-muted">
-                Paid creator order lines will appear here after webhooks run.
+                {t("admin.dashboard.creatorOrdersHelp")}
               </span>
             </div>
           )}
@@ -737,8 +782,8 @@ export default function Dashboard() {
 
         <section className="admin-panel admin-activity-panel">
           <div className="admin-panel-heading">
-            <h2>Recent Activity</h2>
-            <Link to="/app/creators">View all activity</Link>
+            <h2>{t("admin.dashboard.recentActivity")}</h2>
+            <Link to={localizedPath("/app/creators")}>{t("admin.dashboard.viewAllActivity")}</Link>
           </div>
           {data.activity.length ? (
             <div className="admin-activity-list">
@@ -749,21 +794,21 @@ export default function Dashboard() {
                     aria-hidden="true"
                   />
                   <p>{item.message}</p>
-                  <Link to="/app/creators">{item.actor}</Link>
+                  <Link to={localizedPath("/app/creators")}>{item.actor}</Link>
                   <time>{item.time}</time>
                 </article>
               ))}
             </div>
           ) : (
             <div className="dashboard-empty">
-              <strong>No activity has been recorded yet.</strong>
+              <strong>{t("admin.dashboard.noActivity")}</strong>
               <span className="dashboard-muted">
-                Creator reviews and synchronization events will appear here.
+                {t("admin.dashboard.activityHelp")}
               </span>
             </div>
           )}
-          <Link className="admin-activity-more" to="/app/creators">
-            View all activity
+          <Link className="admin-activity-more" to={localizedPath("/app/creators")}>
+            {t("admin.dashboard.viewAllActivity")}
           </Link>
         </section>
       </div>
@@ -772,7 +817,7 @@ export default function Dashboard() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Dashboard" />;
+  return <SafeAdminError heading="Custom House" />;
 }
 
 export const headers: HeadersFunction = (args) => boundary.headers(args);

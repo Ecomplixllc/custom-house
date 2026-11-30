@@ -23,6 +23,59 @@ let creatorProductsLoadPromise = null;
 let creatorBaseProductsLoadPromise = null;
 let creatorDashboardLoadPromise = null;
 
+const DASHBOARD_STATE_COPY = {
+  sv: {
+    missing: "Ingen Creator-ansökan hittades.",
+    loggedOut: "Logga in för att öppna din Creator Dashboard.",
+    notSubmitted: "Ingen Creator-ansökan hittades. Ansök om att bli en Creator.",
+    syncConflict: "Ditt Creator-konto behöver granskas av en administratör.",
+    pending: "Din Creator-ansökan granskas.",
+    welcome: "Välkommen, {name}.",
+    rejected: "Din Creator-ansökan avvisades.",
+    rejectedReason: "Din Creator-ansökan avvisades: {reason}",
+    suspended: "Ditt Creator-konto är avstängt.",
+    suspendedReason: "Ditt Creator-konto är avstängt: {reason}",
+    loading: "Laddar...",
+    loadError: "Din Creator Dashboard kunde inte laddas. Försök igen.",
+    displayError: "Din Creator Dashboard kunde inte visas. Uppdatera sidan.",
+    selectedImage: "Vald profilbild",
+    imageSelected: "Bilden har valts. Klicka på Ladda upp för att spara den.",
+    chooseImage: "Välj en bild först.",
+    uploading: "Laddar upp...",
+  },
+  en: {
+    missing: "No creator application was found.",
+    loggedOut: "Please sign in to access your creator dashboard.",
+    notSubmitted: "No creator application was found. Apply to become a creator.",
+    syncConflict: "Your creator account needs administrator review.",
+    pending: "Your creator application is under review.",
+    welcome: "Welcome, {name}.",
+    rejected: "Your creator application was rejected.",
+    rejectedReason: "Your creator application was rejected: {reason}",
+    suspended: "Your creator account is suspended.",
+    suspendedReason: "Your creator account is suspended: {reason}",
+    loading: "Loading...",
+    loadError: "We couldn't load your creator dashboard. Please try again.",
+    displayError: "We couldn't display your creator dashboard. Please refresh the page.",
+    selectedImage: "Selected profile picture",
+    imageSelected: "Image selected. Click upload to save it.",
+    chooseImage: "Choose an image first.",
+    uploading: "Uploading...",
+  },
+};
+
+function dashboardLocale(value) {
+  const candidate = value ?? (typeof document !== "undefined" ? document.documentElement.lang : "");
+  return String(candidate || "").toLowerCase().split(/[-_]/)[0] === "en" ? "en" : "sv";
+}
+
+function dashboardStateText(locale, key, values = {}) {
+  const template = DASHBOARD_STATE_COPY[dashboardLocale(locale)][key] || DASHBOARD_STATE_COPY.sv[key] || key;
+  return template.replace(/\{([a-z]+)\}/gi, (match, name) =>
+    Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match,
+  );
+}
+
 /**
  * @param {{
  *   onSave?: (context: {force: boolean, revision: number}) => unknown,
@@ -103,27 +156,28 @@ export function createCreatorDraftAutosaveController({
   };
 }
 
-export function resolveDashboardState(data) {
-  if (!data || typeof data !== "object") return { state: "CREATOR_RECORD_MISSING", message: "No creator application was found." };
+export function resolveDashboardState(data, locale = "en") {
+  if (!data || typeof data !== "object") return { state: "CREATOR_RECORD_MISSING", message: dashboardStateText(locale, "missing") };
   switch (data.state) {
-    case "LOGGED_OUT": return { state: "LOGGED_OUT", message: "Please sign in to access your creator dashboard." };
-    case "APPLICATION_NOT_SUBMITTED": return { state: "APPLICATION_NOT_SUBMITTED", message: "No creator application was found. Apply to become a creator." };
-    case "NOT_APPLIED": return { state: "NOT_APPLIED", message: "No creator application was found." };
-    case "SYNC_CONFLICT": return { state: "SYNC_CONFLICT", message: "Your creator account needs administrator review.", data };
-    case "PENDING": return { state: "PENDING", message: "Your creator application is under review.", data };
-    case "APPROVED": return { state: "APPROVED", message: `Welcome, ${data.displayName}.`, data };
-    case "REJECTED": return { state: "REJECTED", message: data.rejectionReason ? `Your creator application was rejected: ${data.rejectionReason}` : "Your creator application was rejected.", data };
-    case "SUSPENDED": return { state: "SUSPENDED", message: data.suspensionReason ? `Your creator account is suspended: ${data.suspensionReason}` : "Your creator account is suspended.", data };
-    default: return { state: "CREATOR_RECORD_MISSING", message: "No creator application was found." };
+    case "LOGGED_OUT": return { state: "LOGGED_OUT", message: dashboardStateText(locale, "loggedOut") };
+    case "APPLICATION_NOT_SUBMITTED": return { state: "APPLICATION_NOT_SUBMITTED", message: dashboardStateText(locale, "notSubmitted") };
+    case "NOT_APPLIED": return { state: "NOT_APPLIED", message: dashboardStateText(locale, "missing") };
+    case "SYNC_CONFLICT": return { state: "SYNC_CONFLICT", message: dashboardStateText(locale, "syncConflict"), data };
+    case "PENDING": return { state: "PENDING", message: dashboardStateText(locale, "pending"), data };
+    case "APPROVED": return { state: "APPROVED", message: dashboardStateText(locale, "welcome", { name: data.displayName }), data };
+    case "REJECTED": return { state: "REJECTED", message: data.rejectionReason ? dashboardStateText(locale, "rejectedReason", { reason: data.rejectionReason }) : dashboardStateText(locale, "rejected"), data };
+    case "SUSPENDED": return { state: "SUSPENDED", message: data.suspensionReason ? dashboardStateText(locale, "suspendedReason", { reason: data.suspensionReason }) : dashboardStateText(locale, "suspended"), data };
+    default: return { state: "CREATOR_RECORD_MISSING", message: dashboardStateText(locale, "missing") };
   }
 }
 
 export async function loadDashboardState(request, emit, options = {}) {
-  if (!options.quiet) emit({ state: "LOADING", loading: true, message: "Loading..." });
+  const locale = options.locale || "en";
+  if (!options.quiet) emit({ state: "LOADING", loading: true, message: dashboardStateText(locale, "loading") });
   try {
-    emit({ ...resolveDashboardState(await request()), loading: false });
+    emit({ ...resolveDashboardState(await request(), locale), loading: false });
   } catch {
-    if (!options.quiet) emit({ state: "API_ERROR", loading: false, message: "We couldn't load your creator dashboard. Please try again." });
+    if (!options.quiet) emit({ state: "API_ERROR", loading: false, message: dashboardStateText(locale, "loadError") });
   } finally {
     if (!options.quiet) emit({ state: "LOADING_COMPLETE", loading: false });
   }
@@ -2006,6 +2060,7 @@ export function creatorPitchPrintClientOptions({
   apiKey,
   designId,
   mode,
+  locale = "sv",
   identity,
   product,
   customHouseConfig,
@@ -2025,6 +2080,7 @@ export function creatorPitchPrintClientOptions({
     apiKey,
     designId,
     mode,
+    langCode: normalizePitchPrintLocale(locale),
     userId: identity.userId,
     custom: true,
     isvx: true,
@@ -2062,17 +2118,30 @@ export function creatorPitchPrintClientOptions({
   };
 }
 
-export function configureCreatorPitchPrintLabels(clientGlobal) {
+export function normalizePitchPrintLocale(value) {
+  return String(value || "")
+    .trim()
+    .replace(/_/g, "-")
+    .toLowerCase()
+    .split("-")[0] === "en"
+    ? "en"
+    : "sv";
+}
+
+export function configureCreatorPitchPrintLabels(clientGlobal, locale = "sv") {
   if (!clientGlobal || typeof clientGlobal !== "object") return;
+  const language = normalizePitchPrintLocale(locale);
   const existing = clientGlobal.langEdits && typeof clientGlobal.langEdits === "object"
     ? clientGlobal.langEdits
     : {};
   clientGlobal.langEdits = {
     ...existing,
-    submit_tip: "SUBMIT DESIGN",
-    finish_message: "This is how your design will look. Submit it for admin review now?",
-    confirm_design: "Submit Design",
-    confirm: "Submit Design",
+    submit_tip: language === "en" ? "SUBMIT DESIGN" : "SKICKA IN DESIGN",
+    finish_message: language === "en"
+      ? "This is how your design will look. Submit it for admin review now?"
+      : "Så här kommer din design att se ut. Vill du skicka in den för granskning nu?",
+    confirm_design: language === "en" ? "Submit Design" : "Skicka in design",
+    confirm: language === "en" ? "Submit Design" : "Skicka in design",
   };
 }
 
@@ -2848,13 +2917,14 @@ function bindPitchPrintManager(root) {
         apiKey,
         designId,
         mode,
+        locale: document.documentElement.lang,
         identity,
         product,
         customHouseConfig,
       });
       window.PPCLIENT ||= {};
       window.PPCLIENT.userAccountPath = "/pages/creator-dashboard";
-      configureCreatorPitchPrintLabels(window.PPCLIENT);
+      configureCreatorPitchPrintLabels(window.PPCLIENT, document.documentElement.lang);
       bindCreatorSetupWindowEvents(product, token);
       const client = new Client({
         ...clientOptions,
@@ -6377,8 +6447,7 @@ if (typeof document !== "undefined") {
         if (loading) loading.hidden = true;
         if (message) {
           message.hidden = false;
-          message.textContent =
-            "We couldn't display your creator dashboard. Please refresh the page.";
+          message.textContent = dashboardStateText(dashboardLocale(), "displayError");
           message.classList.add("customhouse-error");
         }
       }
@@ -6387,7 +6456,7 @@ if (typeof document !== "undefined") {
       loadDashboardState(
         () => requestDashboard({ sync: Boolean(options.sync) }),
         emitDashboard,
-        { quiet: Boolean(options.quiet) },
+        { quiet: Boolean(options.quiet), locale: dashboardLocale() },
       );
     bindProfileUpdateModal(root, refreshDashboard, () => latestDashboardData);
     bindCreatorAccountDeactivation(root, refreshDashboard);
@@ -6409,17 +6478,17 @@ if (typeof document !== "undefined") {
       const file = input.files?.[0];
       if (!file) return;
       avatar.src = URL.createObjectURL(file);
-      avatar.alt = "Selected profile picture";
+      avatar.alt = dashboardStateText(dashboardLocale(), "selectedImage");
       avatar.hidden = false;
-      message.textContent = "Image selected. Click upload to save it.";
+      message.textContent = dashboardStateText(dashboardLocale(), "imageSelected");
     });
     form?.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!input?.files?.length) {
-        message.textContent = "Choose an image first.";
+        message.textContent = dashboardStateText(dashboardLocale(), "chooseImage");
         return;
       }
-      message.textContent = "Uploading...";
+      message.textContent = dashboardStateText(dashboardLocale(), "uploading");
       try {
         const uploaded = await uploadProfileImage(form);
         if (

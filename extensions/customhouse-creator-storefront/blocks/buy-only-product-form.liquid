@@ -12,17 +12,38 @@
 {% if is_creator_locked_product %}
   <script src="{{ 'customhouse-native-creator-cart.js' | asset_url }}" defer></script>
   <div class="customhouse-card customhouse-buy-only-form">
-    <dl class="customhouse-buy-only-fixed" aria-label="Creator product details">
-      {% if fixed_color != blank %}<div><dt>Color</dt><dd>{{ fixed_color | escape }}</dd></div>{% endif %}
-      {% if production_method != blank %}<div><dt>Printing method</dt><dd>{{ production_method | replace: 'EMBROIDERY', 'Embroidery' | replace: 'DTF', 'DTF printing' | replace: 'DTG', 'DTG printing' | escape }}</dd></div>{% endif %}
+    <dl class="customhouse-buy-only-fixed" aria-label="{{ 'storefront.creator_product_details' | t | escape }}">
+      {% if fixed_color != blank %}<div><dt>{{ 'storefront.color' | t }}</dt><dd>{{ fixed_color | escape }}</dd></div>{% endif %}
+      {% if production_method != blank %}
+        {% liquid
+          assign production_method_label = production_method
+          case production_method
+            when 'EMBROIDERY'
+              assign production_method_label = 'storefront.embroidery' | t
+            when 'DTF'
+              assign production_method_label = 'storefront.dtf_printing' | t
+            when 'DTG'
+              assign production_method_label = 'storefront.dtg_printing' | t
+          endcase
+        %}
+        <div><dt>{{ 'storefront.printing_method' | t }}</dt><dd>{{ production_method_label | escape }}</dd></div>
+      {% endif %}
     </dl>
     <form
       method="post"
       action="/apps/customhouse/api/native-creator-product-cart"
       data-customhouse-native-creator-cart
       data-product-id="{{ product.id }}"
+      data-cart-invalid-response="{{ 'storefront.cart_invalid_response' | t | escape }}"
+      data-cart-add-failed="{{ 'storefront.cart_add_failed' | t | escape }}"
+      data-cart-no-lines="{{ 'storefront.cart_no_lines' | t | escape }}"
+      data-cart-prepared-add-failed="{{ 'storefront.cart_prepared_add_failed' | t | escape }}"
+      data-add-to-cart="{{ 'storefront.add_to_cart' | t | escape }}"
+      data-preparing-cart="{{ 'storefront.preparing_cart' | t | escape }}"
+      data-preparing-product="{{ 'storefront.preparing_product' | t | escape }}"
+      data-added-to-cart="{{ 'storefront.added_to_cart' | t | escape }}"
     >
-      <label class="customhouse-field">Size
+      <label class="customhouse-field">{{ 'storefront.size' | t }}
         <select name="id">
           {% for variant in product.variants %}
             {% liquid
@@ -45,18 +66,18 @@
           {% endfor %}
         </select>
       </label>
-      <label class="customhouse-field">Quantity<input type="number" name="quantity" min="1" value="1"></label>
-      <p class="customhouse-made-to-order-note">This customized Creator product is made to order and cannot be returned.</p>
+      <label class="customhouse-field">{{ 'storefront.quantity' | t }}<input type="number" name="quantity" min="1" value="1"></label>
+      <p class="customhouse-made-to-order-note">{{ 'storefront.made_to_order_note' | t }}</p>
       <label class="customhouse-field customhouse-acknowledgement">
         <input type="checkbox" name="nonReturnAcknowledged" value="true" required>
-        <span>I understand that this is a customized / made-to-order product and cannot be returned.</span>
+        <span>{{ 'storefront.non_return_acknowledgement' | t }}</span>
       </label>
       <label class="customhouse-field customhouse-acknowledgement">
         <input type="checkbox" name="termsAccepted" value="true" required>
-        <span>I accept the <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
+        <span>{{ 'storefront.terms_prefix' | t }} <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" target="_blank" rel="noopener">{{ 'storefront.terms_link' | t }}</a>.</span>
       </label>
       <p data-customhouse-native-cart-message role="status" aria-live="polite" hidden></p>
-      <button type="submit">{{ block.settings.button }}</button>
+      <button type="submit">{% if block.settings.button == blank %}{{ 'storefront.add_to_cart' | t }}{% else %}{{ block.settings.button }}{% endif %}</button>
     </form>
   </div>
 {% endif %}

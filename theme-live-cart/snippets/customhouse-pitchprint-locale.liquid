@@ -1,0 +1,10 @@
+{%- liquid
+  assign customhouse_pitchprint_locale = request.locale.iso_code | downcase | split: '-' | first
+  unless customhouse_pitchprint_locale == 'en'
+    assign customhouse_pitchprint_locale = 'sv'
+  endunless
+-%}
+<script data-customhouse-pitchprint-locale>
+  window.PPCLIENT = window.PPCLIENT || {};
+  window.PPCLIENT.langCode = {{ customhouse_pitchprint_locale | json }};
+</script>

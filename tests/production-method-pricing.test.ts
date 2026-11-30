@@ -510,7 +510,7 @@ test("admin products page exposes pricing only for public customizable products"
   assert.match(source, /listProductionMethodDefinitions/);
   assert.match(source, /productProductionConfiguration/);
   assert.match(source, /saveProductProductionConfiguration/);
-  assert.match(appShell, /href="\/app\/products"[\s\S]*Products/);
+  assert.match(appShell, /localizedHref\("\/app\/products"\)[\s\S]*t\("admin\.nav\.products"\)/);
 });
 
 test("admin products regression keeps pricing controls visible without an existing row", () => {

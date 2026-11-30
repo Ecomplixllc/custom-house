@@ -57,16 +57,35 @@ type FeeGroup = {
 const TARGET = "$.cart";
 
 const MESSAGES = {
-  nonReturn:
-    "Please confirm that you understand this customized product cannot be returned.",
-  terms: "Please accept the Terms & Conditions before continuing.",
-  fee: "This Creator product's production fee is missing or invalid. Please remove it and add it again.",
-  contract: "This Creator product needs to be republished before checkout.",
-  publicFee:
-    "This customized product's production fee is missing or invalid. Please remove it and add it again.",
-  publicContract:
-    "This customized product needs to be added again before checkout.",
+  sv: {
+    nonReturn:
+      "Bekräfta att du förstår att den här anpassade produkten inte kan returneras.",
+    terms: "Godkänn villkoren innan du fortsätter.",
+    fee: "Produktionsavgiften för den här Creator-produkten saknas eller är ogiltig. Ta bort produkten och lägg till den igen.",
+    contract: "Den här Creator-produkten måste publiceras på nytt före betalning.",
+    publicFee:
+      "Produktionsavgiften för den här anpassade produkten saknas eller är ogiltig. Ta bort produkten och lägg till den igen.",
+    publicContract:
+      "Den här anpassade produkten måste läggas till igen före betalning.",
+  },
+  en: {
+    nonReturn:
+      "Please confirm that you understand this customized product cannot be returned.",
+    terms: "Please accept the Terms & Conditions before continuing.",
+    fee: "This Creator product's production fee is missing or invalid. Please remove it and add it again.",
+    contract: "This Creator product needs to be republished before checkout.",
+    publicFee:
+      "This customized product's production fee is missing or invalid. Please remove it and add it again.",
+    publicContract:
+      "This customized product needs to be added again before checkout.",
+  },
 } as const;
+
+function messagesFor(languageCode: unknown) {
+  return String(languageCode || "").toUpperCase() === "EN"
+    ? MESSAGES.en
+    : MESSAGES.sv;
+}
 
 function attributeValue(attribute: Attribute | undefined): string | null {
   return typeof attribute?.value === "string" && attribute.value.length > 0
@@ -267,6 +286,7 @@ function sameContract(
 export function cartValidationsGenerateRun(
   input: CartValidationsGenerateRunInput,
 ): CartValidationsGenerateRunResult {
+  const messages = messagesFor(input.localization?.language?.isoCode);
   const errors: ValidationError[] = [];
   const errorMessages = new Set<string>();
   const creatorGroups = new Map<string, CreatorGroup>();
@@ -296,10 +316,10 @@ export function cartValidationsGenerateRun(
         attributeValue(line.termsAcknowledgement);
 
       if (nonReturnAcknowledgement !== "Accepted") {
-        addError(MESSAGES.nonReturn);
+        addError(messages.nonReturn);
       }
       if (termsAcknowledgement !== "Accepted") {
-        addError(MESSAGES.terms);
+        addError(messages.terms);
       }
 
       if (
@@ -308,7 +328,7 @@ export function cartValidationsGenerateRun(
         !Number.isInteger(line.quantity) ||
         line.quantity < 1
       ) {
-        addError(MESSAGES.fee);
+        addError(messages.fee);
         continue;
       }
 
@@ -319,7 +339,7 @@ export function cartValidationsGenerateRun(
       );
 
       if (!contract) {
-        addError(MESSAGES.contract);
+        addError(messages.contract);
       }
 
       const existing = creatorGroups.get(key);
@@ -336,7 +356,7 @@ export function cartValidationsGenerateRun(
         !sameContract(existing.contract, contract)
       ) {
         existing.contract = null;
-        addError(MESSAGES.contract);
+        addError(messages.contract);
       } else {
         existing.expectedFeeQuantity +=
           line.quantity * contract.placementCount;
@@ -361,8 +381,8 @@ export function cartValidationsGenerateRun(
         attributeValue(line.hiddenTermsAcknowledgement) ??
         attributeValue(line.termsAcknowledgement);
 
-      if (nonReturnAcknowledgement !== "Accepted") addError(MESSAGES.nonReturn);
-      if (termsAcknowledgement !== "Accepted") addError(MESSAGES.terms);
+      if (nonReturnAcknowledgement !== "Accepted") addError(messages.nonReturn);
+      if (termsAcknowledgement !== "Accepted") addError(messages.terms);
 
       const pricingRate = contract ? publicPricingRate(product, contract) : null;
       const validContract = Boolean(
@@ -376,11 +396,11 @@ export function cartValidationsGenerateRun(
         !Number.isInteger(line.quantity) ||
         line.quantity < 1
       ) {
-        addError(MESSAGES.publicFee);
+        addError(messages.publicFee);
         continue;
       }
       if (!validContract || !contract || !pricingRate) {
-        addError(MESSAGES.publicContract);
+        addError(messages.publicContract);
       }
 
       const key = creatorFeeKey(productId, feeKey);
@@ -402,7 +422,7 @@ export function cartValidationsGenerateRun(
       ) {
         existing.valid = false;
         existing.expectedFeeVariantId = null;
-        addError(MESSAGES.publicContract);
+        addError(messages.publicContract);
       } else if (contract) {
         existing.expectedFeeQuantity += line.quantity * contract.placementCount;
       }
@@ -426,7 +446,7 @@ export function cartValidationsGenerateRun(
       feeParentProductId &&
       feeCreatorProductId !== feeParentProductId
     ) {
-      addError(MESSAGES.publicFee);
+      addError(messages.publicFee);
       continue;
     }
 
@@ -458,7 +478,7 @@ export function cartValidationsGenerateRun(
     const feeGroup = feeGroups.get(key);
     if (!creatorGroup.contract.feeRequired) {
       if (feeGroup) {
-        addError(MESSAGES.fee);
+        addError(messages.fee);
       }
       continue;
     }
@@ -470,7 +490,7 @@ export function cartValidationsGenerateRun(
         (variantId) => variantId !== creatorGroup.contract?.feeVariantId,
       )
     ) {
-      addError(MESSAGES.fee);
+      addError(messages.fee);
     }
   }
 
@@ -478,7 +498,7 @@ export function cartValidationsGenerateRun(
     const feeGroup = feeGroups.get(key);
     if (!publicGroup.valid) continue;
     if (!publicGroup.expectedFeeVariantId) {
-      if (feeGroup) addError(MESSAGES.publicFee);
+      if (feeGroup) addError(messages.publicFee);
       continue;
     }
     if (
@@ -488,13 +508,13 @@ export function cartValidationsGenerateRun(
         (variantId) => variantId !== publicGroup.expectedFeeVariantId,
       )
     ) {
-      addError(MESSAGES.publicFee);
+      addError(messages.publicFee);
     }
   }
 
   for (const [key, feeGroup] of feeGroups) {
     if (!creatorGroups.has(key) && !publicGroups.has(key)) {
-      addError(feeGroup.kind === "creator" ? MESSAGES.fee : MESSAGES.publicFee);
+      addError(feeGroup.kind === "creator" ? messages.fee : messages.publicFee);
     }
   }
 

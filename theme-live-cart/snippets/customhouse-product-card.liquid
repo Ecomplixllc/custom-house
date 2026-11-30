@@ -94,12 +94,12 @@
 
     <div class="ch-product-card__actions">
       {%- if section_settings.show_customize_button -%}
-        <a class="ch-button ch-button--ghost" href="{{ customize_url }}">Customize</a>
+        <a class="ch-button ch-button--ghost" href="{{ customize_url }}">{{ 'customhouse.customize' | t }}</a>
       {%- endif -%}
 
       {%- if section_settings.show_view_product -%}
         <a class="ch-button ch-button--dark" href="{{ product.url }}">
-          View Product
+          {{ 'customhouse.view_product' | t }}
           <span aria-hidden="true">-></span>
         </a>
       {%- endif -%}

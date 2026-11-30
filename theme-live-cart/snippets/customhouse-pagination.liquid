@@ -2,9 +2,9 @@
   assign current_page = paginate.current_page | append: ''
 -%}
 
-<nav class="ch-pagination" role="navigation" aria-label="Pagination">
+<nav class="ch-pagination" role="navigation" aria-label="{{ 'general.pagination.nav_label' | t | escape }}">
   {%- if paginate.previous -%}
-    <a class="ch-pagination__arrow" href="{{ paginate.previous.url }}" aria-label="Previous page">
+    <a class="ch-pagination__arrow" href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t | escape }}">
       <svg viewBox="0 0 24 24" focusable="false"><path d="m15.4 5.4 1.4 1.4-5.2 5.2 5.2 5.2-1.4 1.4L8.8 12l6.6-6.6Z"/></svg>
     </a>
   {%- else -%}
@@ -15,7 +15,7 @@
 
   {%- for part in paginate.parts -%}
     {%- if part.is_link -%}
-      <a href="{{ part.url }}" class="ch-pagination__item" aria-label="Go to page {{ part.title }}">{{ part.title }}</a>
+      <a href="{{ part.url }}" class="ch-pagination__item" aria-label="{{ 'general.pagination.page' | t: page: part.title | escape }}">{{ part.title }}</a>
     {%- elsif part.title == current_page -%}
       <span class="ch-pagination__item is-active" aria-current="page">{{ part.title }}</span>
     {%- else -%}
@@ -24,7 +24,7 @@
   {%- endfor -%}
 
   {%- if paginate.next -%}
-    <a class="ch-pagination__arrow" href="{{ paginate.next.url }}" aria-label="Next page">
+    <a class="ch-pagination__arrow" href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t | escape }}">
       <svg viewBox="0 0 24 24" focusable="false"><path d="m8.6 18.6-1.4-1.4 5.2-5.2-5.2-5.2 1.4-1.4 6.6 6.6-6.6 6.6Z"/></svg>
     </a>
   {%- else -%}

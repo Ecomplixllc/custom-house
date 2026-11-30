@@ -9,6 +9,9 @@ import {
   creatorWelcomeEmailTransportStatus,
   DEFAULT_CREATOR_WELCOME_BODY,
   DEFAULT_CREATOR_WELCOME_SUBJECT,
+  ENGLISH_CREATOR_WELCOME_BODY,
+  ENGLISH_CREATOR_WELCOME_SUBJECT,
+  creatorWelcomeEmailDefaults,
   sendCreatorWelcomeEmail,
 } from "../app/services/creator-welcome-email.server.ts";
 import {
@@ -269,9 +272,19 @@ test("invalid profile image signature is rejected", () => assert.throws(() => va
 test("oversized profile image is rejected", () => assert.throws(() => validateProfileImage(Uint8Array.from([0xff,0xd8,0xff]), "image/jpeg", 5 * 1024 * 1024 + 1), /5 MB/));
 
 test("Creator welcome email content is editable sanitized text with safe defaults", () => {
-  assert.match(DEFAULT_CREATOR_WELCOME_SUBJECT, /Welcome to CustomHouse Creator/);
+  assert.match(DEFAULT_CREATOR_WELCOME_SUBJECT, /Välkommen till CustomHouse Creator/);
   assert.match(DEFAULT_CREATOR_WELCOME_BODY, /Creator Dashboard/);
-  assert.match(DEFAULT_CREATOR_WELCOME_BODY, /Create your first product/);
+  assert.match(DEFAULT_CREATOR_WELCOME_BODY, /Skapa din första produkt/);
+  assert.match(ENGLISH_CREATOR_WELCOME_SUBJECT, /Welcome to CustomHouse Creator/);
+  assert.match(ENGLISH_CREATOR_WELCOME_BODY, /Create your first product/);
+  assert.deepEqual(creatorWelcomeEmailDefaults(), {
+    subject: DEFAULT_CREATOR_WELCOME_SUBJECT,
+    body: DEFAULT_CREATOR_WELCOME_BODY,
+  });
+  assert.deepEqual(creatorWelcomeEmailDefaults("en-US"), {
+    subject: ENGLISH_CREATOR_WELCOME_SUBJECT,
+    body: ENGLISH_CREATOR_WELCOME_BODY,
+  });
   assert.deepEqual(cleanWelcomeEmailContent("  Hello\u0000 Creator  ", "  Next steps\u0007  "), {
     subject: "Hello Creator",
     body: "Next steps",
@@ -378,7 +391,7 @@ test("successful welcome email delivery records sent state and prevents a duplic
     assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer test-secret");
     assert.deepEqual(JSON.parse(String(init?.body)), {
       to: "creator@example.com",
-      subject: "Welcome to CustomHouse Creator",
+      subject: "Välkommen till CustomHouse Creator",
       text: DEFAULT_CREATOR_WELCOME_BODY
         .replace("{{creator_name}}", "Welcome Creator")
         .replace("{{dashboard_url}}", "https://customhouse.test/pages/creator-dashboard"),

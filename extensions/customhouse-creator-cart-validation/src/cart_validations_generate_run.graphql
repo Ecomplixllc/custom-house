@@ -1,4 +1,9 @@
 query CartValidationsGenerateRunInput {
+  localization {
+    language {
+      isoCode
+    }
+  }
   cart {
     lines {
       id

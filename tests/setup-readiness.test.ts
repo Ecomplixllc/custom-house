@@ -210,7 +210,10 @@ test("app managed creator cart uses base variants and signed attribution", () =>
   assert.match(proxy, /customhouse-public-card-body/);
   assert.match(proxy, /productCount/);
   assert.match(proxy, /Creator collection/);
-  assert.match(proxy, /const href = getCreatorProductStorefrontUrl\(input\.collection, product\) \|\| "#"/);
+  assert.match(
+    proxy,
+    /const href = urlWithLocale\(\s*getCreatorProductStorefrontUrl\(input\.collection, product\) \|\| "#",\s*locale,\s*\)/,
+  );
   assert.doesNotMatch(proxy, /product\.publishedShopifyProductUrl \|\|\s*getCreatorProductStorefrontUrl\(input\.collection, product\)/);
   assert.doesNotMatch(proxy, /customhouse-proxy-header/);
   assert.doesNotMatch(proxy, /customhouse-proxy-footer/);

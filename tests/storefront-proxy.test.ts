@@ -109,6 +109,11 @@ test("Creator Terms page preserves paragraphs and escapes merchant content", () 
   assert.match(markup, /<p>First paragraph\.<\/p>/);
   assert.match(markup, /Second &lt;script&gt;alert\(1\)&lt;\/script&gt; line\./);
   assert.doesNotMatch(markup, /<script>alert\(1\)<\/script>/);
+  assert.match(markup, /<html lang="sv">/);
+  assert.match(
+    creatorTermsHtml({ title: "Creator Terms", body: "Read these terms." }, "en"),
+    /<html lang="en">/,
+  );
 });
 
 test("Shopify theme content removes only the duplicated standalone shell", () => {
@@ -189,7 +194,9 @@ test("public creator collection exposes basic share controls without Instagram d
   assert.match(source, /data-customhouse-share-platform="x"/);
   assert.match(source, /data-customhouse-share-platform="whatsapp"/);
   assert.match(source, /data-customhouse-share-platform="linkedin"/);
-  assert.match(source, /Copy link for Instagram/);
+  assert.match(source, /copyLink: "Copy link"/);
+  assert.match(source, /copyLink: "Kopiera länk"/);
+  assert.match(source, /data-customhouse-share-instagram-copy/);
   assert.match(source, /navigator\.share/);
   assert.match(source, /\.customhouse-public-hero\{position:relative;z-index:2;[^}]*overflow:visible/);
   assert.match(source, /\.customhouse-public-share\{position:relative;z-index:40;[^}]*isolation:isolate/);
@@ -209,13 +216,13 @@ test("public Creator product page is buy-only with fixed color and fixed printin
 
   assert.match(source, /creatorProductSetupFromRecord/);
   assert.match(source, /customhouse-locked-details/);
-  assert.match(source, /<dt>Color<\/dt>/);
-  assert.match(source, /<dt>Designed placements<\/dt>/);
+  assert.match(source, /<dt>\$\{copy\.color\}<\/dt>/);
+  assert.match(source, /<dt>\$\{copy\.designedPlacements\}<\/dt>/);
   assert.match(source, /name="selectedProductionMethod"/);
-  assert.match(source, /<dt>Printing method<\/dt>/);
+  assert.match(source, /<dt>\$\{copy\.printingMethod\}<\/dt>/);
   assert.match(source, /const sizeControls = optionControls/);
   assert.match(source, /One size/);
-  assert.match(source, /aria-label="Size options"/);
+  assert.match(source, /aria-label="\$\{copy\.sizeOptions\}"/);
   assert.doesNotMatch(source, /data-option-target="selectedProductionMethod"/);
   assert.match(source, /data-customhouse-production-method/);
   assert.match(source, /selectedProductionMethod: productionMethodInput\?\.value \|\| ""/);
@@ -279,9 +286,23 @@ test("invalid proxy signature is rejected safely", async () => {
     success: false,
     error: {
       code: "INVALID_PROXY_SIGNATURE",
-      message: "The storefront request could not be verified.",
+      message: "Begäran från butiken kunde inte verifieras.",
     },
   });
+});
+
+test("app-proxy errors honor an explicitly selected English locale", async () => {
+  const url = new URL(signedUrl("/proxy/creators", { locale: "en-GB" }));
+  url.searchParams.set("signature", "invalid");
+  const response = await handleStorefrontProxy(
+    new Request(url),
+    "creators",
+    verifyTestSignature,
+  );
+  assert.equal(
+    ((await json(response)).error as { message: string }).message,
+    "The storefront request could not be verified.",
+  );
 });
 
 test("missing signature is rejected on protected child routes", async () => {

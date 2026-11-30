@@ -654,9 +654,9 @@ test("creator order production transitions and dashboard operations are explicit
   assert.match(service, /syncCreatorOrderShopifySnapshots/);
   assert.match(service, /lineCustomAttribute/);
   assert.match(service, /"_pitchprint"/);
-  assert.match(dashboard, /Recent Creator Orders/);
-  assert.match(nav, /Creator Orders/);
-  assert.match(nav, /Payouts/);
+  assert.match(dashboard, /t\("admin\.dashboard\.recentCreatorOrders"\)/);
+  assert.match(nav, /t\("admin\.nav\.creatorOrders"\)/);
+  assert.match(nav, /t\("admin\.nav\.payouts"\)/);
 });
 
 test("creator order admin keeps primary UI human-friendly and diagnostics collapsed", () => {

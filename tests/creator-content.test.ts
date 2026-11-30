@@ -302,8 +302,11 @@ test("Creator Content Admin route is authenticated and manages ordered Featured 
   assert.match(route, /Build the Featured Creators lineup/);
   assert.match(route, /featured-creator-order/);
   assert.match(route, /Save featured lineup/);
-  assert.match(navigation, /href="\/app\/creator-content"/);
-  assert.match(navigation, />Creator Content</);
+  assert.match(navigation, /localizedHref\("\/app\/creator-content"\)/);
+  assert.match(navigation, /t\("admin\.nav\.creatorContent"\)/);
+  const localeSource = readFileSync("app/services/localization.ts", "utf8");
+  assert.match(localeSource, /"admin\.nav\.creatorContent": "Creator Content"/);
+  assert.match(localeSource, /"admin\.nav\.creatorContent": "Creator-innehåll"/);
 });
 
 function fakePublicDiscovery(options: {
@@ -1042,7 +1045,7 @@ test("Creator Content renderer provides responsive real-data discovery without c
   assert.match(markup, /HEM[\s\S]*KOLLEKTIONER[\s\S]*CREATOR COMMUNITY/);
   assert.match(
     markup,
-    /Utforska vårt creatorcommunity och hitta unika designs från creators runt om i världen\./,
+    /Utforska vårt creatorcommunity och hitta unika designs från Creators runt om i världen\./,
   );
   assert.match(markup, /MER ÄN BARA MERCH\./);
   assert.match(markup, /Kreativitet, passion och din personlighet\./);
@@ -1060,15 +1063,15 @@ test("Creator Content renderer provides responsive real-data discovery without c
     /@media\(max-width:767px\)\{[^}]*\.customhouse-creator-content__hero\{display:block;height:auto;min-height:0\}/,
   );
   assert.match(markup, /data-creator-content-search/);
-  assert.match(markup, /aria-label="Sök efter creators, kollektioner, designs eller taggar"/);
+  assert.match(markup, /aria-label="Sök efter Creators, kollektioner, designs eller taggar"/);
   assert.match(markup, /data-creator-content-category="Streetwear"/);
   assert.match(markup, /name="tags" value="streetwear"/i);
   assert.match(markup, /data-tags="streetwear\|\|art &amp; design"/i);
   assert.match(markup, /params\.set\("tag", activeCategory\)/);
   assert.match(markup, /Streetwear/);
   assert.match(markup, /Utvalda Creators/);
-  assert.match(markup, /href="\/apps\/customhouse\/creators\/beta-b1c2d"/);
-  assert.match(markup, /href="\/apps\/customhouse\/creators\/beta-b1c2d\/products\/creator-product-b"/);
+  assert.match(markup, /href="\/apps\/customhouse\/creators\/beta-b1c2d\?locale=sv"/);
+  assert.match(markup, /href="\/apps\/customhouse\/creators\/beta-b1c2d\/products\/creator-product-b\?locale=sv"/);
   assert.match(markup, />KÖP PRODUKT</);
   assert.match(markup, /data-creator-content-filter-drawer/);
   assert.match(markup, /data-creator-content-filter-drawer[^>]*aria-hidden="true"[^>]*inert/);
@@ -1106,6 +1109,29 @@ test("Creator Content renderer provides responsive real-data discovery without c
   }
   assert.doesNotMatch(pageMarkup, />\s*Customize\s*</i);
   assert.doesNotMatch(pageMarkup, /PitchPrint|Follow Creator|Wishlist|favorite/i);
+});
+
+test("Creator Content renderer honors an explicitly selected English locale", async () => {
+  const { db, shopify } = fakePublicDiscovery();
+  const data = await loadPublicCreatorContent(
+    "shop.myshopify.com",
+    shopify as unknown as PublicContentClient,
+    db as unknown as PublicContentDb,
+  );
+  const response = creatorContentHtml(data, { locale: "en" });
+  const markup = await response.text();
+
+  assert.match(markup, /<html lang="en">/);
+  assert.match(
+    markup,
+    /Explore our Creator Community and discover unique designs from Creators around the world\./,
+  );
+  assert.match(markup, /aria-label="Search Creators, collections, designs or tags"/);
+  assert.match(markup, />Featured Creators</);
+  assert.match(markup, /href="\/apps\/customhouse\/creators\/beta-b1c2d\?locale=en"/);
+  assert.match(markup, />VIEW PRODUCT</);
+  assert.match(markup, /Price: low to high/);
+  assert.doesNotMatch(markup, /Sök efter|Utvalda Creators|Pris: lägst till högst/);
 });
 
 test("Creator Content storefront handler loads the public service and reuses existing product routes", () => {

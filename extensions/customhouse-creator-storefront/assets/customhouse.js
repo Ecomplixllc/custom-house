@@ -1,13 +1,26 @@
 (() => {
-  const api = (path, options = {}) => fetch(`/apps/customhouse/api/${path}`, {
+  const activeLocale = () => {
+    const locale = String(document.documentElement.lang || "sv")
+      .trim()
+      .toLowerCase()
+      .replace("_", "-")
+      .split("-")[0];
+    return locale === "en" ? "en" : "sv";
+  };
+
+  const api = (path, options = {}) => {
+    const url = new URL(`/apps/customhouse/api/${path}`, window.location.origin);
+    url.searchParams.set("locale", activeLocale());
+    return fetch(url.toString(), {
     credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     ...options,
   }).then(async (response) => {
     const body = await response.json();
-    if (!response.ok || !body.ok) throw new Error(body.error?.message || "Request failed");
+    if (!response.ok || !body.ok) throw new Error(body.error?.message || "");
     return body.data;
   });
+  };
 
   const message = (element, text, error = false) => {
     if (!element) return;
@@ -18,12 +31,17 @@
 
   document.querySelectorAll("[data-customhouse-submission]").forEach(async (element) => {
     const status = element.querySelector("[data-status]");
+    const copy = {
+      onlyApproved: element.dataset.onlyApprovedCreators || "",
+      requestFailed: element.dataset.requestFailed || "",
+      designSubmitted: element.dataset.designSubmitted || "",
+    };
     try {
       const me = await api("me");
-      if (!me.creator || me.creator.status !== "APPROVED") { message(status, "Only approved creators can submit designs."); return; }
+      if (!me.creator || me.creator.status !== "APPROVED") { message(status, copy.onlyApproved); return; }
       element.querySelector("form").hidden = false;
     } catch (error) {
-      message(status, error instanceof Error ? error.message : "Request failed", true);
+      message(status, error instanceof Error && error.message ? error.message : copy.requestFailed, true);
     }
     element.querySelector("form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -31,10 +49,10 @@
       data.baseProductId = element.dataset.productGid;
       try {
         await api("design-submissions", { method: "POST", body: JSON.stringify(data) });
-        message(status, "Design submitted for review.");
+        message(status, copy.designSubmitted);
         event.currentTarget.reset();
       } catch (error) {
-        message(status, error instanceof Error ? error.message : "Request failed", true);
+        message(status, error instanceof Error && error.message ? error.message : copy.requestFailed, true);
       }
     });
   });

@@ -9,7 +9,8 @@ test("admin referral overview is authenticated visibility only", () => {
   assert.match(route, /authenticate\.admin\(request\)/);
   assert.doesNotMatch(route, /authenticate\.public/);
   assert.doesNotMatch(route, /proxy\.api/);
-  assert.match(nav, /href="\/app\/referrals"/);
+  assert.match(nav, /localizedHref\("\/app\/referrals"\)/);
+  assert.match(nav, /t\("admin\.nav\.referrals"\)/);
   assert.match(route, /Referral Overview/);
   assert.match(route, /Leads/);
   assert.match(route, /Converted Applications/);
