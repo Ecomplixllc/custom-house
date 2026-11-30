@@ -476,9 +476,13 @@ function renderForm(root, state, step = 0, errors = {}) {
   `;
   applyApplicationTranslations(root);
   const form = screen.querySelector("form");
-  screen.querySelector("[data-creator-terms-link]")?.addEventListener("click", (event) => {
+  const termsLink = screen.querySelector("[data-creator-terms-link]");
+  const markCreatorTermsOpened = (event) => {
     root.__customHouseCreatorTermsOpened = true;
     event.currentTarget.dataset.termsOpened = "true";
+  };
+  ["click", "auxclick", "contextmenu"].forEach((eventName) => {
+    termsLink?.addEventListener(eventName, markCreatorTermsOpened);
   });
   root.querySelectorAll("[data-step-jump]").forEach((button) => {
     button.addEventListener("click", () => renderForm(root, { ...state, application: { ...application, ...formValues(form) } }, Number(button.dataset.stepJump), errors));
