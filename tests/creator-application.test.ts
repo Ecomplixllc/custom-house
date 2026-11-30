@@ -153,8 +153,29 @@ test("storefront Creator Application localizes every screen in English and Swedi
     assert.match(block, /render 'creator-application-translations'/);
     assert.match(block, /creator_application\.heading_initial' \| t/);
     assert.match(block, /creator_application\.loading_status' \| t/);
-    assert.match(block, /2026-11-22-creator-terms-v1/);
+    assert.match(block, /2026-11-30-application-dedupe-v1/);
   }
+});
+
+test("Creator Application initializes one page instance when the guard is also active", () => {
+  const script = readFileSync(
+    "extensions/customhouse-creator-storefront/assets/creator-application.js",
+    "utf8",
+  );
+
+  assert.match(script, /function selectPrimaryApplicationRoot\(roots\)/);
+  assert.match(
+    script,
+    /roots\.find\(\(root\) => root\.closest\("main, #MainContent"\)\) \|\| roots\[0\]/,
+  );
+  assert.match(script, /root\.dataset\.customhouseDuplicateApplication = "true"/);
+  assert.match(script, /root\.hidden = true/);
+  assert.match(script, /root\.style\.display = "none"/);
+  assert.match(script, /boot\(primaryApplicationRoot\)/);
+  assert.doesNotMatch(
+    script,
+    /querySelectorAll\("\[data-customhouse-creator-application\]"\)\.forEach/,
+  );
 });
 test("storefront Creator Application escapes narrow theme containers", () => {
   const styles = readFileSync("extensions/customhouse-creator-storefront/assets/creator-application.css", "utf8");
@@ -571,7 +592,10 @@ test("creator application form uses one ajax submit path", () => {
   assert.match(script, /event\.preventDefault\(\)/);
   assert.match(script, /customhouse_creator_application_submit/);
   assert.match(script, /current\.disabled = true/);
-  assert.match(script, /root\.dataset\.customhouseInitialized === "true"/);
+  assert.match(
+    script,
+    /primaryApplicationRoot\.dataset\.customhouseInitialized !== "true"/,
+  );
   assert.match(script, /type="\$\{step === 2 \? "submit" : "button"\}"/);
   assert.doesNotMatch(script, /customer-fields/i);
   assert.doesNotMatch(script, /helium/i);

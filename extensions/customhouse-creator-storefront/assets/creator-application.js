@@ -594,9 +594,28 @@ async function boot(root) {
   }
 }
 
-document.querySelectorAll("[data-customhouse-creator-application]").forEach((root) => {
-  if (root.dataset.customhouseInitialized === "true") return;
-  root.dataset.customhouseInitialized = "true";
-  initializeApplicationTranslations(root);
-  boot(root);
-});
+function selectPrimaryApplicationRoot(roots) {
+  const primary = roots.find((root) => root.closest("main, #MainContent")) || roots[0];
+  roots.forEach((root) => {
+    if (root === primary) return;
+    root.hidden = true;
+    root.style.display = "none";
+    root.setAttribute("aria-hidden", "true");
+    root.dataset.customhouseDuplicateApplication = "true";
+  });
+  return primary;
+}
+
+const applicationRoots = Array.from(
+  document.querySelectorAll("[data-customhouse-creator-application]"),
+);
+const primaryApplicationRoot = selectPrimaryApplicationRoot(applicationRoots);
+
+if (
+  primaryApplicationRoot &&
+  primaryApplicationRoot.dataset.customhouseInitialized !== "true"
+) {
+  primaryApplicationRoot.dataset.customhouseInitialized = "true";
+  initializeApplicationTranslations(primaryApplicationRoot);
+  boot(primaryApplicationRoot);
+}
