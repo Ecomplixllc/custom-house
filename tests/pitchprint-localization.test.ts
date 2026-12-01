@@ -138,3 +138,76 @@ test("storefront loads and applies the tested PitchPrint language bundle before 
   );
 });
 
+test("verified v10.84 layout language keys are Swedish while English remains native", () => {
+  const api = loadBundle();
+  const edits = api.editsFor("sv") as Record<string, unknown>;
+  const expected = {
+    upload_file: "Ladda upp bild",
+    tidy_vertical: "Fördela vertikalt",
+    tidy_horizontal: "Fördela horisontellt",
+    addFont: "Lägg till fler typsnitt",
+    imageSourceTitle: "Välj bildkälla",
+    btn_phone: "Lägg till från telefon",
+    gallery: "Galleri",
+    filters: "Filter",
+    ch_design_heading: "Design",
+    ch_design_description: "Lägg till, redigera och placera din design.",
+    ch_customise_garment: "ANPASSA DITT PLAG",
+    ch_next_step_order: "Nästa steg: välj tryckmetod, färger, storlekar och kvantiteter.",
+  };
+  for (const [key, value] of Object.entries(expected)) {
+    assert.equal(edits[key], value, key);
+  }
+  assert.equal(Object.keys(api.editsFor("en-GB")).length, 0);
+});
+
+test("localized v10.84 template binds custom copy to language values without changing editor contracts", () => {
+  const template = readFileSync(
+    "pitchprint-template-v10.84-CREATOR-SUBMIT-DRAFT-FIX.txt",
+    "utf8",
+  );
+
+  assert.match(template, /rv-text="model\.lang\.ch_design_heading \| or 'Design'"/);
+  assert.match(template, /rv-text="model\.lang\.ch_design_description \| or 'Add, edit and position your design\.'"/);
+  assert.match(template, /rv-text="model\.lang\.ch_customise_garment \| or 'CUSTOMISE YOUR GARMENT'"/);
+  assert.match(template, /rv-text="model\.lang\.ch_next_step_order \| or 'Next step: choose printing method, colors, sizes & quantities\.'"/);
+  assert.match(
+    template,
+    /window\.chPitchPrintT\("FRONT", "FRAMSIDA"\)/,
+  );
+  assert.match(
+    template,
+    /window\.chPitchPrintT\("Upload Image", "Ladda upp bild"\)/,
+  );
+  assert.match(template, /window\.ppLayoutVersion = 10\.84/);
+  assert.match(template, /data-cmd="upload"/);
+  assert.match(template, /data-cmd="submit"/);
+});
+
+test("PitchPrint Admin JavaScript safely merges Swedish layout keys only for Swedish", () => {
+  const adminPath =
+    "pitchprint-localization/pitchprint-admin-custom-javascript-v10.84-sv.js";
+  assert.equal(existsSync(adminPath), true);
+  const source = readFileSync(adminPath, "utf8");
+  const existing = { merchant: "keep", modules: { merchant: { enabled: true } } };
+  const sandbox: Record<string, any> = {
+    PPCLIENT: { langCode: "sv-SE", langEdits: existing },
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(source, sandbox, { filename: adminPath });
+  assert.equal(sandbox.PPCLIENT.langCode, "sv");
+  assert.equal(sandbox.PPCLIENT.langEdits.merchant, "keep");
+  assert.equal(sandbox.PPCLIENT.langEdits.modules.merchant.enabled, true);
+  assert.equal(sandbox.PPCLIENT.langEdits.upload_file, "Ladda upp bild");
+
+  const english = { PPCLIENT: { langCode: "en", langEdits: { merchant: "keep" } } } as Record<string, any>;
+  english.window = english;
+  english.globalThis = english;
+  vm.runInNewContext(source, english, { filename: adminPath });
+  assert.equal(english.PPCLIENT.langCode, "en");
+  assert.equal(english.PPCLIENT.langEdits.merchant, "keep");
+  assert.equal(english.PPCLIENT.langEdits.upload_file, undefined);
+  assert.doesNotMatch(source, /setInterval|setTimeout|MutationObserver/);
+});
+
