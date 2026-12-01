@@ -35,6 +35,19 @@ const script = readFileSync(
   "extensions/customhouse-creator-storefront/assets/customhouse-dashboard.js",
   "utf8",
 );
+const dashboardLocales = readFileSync(
+  "extensions/customhouse-creator-storefront/assets/customhouse-dashboard-locales.js",
+  "utf8",
+);
+const dashboardLocalesPrefix =
+  "/* global globalThis */\n(function(g){g.CustomHouseDashboardLocales=";
+const dashboardLocalesSuffix = ";})(globalThis);";
+const dashboardLocaleCatalogs = JSON.parse(
+  dashboardLocales.slice(
+    dashboardLocalesPrefix.length,
+    dashboardLocales.lastIndexOf(dashboardLocalesSuffix),
+  ),
+);
 const styles = readFileSync(
   "extensions/customhouse-creator-storefront/assets/customhouse.css",
   "utf8",
@@ -106,6 +119,59 @@ function creatorBaseProduct(productionMethods: Array<{ id: string; label: string
     productionMethods,
   };
 }
+
+test("creator dashboard runtime catalog localizes compact static markup", () => {
+  const dom = new JSDOM(
+    `<!doctype html><html lang="sv"><body>
+      <section data-customhouse-dashboard data-dashboard-locale="sv">
+        <h2>My Products</h2>
+        <input placeholder="Search your designs">
+        <button aria-label="Close notifications">Close</button>
+      </section>
+    </body></html>`,
+  );
+  const previousDocument = Reflect.get(globalThis, "document");
+  const previousCatalogs = Reflect.get(
+    globalThis,
+    "CustomHouseDashboardLocales",
+  );
+  Reflect.set(globalThis, "document", dom.window.document);
+  Reflect.set(
+    globalThis,
+    "CustomHouseDashboardLocales",
+    dashboardLocaleCatalogs,
+  );
+
+  try {
+    const root = dom.window.document.querySelector<HTMLElement>(
+      "[data-customhouse-dashboard]",
+    );
+    assert.ok(root);
+    dashboardModule.localizeDashboardStaticContent(root);
+    assert.equal(root.querySelector("h2")?.textContent, "Mina produkter");
+    assert.equal(
+      root.querySelector("input")?.getAttribute("placeholder"),
+      "Sök efter dina mönster",
+    );
+    assert.equal(
+      root.querySelector("button")?.getAttribute("aria-label"),
+      "Stäng aviseringar",
+    );
+  } finally {
+    if (previousDocument === undefined) Reflect.deleteProperty(globalThis, "document");
+    else Reflect.set(globalThis, "document", previousDocument);
+    if (previousCatalogs === undefined) {
+      Reflect.deleteProperty(globalThis, "CustomHouseDashboardLocales");
+    } else {
+      Reflect.set(
+        globalThis,
+        "CustomHouseDashboardLocales",
+        previousCatalogs,
+      );
+    }
+    dom.window.close();
+  }
+});
 
 async function settleCreatorClick() {
   await new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -361,8 +427,9 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(block, /data-dashboard-commission-rate/);
   assert.match(block, /data-dashboard-commission-rate>20%/);
   assert.doesNotMatch(block, /data-dashboard-commission-rate>10%/);
-  assert.match(block, /dashboard_overview_commission_earnings_2d412c/);
-  assert.match(block, /dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.dashboard_overview_commission_earnings_2d412c/);
+  assert.match(block, /Invite creators and earn a 2% referral bonus/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0/);
   assert.match(application, /Get 20% commission on every sale from your collection/);
   assert.doesNotMatch(application, /Get 10% commission on every sale from your collection/);
   assert.match(script, /overview\.totalSales/);
@@ -481,7 +548,8 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(styles, /\.customhouse-store-card__actions button,\s*\.customhouse-store-card__actions a\s*\{[^}]*min-height: 48px;[^}]*align-items: center;[^}]*gap: \.55rem;/s);
   assert.match(styles, /\.customhouse-store-card__actions span:not\(\.material-symbols-outlined\)\s*\{[^}]*display: inline-flex;[^}]*align-items: center;[^}]*color: inherit;[^}]*font-size: \.72rem;[^}]*line-height: 1\.1;/s);
   assert.match(script, /bindStoreCopy\(root, storeCopyUrl, profile\.querySelector\("\[data-dashboard-copy-store-message\]"\)\)/);
-  assert.match(block, /creator_dashboard_extended\.account_remove_photo_d2fd57/);
+  assert.match(block, /Remove photo/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.account_remove_photo_d2fd57/);
   assert.match(block, /aria-label="\{\{ 'creator_dashboard\.loading' \| t \| escape \}\}"/);
   assert.doesNotMatch(block, />Loading\.\.\.<\/p>/);
   assert.match(block, /class="customhouse-dashboard-tabs-rail" data-dashboard-tabs-rail/);
@@ -511,13 +579,14 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(block, /data-shopify-first-name/);
   assert.match(block, /data-shopify-last-name/);
   assert.match(block, /data-dashboard-profile-modal/);
-  assert.match(block, /creator_dashboard_extended\.products_start_a_new_design_eb83a6/);
+  assert.match(block, /Start a New Design/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.products_start_a_new_design_eb83a6/);
   assert.match(script, /Start Design/);
   assert.match(block, /data-dashboard-review-modal/);
   assert.match(block, /data-dashboard-submit-feedback-modal/);
   assert.match(
     block,
-    /data-dashboard-submit-feedback-primary>[\s\S]*creator_dashboard_extended\.base_products_and_submission_view_my_products_bdbdc9/,
+    /data-dashboard-submit-feedback-primary>[\s\S]*View My Products/,
   );
   assert.doesNotMatch(block, /data-dashboard-pitchprint-modal/);
   assert.doesNotMatch(block, /Create Draft/);
@@ -531,7 +600,8 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(block, /material-symbols-outlined notranslate" translate="no"/);
   assert.match(block, /customhouse-logout-icon" translate="no" aria-hidden="true">logout<\/span>\{\{ 'creator_dashboard\.logout' \| t \}\}/);
   assert.match(block, />edit<\/span>/);
-  assert.match(block, /creator_dashboard_extended\.profile_editor_back_to_account_71eddd/);
+  assert.match(block, /← Back to Account/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.profile_editor_back_to_account_71eddd/);
   assert.match(block, /customhouse-profile-editor-layout/);
   assert.match(block, /customhouse-profile-editor-sidebar/);
   assert.match(block, /data-profile-modal-progress/);
@@ -708,12 +778,12 @@ test("creator dashboard submits final designs and confirms refreshed My Products
   assert.match(script, /data-dashboard-review-submit/);
   assert.match(
     block,
-    /creator_dashboard_extended\.design_review_show_this_product_in_creator_content_8919b6/,
+    /Show this product in Creator Content/,
   );
   assert.match(block, /data-dashboard-creator-content-tag-count>0 \/ 5 tags/);
   assert.match(
     block,
-    /data-dashboard-review-submit>[\s\S]*creator_dashboard_extended\.design_review_submit_design_b29929/,
+    /data-dashboard-review-submit>[\s\S]*Submit Design/,
   );
   assert.match(
     script,
@@ -757,10 +827,11 @@ test("creator dashboard submits final designs and confirms refreshed My Products
 
   assert.match(script, /Start Design/);
   assert.doesNotMatch(script, /Ready for creator design/);
-  assert.match(block, /creator_dashboard_extended\.design_review_review_your_design_before_submitting_it_for_approval/);
-  assert.match(block, /creator_dashboard_extended\.design_review_continue_editing_1ca4ba/);
-  assert.match(block, /creator_dashboard_extended\.design_review_keep_as_draft_732a0e/);
-  assert.match(block, /creator_dashboard_extended\.design_review_submit_design_b29929/);
+  assert.match(block, /Review your design before submitting it for approval\./);
+  assert.match(block, /Continue Editing/);
+  assert.match(block, /Keep as Draft/);
+  assert.match(block, /Submit Design/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.design_review_submit_design_b29929/);
   assert.match(block, /class="customhouse-action" data-dashboard-review-submit/);
   assert.doesNotMatch(block, /data-dashboard-creator-products-form/);
   assert.doesNotMatch(block, /data-dashboard-pitchprint-launch/);
@@ -1063,14 +1134,15 @@ test("creator dashboard renders professional My Designs management UI", () => {
     "utf8",
   );
 
-  assert.match(block, /products_my_designs_7d5c6c/);
-  assert.match(block, /products_manage_your_designs_review_status_and_published_products_f679fe/);
+  assert.match(block, /My Designs/);
+  assert.match(block, /Manage your designs, review status, and published products\./);
   assert.match(block, /data-dashboard-design-filters/);
-  assert.match(block, /products_search_your_designs_d932b1/);
-  assert.match(block, /creator_dashboard_extended\.products_recently_updated_fe10a5/);
+  assert.match(block, /Search your designs/);
+  assert.match(block, /Recently Updated/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.products_recently_updated_fe10a5/);
   assert.match(block, /data-dashboard-details-modal/);
-  assert.match(block, /creator_dashboard_extended\.design_details_edit_design_details_b6d006/);
-  assert.match(block, /creator_dashboard_extended\.design_details_design_title_8264f3/);
+  assert.match(block, /Edit Design Details/);
+  assert.match(block, /Design title/);
   assert.match(block, /data-dashboard-details-tag-input/);
   assert.match(block, /data-dashboard-details-tag-add/);
   assert.match(block, /data-dashboard-action-modal/);
@@ -1292,8 +1364,9 @@ test("withdraw design uses the responsive mobile confirmation sheet", () => {
   );
 
   assert.match(block, /data-dashboard-withdraw-notice/);
-  assert.match(block, /design_actions_pending_review_will_be_canceled_b7550c/);
-  assert.match(block, /design_actions_the_design_will_be_moved_back_to_draft_f6a1eb/);
+  assert.match(block, /Pending review will be canceled/);
+  assert.match(block, /The design will be moved back to Draft/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.design_actions_pending_review_will_be_canceled_b7550c/);
   assert.match(
     script,
     /classList\.toggle\("ch-design-delete-modal--withdraw", action === "withdraw"\)/,
@@ -1327,8 +1400,9 @@ test("delete design uses the responsive destructive confirmation sheet", () => {
   );
 
   assert.match(block, /data-dashboard-delete-notice/);
-  assert.match(block, /design_actions_design_will_be_permanently_deleted_8501c3/);
-  assert.match(block, /design_actions_this_action_cannot_be_undone_and_the_design_c86e40/);
+  assert.match(block, /Design will be permanently deleted/);
+  assert.match(block, /This action cannot be undone, and the design cannot be recovered\./);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.design_actions_design_will_be_permanently_deleted_8501c3/);
   assert.match(
     script,
     /classList\.toggle\("ch-design-delete-modal--delete", action === "delete"\)/,
@@ -1665,7 +1739,7 @@ test("missing printing method blocks draft and PitchPrint launch on click", () =
 test("Creator Dashboard assets use a release key so browsers cannot reuse stale disabled-button files", () => {
   assert.match(
     block,
-    /assign creator_dashboard_asset_release = '2026-11-21-provided-logo-v2'/,
+    /assign creator_dashboard_asset_release = '2026-12-01-swedish-localization-release'/,
   );
   assert.match(
     block,
@@ -2772,8 +2846,9 @@ test("creator dashboard surfaces Phase 7 referral financials without browser cre
 
   assert.match(block, /data-dashboard-tab-target="referrals"/);
   assert.match(block, /data-dashboard-tab-panel="referrals"/);
-  assert.match(block, /creator_dashboard_extended\.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0/);
-  assert.match(block, /creator_dashboard_extended\.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c/);
+  assert.match(block, /Invite creators and earn a 2% referral bonus/);
+  assert.match(block, /Share your referral link and earn 2% of eligible referred creator earnings\./);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0/);
   assert.match(block, /data-dashboard-referral-total-creators/);
   assert.match(block, /data-dashboard-referral-original/);
   assert.match(block, /data-dashboard-referral-adjustments/);
@@ -2919,8 +2994,8 @@ test("dashboard sections do not clip between 1101px and 1510px", () => {
 });
 
 test("client-final dashboard controls reuse existing flows and preserve safe state", () => {
-  assert.match(block, /products_no_products_yet_1696ab/);
-  assert.match(block, /data-dashboard-tab-target="add-product"[^>]*>[\s\S]*products_create_product_a9f796/);
+  assert.match(block, /No products yet/);
+  assert.match(block, /data-dashboard-tab-target="add-product"[^>]*>[\s\S]*Create Product/);
   assert.match(block, /data-dashboard-notification-toggle/);
   assert.match(block, /data-dashboard-notification-panel/);
   assert.match(block, /data-dashboard-notification-list/);
@@ -2935,9 +3010,10 @@ test("client-final dashboard controls reuse existing flows and preserve safe sta
   assert.match(styles, /\.customhouse-notification-item[\s\S]*grid-template-columns: auto minmax\(0, 1fr\)/);
   assert.match(script, /root\.__customHouseBannerDraft/);
   assert.match(script, /bannerDraft\.bannerImageUrl = URL\.createObjectURL\(file\)/);
-  assert.match(block, /creator_dashboard_extended\.account_sensitive_account_action_3c2c17/);
-  assert.match(block, /creator_dashboard_extended\.account_deactivate_creator_profile_ed08c8/);
-  assert.match(block, /creator_dashboard_extended\.account_deactivate_profile_04ee41/);
+  assert.match(block, /Sensitive account action/);
+  assert.match(block, /Deactivate creator profile/);
+  assert.match(block, /Deactivate profile/);
+  assert.match(dashboardLocales, /creator_dashboard_extended\.account_sensitive_account_action_3c2c17/);
   assert.match(block, /customhouse-creator-danger-zone__button/);
   assert.match(styles, /\.customhouse-creator-danger-zone\s*\{[\s\S]*grid-template-columns: 76px minmax\(0, 1fr\) auto/);
   assert.match(styles, /\.customhouse-creator-danger-zone__icon\s*\{[\s\S]*place-items: center;[\s\S]*align-self: center;[\s\S]*width: 66px;[\s\S]*height: 66px;[\s\S]*font-size: 2\.45rem/);

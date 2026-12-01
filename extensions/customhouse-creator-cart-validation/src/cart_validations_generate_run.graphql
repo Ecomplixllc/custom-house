@@ -6,7 +6,6 @@ query CartValidationsGenerateRunInput {
   }
   cart {
     lines {
-      id
       quantity
       creatorProductIdAttribute: attribute(key: "_creator_product_id") {
         value

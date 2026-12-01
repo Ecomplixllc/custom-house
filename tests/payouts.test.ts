@@ -117,14 +117,14 @@ test("creator dashboard exposes manual payout UI without changing earnings label
   );
 
   assert.match(block, /data-dashboard-tab-target="withdraw"/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_available_to_withdraw_8e64a3/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_pending_withdrawal_99ebbd/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_already_paid_179a1d/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_current_total_earnings_920cb3/);
-  assert.match(block, /creator_dashboard_extended\.payout_method_editor_paypal_email_c70767/);
+  assert.match(block, /Available to Withdraw/);
+  assert.match(block, /Pending Withdrawal/);
+  assert.match(block, /Already Paid/);
+  assert.match(block, /Current Total Earnings/);
+  assert.match(block, /PayPal Email/);
   assert.match(block, /IBAN/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_saved_methods_4cb0fe/);
-  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_add_payout_method_ed56fc/);
+  assert.match(block, /Saved Methods/);
+  assert.match(block, /Add Payout Method/);
   assert.match(block, /data-payout-method-id/);
   assert.match(block, /data-dashboard-payout-method-cancel/);
   assert.match(block, /data-dashboard-payout-method-modal/);

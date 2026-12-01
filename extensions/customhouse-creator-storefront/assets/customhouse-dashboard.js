@@ -1,4 +1,4 @@
-/* global PitchPrintClient */
+/* global PitchPrintClient, globalThis */
 
 /* customhouse-dashboard-english-fallback:start */
 const DASHBOARD_ENGLISH_FALLBACK = {
@@ -464,6 +464,7 @@ const DASHBOARD_ENGLISH_FALLBACK = {
 /* customhouse-dashboard-english-fallback:end */
 
 let dashboardTranslationCache = null;
+let dashboardTranslationCacheLocale = null;
 
 function interpolateDashboardText(template, values) {
   return template.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name) =>
@@ -471,18 +472,107 @@ function interpolateDashboardText(template, values) {
   );
 }
 
-function dashboardTranslate(key, values = {}) {
-  if (!dashboardTranslationCache) {
-    if (typeof document === "undefined") return interpolateDashboardText(DASHBOARD_ENGLISH_FALLBACK[key] || key, values);
-    const node = document.querySelector("[data-dashboard-translations]");
-    try {
-      dashboardTranslationCache = node ? JSON.parse(node.textContent || "{}") : {};
-    } catch (_error) {
-      dashboardTranslationCache = {};
-    }
+function dashboardCatalogs() {
+  if (typeof globalThis === "undefined") return {};
+  const catalogs = globalThis.CustomHouseDashboardLocales;
+  return catalogs && typeof catalogs === "object" ? catalogs : {};
+}
+
+function activeDashboardLocale(root) {
+  const configured = root?.dataset?.dashboardLocale;
+  return dashboardLocale(
+    configured ||
+      (typeof document !== "undefined" ? document.documentElement.lang : ""),
+  );
+}
+
+function dashboardTranslations(locale = activeDashboardLocale()) {
+  if (
+    dashboardTranslationCache &&
+    dashboardTranslationCacheLocale === locale
+  ) {
+    return dashboardTranslationCache;
   }
-  const template = dashboardTranslationCache[key] || DASHBOARD_ENGLISH_FALLBACK[key] || key;
+  const catalogs = dashboardCatalogs();
+  dashboardTranslationCacheLocale = locale;
+  dashboardTranslationCache = catalogs[locale] || {};
+  return dashboardTranslationCache;
+}
+
+function dashboardTranslate(key, values = {}) {
+  const translations = dashboardTranslations();
+  const template = translations[key] || DASHBOARD_ENGLISH_FALLBACK[key] || key;
   return interpolateDashboardText(template, values);
+}
+
+function dashboardStaticTranslationMap(locale) {
+  const catalogs = dashboardCatalogs();
+  const english = { ...DASHBOARD_ENGLISH_FALLBACK, ...(catalogs.en || {}) };
+  const localized = locale === "en" ? english : (catalogs[locale] || catalogs.sv || {});
+  const translations = new Map();
+  Object.entries(english).forEach(([key, value]) => {
+    const translated = localized[key];
+    if (
+      typeof value === "string" &&
+      typeof translated === "string" &&
+      value !== translated &&
+      !value.includes("{dynamic}")
+    ) {
+      translations.set(value, translated);
+    }
+  });
+  return translations;
+}
+
+function localizeDashboardStaticValue(value, translations) {
+  if (!value || translations.size === 0) return value;
+  const leading = value.match(/^\s*/)?.[0] || "";
+  const trailing = value.match(/\s*$/)?.[0] || "";
+  const content = value.slice(leading.length, value.length - trailing.length);
+  const direct = translations.get(content);
+  if (direct) return `${leading}${direct}${trailing}`;
+
+  for (const suffix of [" *", ":", "…", "..."]) {
+    if (!content.endsWith(suffix)) continue;
+    const translated = translations.get(content.slice(0, -suffix.length));
+    if (translated) return `${leading}${translated}${suffix}${trailing}`;
+  }
+  return value;
+}
+
+export function localizeDashboardStaticContent(root) {
+  const locale = activeDashboardLocale(root);
+  if (locale === "en") return;
+  const translations = dashboardStaticTranslationMap(locale);
+  const showText = document.defaultView?.NodeFilter?.SHOW_TEXT ?? 4;
+  const walker = document.createTreeWalker(root, showText);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach((node) => {
+    const parent = node.parentElement;
+    if (
+      !parent ||
+      parent.closest("script,style,noscript,[translate='no'],.notranslate")
+    ) {
+      return;
+    }
+    node.nodeValue = localizeDashboardStaticValue(
+      node.nodeValue || "",
+      translations,
+    );
+  });
+  root.querySelectorAll("[aria-label],[placeholder],[title]").forEach((element) => {
+    ["aria-label", "placeholder", "title"].forEach((attribute) => {
+      if (!element.hasAttribute(attribute)) return;
+      element.setAttribute(
+        attribute,
+        localizeDashboardStaticValue(
+          element.getAttribute(attribute) || "",
+          translations,
+        ),
+      );
+    });
+  });
 }
 const DASHBOARD_ENDPOINT = "/apps/customhouse/api/creator-dashboard";
 const PROFILE_IMAGE_ENDPOINT = "/apps/customhouse/api/creator-profile-upload";
@@ -6934,6 +7024,7 @@ if (typeof document !== "undefined") {
   document.querySelectorAll("[data-customhouse-dashboard]").forEach((root) => {
     if (root.dataset.customhouseInitialized === "true") return;
     root.dataset.customhouseInitialized = "true";
+    localizeDashboardStaticContent(root);
     portalDashboardModals(root);
     enableDashboardStatCards(root);
     bindAccountMobileSections(root);

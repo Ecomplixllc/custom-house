@@ -60,6 +60,20 @@ test("public cart validation avoids redundant line attributes that exceed Shopif
 
   assert.match(query, /publicCartValidationAttribute/);
   assert.match(query, /parentProductIdAttribute/);
+  assert.match(query, /lines\s*\{\s*quantity/);
+  assert.doesNotMatch(query, /lines\s*\{\s*id\b/);
+  for (const requiredField of [
+    "creatorProductIdAttribute",
+    "feeKeyAttribute",
+    "nonReturnAcknowledgement",
+    "hiddenNonReturnAcknowledgement",
+    "termsAcknowledgement",
+    "hiddenTermsAcknowledgement",
+    "creatorCartValidation",
+    "productionMethodPricing",
+  ]) {
+    assert.match(query, new RegExp(`\\b${requiredField}\\b`));
+  }
   for (const redundantField of [
     "productionFeeAttribute",
     "publicCustomizeAttribute",
