@@ -117,3 +117,24 @@ test("theme and Creator extension deploy the exact tested PitchPrint language bu
   }
 });
 
+test("storefront loads and applies the tested PitchPrint language bundle before Shopify header scripts", () => {
+  const snippet = readFileSync(
+    "theme-live-cart/snippets/customhouse-pitchprint-locale.liquid",
+    "utf8",
+  );
+  const layout = readFileSync("theme-live-cart/layout/theme.liquid", "utf8");
+
+  assert.match(
+    snippet,
+    /<script src="\{\{ 'customhouse-pitchprint-language\.js' \| asset_url \}\}"><\/script>/,
+  );
+  assert.match(
+    snippet,
+    /CustomHousePitchPrintLocalization\.apply\(window\.PPCLIENT, customhousePitchPrintLocale\)/,
+  );
+  assert.ok(
+    layout.indexOf("render 'customhouse-pitchprint-locale'") <
+      layout.indexOf("content_for_header"),
+  );
+});
+

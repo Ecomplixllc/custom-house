@@ -4,7 +4,13 @@
     assign customhouse_pitchprint_locale = 'sv'
   endunless
 -%}
+<script src="{{ 'customhouse-pitchprint-language.js' | asset_url }}"></script>
 <script data-customhouse-pitchprint-locale>
   window.PPCLIENT = window.PPCLIENT || {};
-  window.PPCLIENT.langCode = {{ customhouse_pitchprint_locale | json }};
+  const customhousePitchPrintLocale = {{ customhouse_pitchprint_locale | json }};
+  if (window.CustomHousePitchPrintLocalization) {
+    window.CustomHousePitchPrintLocalization.apply(window.PPCLIENT, customhousePitchPrintLocale);
+  } else {
+    window.PPCLIENT.langCode = customhousePitchPrintLocale;
+  }
 </script>
