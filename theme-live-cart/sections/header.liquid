@@ -429,14 +429,14 @@
 
     <div class="customhouse-header__actions">
       {% if section.settings.show_search %}
-        <a class="customhouse-header__icon" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
+        <a class="customhouse-header__icon" href="{{ routes.search_url }}" aria-label="{{ 'placeholders.search' | t | escape }}">
           <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <circle cx="14" cy="14" r="9.5"></circle>
             <path d="m21 21 7 7"></path>
           </svg>
         </a>
       {% endif %}
-      <a class="customhouse-header__icon" href="{{ routes.cart_url }}" aria-label="{{ 'templates.cart.cart' | t }}">
+      <a class="customhouse-header__icon" href="{{ routes.cart_url }}" aria-label="{{ 'accessibility.cart' | t | escape }}">
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <path d="M3 5h4l3 17h15l4-12H9"></path>
           <circle cx="13" cy="27" r="1.8"></circle>
@@ -450,7 +450,7 @@
         <details class="customhouse-header__profile">
           <summary
             class="customhouse-header__icon"
-            aria-label="{% if customer %}Open profile menu{% else %}Log in{% endif %}"
+            aria-label="{% if customer %}{{ 'customhouse.open_profile_menu' | t | escape }}{% else %}{{ 'actions.log_in' | t | escape }}{% endif %}"
           >
             <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <circle cx="16" cy="10" r="5.5"></circle>
@@ -523,7 +523,7 @@
     hidden
   >
     <div class="customhouse-mobile-drawer__header">
-      <a class="customhouse-header__logo customhouse-mobile-drawer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+      <a class="customhouse-header__logo customhouse-mobile-drawer__logo" href="{{ routes.root_url }}" aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | escape }}">
         {% if section.settings.customhouse_logo_image != blank %}
           {{
             section.settings.customhouse_logo_image
@@ -592,7 +592,7 @@
               <path d="m22 11 5 5-5 5"></path>
             </svg>
           </span>
-          <span>{% if customer %}LOG OUT{% else %}LOG IN{% endif %}</span>
+          <span>{% if customer %}{{ 'actions.log_out' | t | upcase }}{% else %}{{ 'actions.log_in' | t | upcase }}{% endif %}</span>
         </a>
       </div>
     {% endif %}

@@ -1,7 +1,5 @@
 /* global PitchPrintClient */
 
-import { CUSTOMHOUSE_DASHBOARD_LOCALES } from "./customhouse-dashboard-locales.js";
-
 /* customhouse-dashboard-english-fallback:start */
 const DASHBOARD_ENGLISH_FALLBACK = {
   "creator_dashboard_extended.account_accepted_ba330e": "Accepted",
@@ -467,6 +465,9 @@ const DASHBOARD_ENGLISH_FALLBACK = {
 
 let dashboardTranslationCache = null;
 let dashboardTranslationCacheLocale = null;
+let dashboardLocaleCatalogs = {};
+let dashboardLocaleCatalogPromise = null;
+let dashboardLocaleCatalogUrl = null;
 
 function interpolateDashboardText(template, values) {
   return template.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name) =>
@@ -475,8 +476,47 @@ function interpolateDashboardText(template, values) {
 }
 
 function dashboardCatalogs() {
-  const catalogs = CUSTOMHOUSE_DASHBOARD_LOCALES;
+  const catalogs = dashboardLocaleCatalogs;
   return catalogs && typeof catalogs === "object" ? catalogs : {};
+}
+
+export async function loadDashboardLocaleCatalogs(root) {
+  const configuredUrl = root?.dataset?.dashboardLocalesSrc;
+  if (!configuredUrl) {
+    throw new Error("Creator Dashboard locale asset URL is missing.");
+  }
+
+  const baseUrl =
+    typeof document !== "undefined" && document.baseURI
+      ? document.baseURI
+      : import.meta.url;
+  const resolvedUrl = new URL(configuredUrl, baseUrl).href;
+
+  if (
+    dashboardLocaleCatalogPromise &&
+    dashboardLocaleCatalogUrl === resolvedUrl
+  ) {
+    return dashboardLocaleCatalogPromise;
+  }
+
+  dashboardLocaleCatalogUrl = resolvedUrl;
+  dashboardLocaleCatalogPromise = import(resolvedUrl).then((module) => {
+    const catalogs = module.CUSTOMHOUSE_DASHBOARD_LOCALES;
+    if (
+      !catalogs ||
+      typeof catalogs !== "object" ||
+      typeof catalogs.sv !== "object" ||
+      typeof catalogs.en !== "object"
+    ) {
+      throw new Error("Creator Dashboard locale catalog is invalid.");
+    }
+    dashboardLocaleCatalogs = catalogs;
+    dashboardTranslationCache = null;
+    dashboardTranslationCacheLocale = null;
+    return catalogs;
+  });
+
+  return dashboardLocaleCatalogPromise;
 }
 
 function activeDashboardLocale(root) {
@@ -619,6 +659,8 @@ const DASHBOARD_STATE_COPY = {
     imageSelected: "Bilden har valts. Klicka på Ladda upp för att spara den.",
     chooseImage: "Välj en bild först.",
     uploading: "Laddar upp...",
+    localeLoadError:
+      "Språkfilerna för Creator Dashboard kunde inte laddas. Uppdatera sidan och försök igen.",
   },
   en: {
     missing: "No creator application was found.",
@@ -638,6 +680,8 @@ const DASHBOARD_STATE_COPY = {
     imageSelected: "Image selected. Click upload to save it.",
     chooseImage: "Choose an image first.",
     uploading: "Uploading...",
+    localeLoadError:
+      "The Creator Dashboard language files could not be loaded. Refresh the page and try again.",
   },
 };
 
@@ -7022,10 +7066,27 @@ function bindAccountMobileSections(root) {
   });
 }
 
-if (typeof document !== "undefined") {
-  document.querySelectorAll("[data-customhouse-dashboard]").forEach((root) => {
+async function initializeDashboardRoot(root) {
     if (root.dataset.customhouseInitialized === "true") return;
     root.dataset.customhouseInitialized = "true";
+    try {
+      await loadDashboardLocaleCatalogs(root);
+      root.dataset.dashboardLocalizationStatus = "ready";
+    } catch {
+      root.dataset.dashboardLocalizationStatus = "error";
+      const loading = root.querySelector("[data-dashboard-loading]");
+      const message = root.querySelector("[data-dashboard-message]");
+      if (loading) loading.hidden = true;
+      if (message) {
+        message.hidden = false;
+        message.textContent = dashboardStateText(
+          activeDashboardLocale(root),
+          "localeLoadError",
+        );
+        message.classList.add("customhouse-error");
+      }
+      return;
+    }
     localizeDashboardStaticContent(root);
     portalDashboardModals(root);
     enableDashboardStatCards(root);
@@ -7123,5 +7184,10 @@ if (typeof document !== "undefined") {
         }
       });
     });
+}
+
+if (typeof document !== "undefined") {
+  document.querySelectorAll("[data-customhouse-dashboard]").forEach((root) => {
+    void initializeDashboardRoot(root);
   });
 }

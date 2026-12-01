@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import test from "node:test";
 import JSON5 from "json5";
+import { JSDOM } from "jsdom";
+
+import {
+  loadDashboardLocaleCatalogs,
+  localizeDashboardStaticContent,
+} from "../extensions/customhouse-creator-storefront/assets/customhouse-dashboard.js";
 
 import {
   APP_TRANSLATIONS,
@@ -134,11 +140,72 @@ test("Creator Dashboard localization stays within Shopify extension limits", () 
     /creator_dashboard(?:_extended)?\.[A-Za-z0-9_]+\s*\|\s*t/,
   );
   assert.match(dashboardBlockSource, /data-dashboard-locale=/);
-  assert.doesNotMatch(dashboardBlockSource, /customhouse-dashboard-locales\.js/);
+  assert.match(dashboardBlockSource, /data-dashboard-locales-src=/);
+  assert.match(dashboardBlockSource, /customhouse-dashboard-locales\.js/);
+  assert.doesNotMatch(
+    dashboardScriptSource,
+    /from "\.\/customhouse-dashboard-locales\.js"/,
+  );
   assert.match(
     dashboardScriptSource,
-    /import \{ CUSTOMHOUSE_DASHBOARD_LOCALES \} from "\.\/customhouse-dashboard-locales\.js";/,
+    /await loadDashboardLocaleCatalogs\(root\)/,
   );
+});
+
+test("Creator Dashboard loads its runtime catalog before Swedish rendering and preserves English", async () => {
+  const catalogs = {
+    en: {
+      "creator_dashboard.dashboard": "Dashboard",
+      "creator_dashboard.welcome_back": "Welcome back,",
+    },
+    sv: {
+      "creator_dashboard.dashboard": "Översikt",
+      "creator_dashboard.welcome_back": "Välkommen tillbaka,",
+    },
+  };
+  const catalogSource = `export const CUSTOMHOUSE_DASHBOARD_LOCALES=${JSON.stringify(catalogs)};`;
+  const catalogUrl = `data:text/javascript,${encodeURIComponent(catalogSource)}`;
+  const dom = new JSDOM(`
+    <main>
+      <section data-customhouse-dashboard data-dashboard-locale="sv" data-dashboard-locales-src="${catalogUrl}">
+        <button>Dashboard</button><p>Welcome back,</p>
+      </section>
+      <section data-customhouse-dashboard data-dashboard-locale="en">
+        <button>Dashboard</button><p>Welcome back,</p>
+      </section>
+    </main>
+  `);
+  const previousDocument = globalThis.document;
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: dom.window.document,
+  });
+
+  try {
+    const swedishRoot = document.querySelector<HTMLElement>(
+      '[data-dashboard-locale="sv"]',
+    )!;
+    await loadDashboardLocaleCatalogs(swedishRoot);
+    localizeDashboardStaticContent(swedishRoot);
+    assert.match(swedishRoot.textContent || "", /Översikt/);
+    assert.match(swedishRoot.textContent || "", /Välkommen tillbaka,/);
+
+    swedishRoot.insertAdjacentHTML("beforeend", "<span>Dashboard</span>");
+    localizeDashboardStaticContent(swedishRoot);
+    assert.equal(swedishRoot.lastElementChild?.textContent, "Översikt");
+
+    const englishRoot = document.querySelector<HTMLElement>(
+      '[data-dashboard-locale="en"]',
+    )!;
+    localizeDashboardStaticContent(englishRoot);
+    assert.match(englishRoot.textContent || "", /Dashboard/);
+    assert.match(englishRoot.textContent || "", /Welcome back,/);
+  } finally {
+    Object.defineProperty(globalThis, "document", {
+      configurable: true,
+      value: previousDocument,
+    });
+  }
 });
 
 test("Admin literal messages use the active locale without changing unknown values", () => {
@@ -244,6 +311,17 @@ test("custom Shopify theme locale dictionaries have exact key parity", () => {
     Object.keys(swedish.customhouse).sort(),
     Object.keys(english.customhouse).sort(),
   );
+
+  assert.equal(swedish.customhouse.nav_creator_community, "Kreatörsgemenskap");
+  assert.equal(swedish.customhouse.nav_become_creator, "Bli kreatör");
+  assert.equal(swedish.customhouse.creator_dashboard, "Kreatörspanel");
+  assert.equal(swedish.customhouse.related_heading, "Mer från|Custom House");
+  assert.equal(
+    swedish.customhouse.related_subheading,
+    "Upptäck fler designer från den här kreatören.",
+  );
+  assert.equal(english.customhouse.nav_creator_community, "Creator Community");
+  assert.equal(english.customhouse.creator_dashboard, "Creator dashboard");
 });
 
 test("translations interpolate named values without changing stored values", () => {

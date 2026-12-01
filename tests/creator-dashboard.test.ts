@@ -111,7 +111,7 @@ function creatorBaseProduct(productionMethods: Array<{ id: string; label: string
   };
 }
 
-test("creator dashboard runtime catalog localizes compact static markup", () => {
+test("creator dashboard runtime catalog localizes compact static markup", async () => {
   const dom = new JSDOM(
     `<!doctype html><html lang="sv"><body>
       <section data-customhouse-dashboard data-dashboard-locale="sv">
@@ -129,6 +129,11 @@ test("creator dashboard runtime catalog localizes compact static markup", () => 
       "[data-customhouse-dashboard]",
     );
     assert.ok(root);
+    root.dataset.dashboardLocalesSrc = new URL(
+      "../extensions/customhouse-creator-storefront/assets/customhouse-dashboard-locales.js",
+      import.meta.url,
+    ).href;
+    await dashboardModule.loadDashboardLocaleCatalogs(root);
     dashboardModule.localizeDashboardStaticContent(root);
     assert.equal(root.querySelector("h2")?.textContent, "Mina produkter");
     assert.equal(
@@ -1713,8 +1718,9 @@ test("missing printing method blocks draft and PitchPrint launch on click", () =
 test("Creator Dashboard assets use a release key so browsers cannot reuse stale disabled-button files", () => {
   assert.match(
     block,
-    /assign creator_dashboard_asset_release = '2026-12-01-swedish-localization-release'/,
+    /assign creator_dashboard_asset_release = '2026-12-01-live-localization-fix'/,
   );
+  assert.match(block, /data-dashboard-locales-src=/);
   assert.match(
     block,
     /customhouse\.css'[\s\S]*append: '\?v='[\s\S]*creator_dashboard_asset_release/,

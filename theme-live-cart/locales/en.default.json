@@ -390,6 +390,16 @@
     "close_menu": "Close menu",
     "creator_dashboard": "Creator dashboard",
     "become_creator": "Become a Creator",
+    "open_profile_menu": "Open profile menu",
+    "nav_home": "Home",
+    "nav_creator_community": "Creator Community",
+    "nav_t_shirts": "T-shirts",
+    "nav_hoodies": "Hoodies",
+    "nav_design_self": "Design your own",
+    "nav_inspiration": "Inspiration",
+    "nav_design_your_own": "Design your own clothes",
+    "nav_contact": "Contact",
+    "nav_become_creator": "Become a Creator",
     "customer_account": "Customer account",
     "create_account": "Create account",
     "create_account_help": "Create an account to keep track of your orders.",
@@ -440,7 +450,15 @@
     "verified_creator": "Verified Creator",
     "product_price": "Product price",
     "select_option": "Select {{ value }}",
-    "product_customizer": "Product customizer"
+    "product_customizer": "Product customizer",
+    "related_heading": "More|Custom House",
+    "related_subheading": "Check out more designs from this creator.",
+    "related_wishlist": "Add to wishlist",
+    "related_from": "From",
+    "related_loading": "Loading products...",
+    "related_controls": "Related product slider controls",
+    "related_previous": "Previous products",
+    "related_next": "Next products"
   },
   "products": {
     "product": {
