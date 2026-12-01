@@ -111,6 +111,10 @@ test("storefront Creator Application localizes every screen in English and Swedi
     `${extensionRoot}/blocks/creator-dashboard.liquid`,
     "utf8",
   );
+  const dashboardLocales = readFileSync(
+    `${extensionRoot}/assets/customhouse-dashboard-locales.js`,
+    "utf8",
+  );
   const blocks = [
     readFileSync(`${extensionRoot}/blocks/creator-application.liquid`, "utf8"),
     readFileSync(`${extensionRoot}/blocks/creator-application-guard.liquid`, "utf8"),
@@ -140,7 +144,8 @@ test("storefront Creator Application localizes every screen in English and Swedi
     `${Object.values(swedish).join("\n")}\n${dashboard}`,
     /kreatör|provision|tjäna pengar/i,
   );
-  assert.match(dashboard, /creator_dashboard\.display_name/);
+  assert.match(dashboard, /<span>Display Name<\/span>/);
+  assert.match(dashboardLocales, /creator_dashboard\.display_name/);
   assert.equal(swedish.submit_application, "Skicka in ansökan");
   assert.equal(swedish.under_review, "Ansökan granskas");
   assert.match(catalog, /data-creator-application-translations/);

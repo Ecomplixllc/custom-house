@@ -517,6 +517,10 @@ test("creator dashboard renders compact collection banner management UI", () => 
     "extensions/customhouse-creator-storefront/assets/customhouse-dashboard.js",
     "utf8",
   );
+  const dashboardLocales = readFileSync(
+    "extensions/customhouse-creator-storefront/assets/customhouse-dashboard-locales.js",
+    "utf8",
+  );
   const styles = readFileSync(
     "extensions/customhouse-creator-storefront/assets/customhouse.css",
     "utf8",
@@ -528,8 +532,10 @@ test("creator dashboard renders compact collection banner management UI", () => 
   assert.match(block, /name="bannerImage"/);
   assert.match(block, /name="bannerTitle"/);
   assert.match(block, /name="bannerSubtitle"/);
-  assert.match(block, /'creator_dashboard\.no_banner' \| t/);
-  assert.match(block, /'creator_dashboard\.recommended_banner' \| t/);
+  assert.match(block, /No collection banner yet/);
+  assert.match(block, /Recommended 1920 x 600 px/);
+  assert.match(dashboardLocales, /creator_dashboard\.no_banner/);
+  assert.match(dashboardLocales, /creator_dashboard\.recommended_banner/);
   assert.match(block, /data-dashboard-banner-selected/);
   assert.match(block, /data-dashboard-banner-updated/);
   assert.match(block, /data-dashboard-banner-remove/);

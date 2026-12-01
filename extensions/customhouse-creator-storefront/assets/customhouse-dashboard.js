@@ -1,4 +1,6 @@
-/* global PitchPrintClient, globalThis */
+/* global PitchPrintClient */
+
+import { CUSTOMHOUSE_DASHBOARD_LOCALES } from "./customhouse-dashboard-locales.js";
 
 /* customhouse-dashboard-english-fallback:start */
 const DASHBOARD_ENGLISH_FALLBACK = {
@@ -473,17 +475,17 @@ function interpolateDashboardText(template, values) {
 }
 
 function dashboardCatalogs() {
-  if (typeof globalThis === "undefined") return {};
-  const catalogs = globalThis.CustomHouseDashboardLocales;
+  const catalogs = CUSTOMHOUSE_DASHBOARD_LOCALES;
   return catalogs && typeof catalogs === "object" ? catalogs : {};
 }
 
 function activeDashboardLocale(root) {
   const configured = root?.dataset?.dashboardLocale;
-  return dashboardLocale(
-    configured ||
-      (typeof document !== "undefined" ? document.documentElement.lang : ""),
-  );
+  if (configured) return dashboardLocale(configured);
+  if (typeof document !== "undefined") {
+    return dashboardLocale(document.documentElement.lang);
+  }
+  return "en";
 }
 
 function dashboardTranslations(locale = activeDashboardLocale()) {

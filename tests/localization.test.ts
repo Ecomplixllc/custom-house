@@ -63,9 +63,8 @@ function readDashboardCatalogs() {
     ),
     "utf8",
   );
-  const prefix =
-    "/* global globalThis */\n(function(g){g.CustomHouseDashboardLocales=";
-  const suffix = ";})(globalThis);";
+  const prefix = "export const CUSTOMHOUSE_DASHBOARD_LOCALES=";
+  const suffix = ";";
   assert.ok(source.startsWith(prefix));
   assert.ok(source.trimEnd().endsWith(suffix));
   return JSON.parse(source.slice(prefix.length, source.lastIndexOf(suffix)));
@@ -79,10 +78,8 @@ test("Creator Dashboard locale dictionaries have exact semantic-key parity", () 
     "../extensions/customhouse-creator-storefront/locales/sv.json",
   );
 
-  assert.deepEqual(
-    Object.keys(swedish.creator_dashboard).sort(),
-    Object.keys(english.creator_dashboard).sort(),
-  );
+  assert.equal(english.creator_dashboard, undefined);
+  assert.equal(swedish.creator_dashboard, undefined);
   assert.equal(english.creator_dashboard_extended, undefined);
   assert.equal(swedish.creator_dashboard_extended, undefined);
 
@@ -91,16 +88,12 @@ test("Creator Dashboard locale dictionaries have exact semantic-key parity", () 
     Object.keys(catalogs.sv).sort(),
     Object.keys(catalogs.en).sort(),
   );
-  for (const key of Object.keys(english.creator_dashboard)) {
-    assert.equal(
-      catalogs.en[`creator_dashboard.${key}`],
-      english.creator_dashboard[key],
-    );
-    assert.equal(
-      catalogs.sv[`creator_dashboard.${key}`],
-      swedish.creator_dashboard[key],
-    );
-  }
+  assert.equal(
+    Object.keys(catalogs.en).filter((key) =>
+      key.startsWith("creator_dashboard."),
+    ).length,
+    98,
+  );
   assert.equal(
     Object.keys(catalogs.en).filter((key) =>
       key.startsWith("creator_dashboard_extended."),
@@ -118,19 +111,33 @@ test("Creator Dashboard localization stays within Shopify extension limits", () 
   const swedishLocale = new URL("locales/sv.json", extensionRoot);
   const dashboardBlock = new URL("blocks/creator-dashboard.liquid", extensionRoot);
   const dashboardBlockSource = readFileSync(dashboardBlock, "utf8");
+  const dashboardScriptSource = readFileSync(
+    new URL("assets/customhouse-dashboard.js", extensionRoot),
+    "utf8",
+  );
+  const countTranslationKeys = (value: unknown): number => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return 1;
+    return Object.values(value).reduce<number>(
+      (count, child) => count + countTranslationKeys(child),
+      0,
+    );
+  };
 
   assert.ok(statSync(englishLocale).size < 15_000);
   assert.ok(statSync(swedishLocale).size < 15_000);
+  assert.ok(countTranslationKeys(readJson("../extensions/customhouse-creator-storefront/locales/en.default.json")) <= 250);
+  assert.ok(countTranslationKeys(readJson("../extensions/customhouse-creator-storefront/locales/sv.json")) <= 250);
   assert.ok(statSync(dashboardBlock).size < 100_000);
   assert.doesNotMatch(dashboardBlockSource, /data-dashboard-translations/);
   assert.doesNotMatch(
     dashboardBlockSource,
-    /creator_dashboard_extended\.[A-Za-z0-9_]+\s*\|\s*t/,
+    /creator_dashboard(?:_extended)?\.[A-Za-z0-9_]+\s*\|\s*t/,
   );
   assert.match(dashboardBlockSource, /data-dashboard-locale=/);
-  assert.ok(
-    dashboardBlockSource.indexOf("customhouse-dashboard-locales.js") <
-      dashboardBlockSource.indexOf("customhouse-dashboard.js"),
+  assert.doesNotMatch(dashboardBlockSource, /customhouse-dashboard-locales\.js/);
+  assert.match(
+    dashboardScriptSource,
+    /import \{ CUSTOMHOUSE_DASHBOARD_LOCALES \} from "\.\/customhouse-dashboard-locales\.js";/,
   );
 });
 

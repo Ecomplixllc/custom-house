@@ -39,15 +39,6 @@ const dashboardLocales = readFileSync(
   "extensions/customhouse-creator-storefront/assets/customhouse-dashboard-locales.js",
   "utf8",
 );
-const dashboardLocalesPrefix =
-  "/* global globalThis */\n(function(g){g.CustomHouseDashboardLocales=";
-const dashboardLocalesSuffix = ";})(globalThis);";
-const dashboardLocaleCatalogs = JSON.parse(
-  dashboardLocales.slice(
-    dashboardLocalesPrefix.length,
-    dashboardLocales.lastIndexOf(dashboardLocalesSuffix),
-  ),
-);
 const styles = readFileSync(
   "extensions/customhouse-creator-storefront/assets/customhouse.css",
   "utf8",
@@ -75,7 +66,7 @@ const creatorStartDesignGate = (
 
 function creatorAddProductDom() {
   const dom = new JSDOM(
-    `<!doctype html><html><head><style>${styles}</style></head><body>
+    `<!doctype html><html lang="en"><head><style>${styles}</style></head><body>
       <section data-customhouse-dashboard>
         <p data-dashboard-creator-products-message></p>
         <div data-dashboard-base-products></div>
@@ -131,16 +122,7 @@ test("creator dashboard runtime catalog localizes compact static markup", () => 
     </body></html>`,
   );
   const previousDocument = Reflect.get(globalThis, "document");
-  const previousCatalogs = Reflect.get(
-    globalThis,
-    "CustomHouseDashboardLocales",
-  );
   Reflect.set(globalThis, "document", dom.window.document);
-  Reflect.set(
-    globalThis,
-    "CustomHouseDashboardLocales",
-    dashboardLocaleCatalogs,
-  );
 
   try {
     const root = dom.window.document.querySelector<HTMLElement>(
@@ -160,15 +142,6 @@ test("creator dashboard runtime catalog localizes compact static markup", () => 
   } finally {
     if (previousDocument === undefined) Reflect.deleteProperty(globalThis, "document");
     else Reflect.set(globalThis, "document", previousDocument);
-    if (previousCatalogs === undefined) {
-      Reflect.deleteProperty(globalThis, "CustomHouseDashboardLocales");
-    } else {
-      Reflect.set(
-        globalThis,
-        "CustomHouseDashboardLocales",
-        previousCatalogs,
-      );
-    }
     dom.window.close();
   }
 });
@@ -301,10 +274,10 @@ test("creator dashboard state messages render Swedish without changing state val
 test("creator dashboard matches the mobile and iPad responsive shell", () => {
   assert.match(block, /customhouse-dashboard-topbar-brand/);
   assert.match(block, /customhouse-dashboard-mobile-nav/);
-  assert.match(block, /data-dashboard-tab-target="overview"[^>]*>[\s\S]*creator_dashboard\.dashboard/);
-  assert.match(block, /data-dashboard-tab-target="my-products"[^>]*>[\s\S]*creator_dashboard\.my_products/);
-  assert.match(block, /data-dashboard-tab-target="sales"[^>]*>[\s\S]*creator_dashboard\.sales_earnings/);
-  assert.match(block, /data-dashboard-tab-target="account"[^>]*>[\s\S]*creator_dashboard\.account/);
+  assert.match(block, /data-dashboard-tab-target="overview"[^>]*>[\s\S]*?Dashboard<\/button>/);
+  assert.match(block, /data-dashboard-tab-target="my-products"[^>]*>[\s\S]*?My Products<\/button>/);
+  assert.match(block, /data-dashboard-tab-target="sales"[^>]*>[\s\S]*?Sales &amp; Earnings<\/button>/);
+  assert.match(block, /data-dashboard-tab-target="account"[^>]*>[\s\S]*?Account<\/button>/);
   assert.match(script, /window\.matchMedia\("\(max-width: 1100px\)"\)/);
   assert.match(styles, /Responsive creator dashboard: tablet and phone reference layout/);
   assert.match(
@@ -533,13 +506,13 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(block, /customhouse-dashboard-skeleton/);
   assert.match(block, /customhouse-dashboard-hero__kicker/);
   assert.doesNotMatch(styles, /\.customhouse-dashboard-hero span:first-child\s*\{[^}]*display: block;/s);
-  assert.match(block, /<details class="customhouse-dashboard-stat" data-stat-icon="money">[\s\S]*creator_dashboard\.total_sales/);
-  assert.match(block, /creator_dashboard\.view_store/);
+  assert.match(block, /<details class="customhouse-dashboard-stat" data-stat-icon="money">[\s\S]*?<span>Total Sales<\/span>/);
+  assert.match(block, /data-dashboard-view-store[\s\S]*?<span>View store<\/span>/);
   assert.match(block, /open_in_new/);
-  assert.match(block, /creator_dashboard\.copy_link/);
+  assert.match(block, /data-dashboard-copy-store>[\s\S]*?<span>Copy link<\/span>/);
   assert.match(block, /content_copy/);
   assert.match(block, /ios_share/);
-  assert.match(block, /creator_dashboard\.share/);
+  assert.match(block, /data-dashboard-share-store[\s\S]*?<span>Share<\/span>/);
   assert.match(block, /data-dashboard-share-store/);
   assert.match(block, /data-dashboard-share-menu/);
   assert.match(styles, /\.customhouse-store-card__heading\s*\{[^}]*grid-template-columns: 64px minmax\(0, 1fr\);[^}]*align-items: center;/s);
@@ -550,7 +523,8 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.match(script, /bindStoreCopy\(root, storeCopyUrl, profile\.querySelector\("\[data-dashboard-copy-store-message\]"\)\)/);
   assert.match(block, /Remove photo/);
   assert.match(dashboardLocales, /creator_dashboard_extended\.account_remove_photo_d2fd57/);
-  assert.match(block, /aria-label="\{\{ 'creator_dashboard\.loading' \| t \| escape \}\}"/);
+  assert.match(block, /aria-label="Loading creator dashboard"/);
+  assert.match(dashboardLocales, /creator_dashboard\.loading/);
   assert.doesNotMatch(block, />Loading\.\.\.<\/p>/);
   assert.match(block, /class="customhouse-dashboard-tabs-rail" data-dashboard-tabs-rail/);
   assert.match(block, /data-dashboard-tabs-rail[\s\S]*data-dashboard-tab-panel="overview"[\s\S]*data-dashboard-tab-panel="add-product"[\s\S]*data-dashboard-tab-panel="my-products"[\s\S]*data-dashboard-tab-panel="sales"[\s\S]*data-dashboard-tab-panel="account"/);
@@ -598,7 +572,7 @@ test("storefront dashboard displays total sales and twenty percent commission", 
   assert.doesNotMatch(block, /lXteLY/);
   assert.match(block, /Material\+Symbols\+Outlined/);
   assert.match(block, /material-symbols-outlined notranslate" translate="no"/);
-  assert.match(block, /customhouse-logout-icon" translate="no" aria-hidden="true">logout<\/span>\{\{ 'creator_dashboard\.logout' \| t \}\}/);
+  assert.match(block, /customhouse-logout-icon" translate="no" aria-hidden="true">logout<\/span>Logout/);
   assert.match(block, />edit<\/span>/);
   assert.match(block, /← Back to Account/);
   assert.match(dashboardLocales, /creator_dashboard_extended\.profile_editor_back_to_account_71eddd/);
