@@ -1,4 +1,4 @@
-/* global PitchPrintClient */
+/* global PitchPrintClient, globalThis */
 
 /* customhouse-dashboard-english-fallback:start */
 const DASHBOARD_ENGLISH_FALLBACK = {

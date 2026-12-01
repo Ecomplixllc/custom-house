@@ -1,3 +1,4 @@
+/* global globalThis */
 /*
  * Custom House PitchPrint v10.84 — Swedish layout labels
  * Append this block to PitchPrint Admin > Settings > Custom JavaScript.

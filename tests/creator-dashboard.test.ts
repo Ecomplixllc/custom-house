@@ -206,7 +206,10 @@ test("creator PitchPrint loads the shared catalog and applies Swedish before pre
     },
   } as unknown as HTMLElement;
   const localization = await loadCreatorPitchPrintLocalization(root);
-  const clientGlobal: any = {
+  const clientGlobal: {
+    langCode?: string;
+    langEdits: Record<string, unknown>;
+  } = {
     langEdits: {
       button_label_cancel: "Keep editing",
       confirm: "Old label",
@@ -220,7 +223,11 @@ test("creator PitchPrint loads the shared catalog and applies Swedish before pre
   assert.equal(clientGlobal.langEdits.button_label_cancel, "Avbryt");
   assert.equal(clientGlobal.langEdits.preview, "Förhandsgranska");
   assert.equal(clientGlobal.langEdits.upload_computer, "Dator");
-  assert.equal(clientGlobal.langEdits.modules.merchant.enabled, true);
+  const modules = clientGlobal.langEdits.modules as Record<
+    string,
+    Record<string, unknown>
+  >;
+  assert.equal(modules.merchant.enabled, true);
   assert.equal(clientGlobal.langEdits.submit_tip, "SKICKA IN DESIGN");
   assert.equal(
     clientGlobal.langEdits.finish_message,
@@ -229,7 +236,10 @@ test("creator PitchPrint loads the shared catalog and applies Swedish before pre
   assert.equal(clientGlobal.langEdits.confirm_design, "Skicka in design");
   assert.equal(clientGlobal.langEdits.confirm, "Skicka in design");
 
-  const englishClient: any = { langEdits: { merchant_label: "Keep me" } };
+  const englishClient: {
+    langCode?: string;
+    langEdits: Record<string, unknown>;
+  } = { langEdits: { merchant_label: "Keep me" } };
   configureCreatorPitchPrintLabels(englishClient, "en-US", localization);
   assert.equal(englishClient.langCode, "en");
   assert.equal(englishClient.langEdits.merchant_label, "Keep me");

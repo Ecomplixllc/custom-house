@@ -1,3 +1,4 @@
+/* global globalThis */
 (function attachCustomHousePitchPrintLocalization(global) {
   "use strict";
 

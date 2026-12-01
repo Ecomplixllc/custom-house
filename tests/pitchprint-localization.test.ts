@@ -42,7 +42,7 @@ test("PitchPrint locale normalization preserves English and defaults every other
 });
 
 test("Swedish PitchPrint edits cover labels reproduced in the live public and Creator editors", () => {
-  const edits = loadBundle().editsFor("sv-SE") as Record<string, any>;
+  const edits = loadBundle().editsFor("sv-SE") as Record<string, unknown>;
   const expected = {
     upload_description: "Ladda upp bilder från",
     upload_computer: "Dator",
@@ -65,9 +65,10 @@ test("Swedish PitchPrint edits cover labels reproduced in the live public and Cr
   for (const [key, value] of Object.entries(expected)) {
     assert.equal(edits[key], value, key);
   }
-  assert.equal(edits.modules["design-selector"].keep, "Fortsätt designa");
-  assert.equal(edits.modules["design-selector"].use_new, "Använd ny design");
-  assert.equal(edits.modules["phone-upload"].title, "Ladda upp bilder från din telefon");
+  const modules = edits.modules as Record<string, Record<string, unknown>>;
+  assert.equal(modules["design-selector"].keep, "Fortsätt designa");
+  assert.equal(modules["design-selector"].use_new, "Använd ny design");
+  assert.equal(modules["phone-upload"].title, "Ladda upp bilder från din telefon");
 });
 
 test("Swedish PitchPrint edits merge nested modules without deleting merchant customizations", () => {
@@ -91,7 +92,10 @@ test("Swedish PitchPrint edits merge nested modules without deleting merchant cu
   assert.equal(client.langEdits.modules.merchant.enabled, merchantModule.enabled);
   assert.equal(client.langEdits.modules.merchant.label, merchantModule.label);
   assert.equal(client.langEdits.modules["design-selector"].merchant_label, "Keep nested");
-  assert.equal(client.langEdits.modules["design-selector"].keep, "Fortsätt designa");
+  const designSelector = client.langEdits.modules[
+    "design-selector"
+  ] as Record<string, unknown>;
+  assert.equal(designSelector.keep, "Fortsätt designa");
 });
 
 test("explicit English PitchPrint selection does not receive Swedish overrides", () => {
@@ -190,7 +194,12 @@ test("PitchPrint Admin JavaScript safely merges Swedish layout keys only for Swe
   assert.equal(existsSync(adminPath), true);
   const source = readFileSync(adminPath, "utf8");
   const existing = { merchant: "keep", modules: { merchant: { enabled: true } } };
-  const sandbox: Record<string, any> = {
+  type AdminSandbox = {
+    PPCLIENT: { langCode: string; langEdits: Record<string, unknown> };
+    window?: AdminSandbox;
+    globalThis?: AdminSandbox;
+  };
+  const sandbox: AdminSandbox = {
     PPCLIENT: { langCode: "sv-SE", langEdits: existing },
   };
   sandbox.window = sandbox;
@@ -198,10 +207,16 @@ test("PitchPrint Admin JavaScript safely merges Swedish layout keys only for Swe
   vm.runInNewContext(source, sandbox, { filename: adminPath });
   assert.equal(sandbox.PPCLIENT.langCode, "sv");
   assert.equal(sandbox.PPCLIENT.langEdits.merchant, "keep");
-  assert.equal(sandbox.PPCLIENT.langEdits.modules.merchant.enabled, true);
+  const sandboxModules = sandbox.PPCLIENT.langEdits.modules as Record<
+    string,
+    Record<string, unknown>
+  >;
+  assert.equal(sandboxModules.merchant.enabled, true);
   assert.equal(sandbox.PPCLIENT.langEdits.upload_file, "Ladda upp bild");
 
-  const english = { PPCLIENT: { langCode: "en", langEdits: { merchant: "keep" } } } as Record<string, any>;
+  const english: AdminSandbox = {
+    PPCLIENT: { langCode: "en", langEdits: { merchant: "keep" } },
+  };
   english.window = english;
   english.globalThis = english;
   vm.runInNewContext(source, english, { filename: adminPath });
