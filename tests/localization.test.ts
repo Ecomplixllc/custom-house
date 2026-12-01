@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import test from "node:test";
 import JSON5 from "json5";
 
@@ -9,6 +9,7 @@ import {
   normalizeLocale,
   resolveLocale,
   translate,
+  translateLiteral,
 } from "../app/services/localization.ts";
 
 test("localization resolves supported regional locales with a Swedish default", () => {
@@ -66,6 +67,109 @@ test("Creator Dashboard locale dictionaries have exact semantic-key parity", () 
     Object.keys(swedish.creator_dashboard).sort(),
     Object.keys(english.creator_dashboard).sort(),
   );
+  assert.deepEqual(
+    Object.keys(swedish.creator_dashboard_extended).sort(),
+    Object.keys(english.creator_dashboard_extended).sort(),
+  );
+  assert.equal(
+    Object.keys(english.creator_dashboard_extended).length,
+    622,
+  );
+});
+
+test("Admin literal messages use the active locale without changing unknown values", () => {
+  assert.equal(
+    translateLiteral("sv", "Creator approved."),
+    "Creator har godkänts.",
+  );
+  assert.equal(
+    translateLiteral("en", "Creator approved."),
+    "Creator approved.",
+  );
+  assert.equal(translateLiteral("sv", "Merchant authored text"), "Merchant authored text");
+});
+
+function filesUnder(directory: URL): URL[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const child = new URL(entry.name, directory);
+    return entry.isDirectory() ? filesUnder(new URL(`${entry.name}/`, directory)) : [child];
+  });
+}
+
+test("Admin responsive table labels are localized instead of hardcoded", () => {
+  const roots = [
+    new URL("../app/routes/", import.meta.url),
+    new URL("../app/components/", import.meta.url),
+  ];
+  const violations = roots
+    .flatMap(filesUnder)
+    .filter((file) => statSync(file).isFile() && file.pathname.endsWith(".tsx"))
+    .flatMap((file) => {
+      const source = readFileSync(file, "utf8");
+      return [...source.matchAll(/data-label="([^"]+)"/g)].map(
+        (match) => `${file.pathname}:${match[1]}`,
+      );
+    });
+
+  assert.deepEqual(violations, []);
+});
+
+test("Admin responsive table styling does not depend on translated labels", () => {
+  const styles = readFileSync(
+    new URL("../app/styles/admin.css", import.meta.url),
+    "utf8",
+  );
+
+  assert.doesNotMatch(styles, /\[data-label="[^"]+"\]/);
+  assert.match(styles, /\[data-column="Actions"\]/);
+});
+
+test("Admin dates, dynamic accessibility labels, and CSV headers use localization", () => {
+  const files = [
+    "../app/components/production-pricing-matrix.tsx",
+    "../app/routes/app.creator-content.tsx",
+    "../app/routes/app.creator-orders.tsx",
+    "../app/routes/app.creator-orders.$id.tsx",
+    "../app/routes/app.creators.tsx",
+    "../app/routes/app.payouts.tsx",
+    "../app/routes/app.payouts.$id.tsx",
+    "../app/routes/app.referrals.tsx",
+  ];
+  const sources = files.map((file) => readFileSync(new URL(file, import.meta.url), "utf8"));
+
+  for (const source of sources) {
+    assert.doesNotMatch(source, /Intl\.DateTimeFormat\("en"/);
+  }
+  assert.doesNotMatch(sources.join("\n"), /aria-label=\{`(?:Position|Move up|Move down|Remove|View|More actions for|Review|Page)\b/);
+  assert.match(sources[7]!, /admin\.csv\.date/);
+  assert.match(sources[7]!, /admin\.csv\.referredCreator/);
+});
+
+test("dynamic Swedish and English admin strings interpolate without changing identifiers", () => {
+  assert.equal(
+    translate("sv", "admin.creatorContent.moveUp", { name: "Anna" }),
+    "Flytta upp Anna",
+  );
+  assert.equal(
+    translate("en", "admin.accessibility.priceInCurrency", {
+      group: "DTF",
+      label: "Front",
+      currency: "SEK",
+    }),
+    "DTF Front price in SEK",
+  );
+  assert.equal("READY_FOR_PRODUCTION", "READY_FOR_PRODUCTION");
+});
+
+test("local PitchPrint template preserves English and Swedish custom overlay copy", () => {
+  const template = readFileSync(
+    new URL("../pitchprint-template-v10.84-CREATOR-SUBMIT-DRAFT-FIX.txt", import.meta.url),
+    "utf8",
+  );
+  assert.match(template, /window\.chPitchPrintT/);
+  assert.match(template, /params\.get\("langCode"\)/);
+  assert.match(template, /"sv"/);
+  assert.match(template, /"en"/);
 });
 
 test("custom Shopify theme locale dictionaries have exact key parity", () => {

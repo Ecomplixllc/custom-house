@@ -163,7 +163,7 @@ test("creator and referral commission remain separate and payout execution stays
   assert.match(creatorSales, /CREATOR_COMMISSION_BASIS_POINTS = 2_000/);
   assert.match(referralMoney, /CREATOR_REFERRAL_RATE_BPS = 200/);
   assert.doesNotMatch(referralService, /mark.*PAID|payout|transfer|deduct/i);
-  assert.match(dashboard, /earn a 2% referral bonus/);
+  assert.match(dashboard, /creator_dashboard_extended\.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0/);
   assert.doesNotMatch(dashboard, /Invite creators and earn 10% commission/);
 });
 
@@ -235,7 +235,7 @@ test("unified creator earnings helper keeps ledgers separate and totals final en
   assert.match(dashboard, /productEarnings: sales\.productEarnings/);
   assert.match(dashboard, /referralEarnings: sales\.referralEarnings/);
   assert.match(adminCreators, /selectedUnifiedEarnings/);
-  assert.match(adminCreators, /Total Creator Earnings/);
+  assert.match(adminCreators, /admin\.generated\.creators\.total_creator_earnings_f21ed37/);
 });
 
 test("unified earning examples preserve currency and use final referral values", () => {

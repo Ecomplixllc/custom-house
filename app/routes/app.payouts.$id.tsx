@@ -1,8 +1,18 @@
-import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  ActionFunctionArgs,
+  HeadersFunction,
+  LoaderFunctionArgs,
+} from "react-router";
 import { Form, Link, redirect, useLoaderData } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
-import { AdminStyles, SafeAdminError, StatusBadge, SubmitButton } from "../components/admin-ui";
+import {
+  AdminStyles,
+  SafeAdminError,
+  StatusBadge,
+  SubmitButton,
+} from "../components/admin-ui";
 import { authenticate } from "../shopify.server";
+import { useLocalization } from "../localization";
 import {
   adminPayoutDetail,
   approvePayout,
@@ -10,9 +20,13 @@ import {
   rejectPayout,
 } from "../services/payouts.server";
 
-function formatDateTime(value: Date | string | null | undefined) {
-  if (!value) return "Not recorded";
-  return new Intl.DateTimeFormat("en", {
+function formatDateTime(
+  value: Date | string | null | undefined,
+  languageTag: string,
+  emptyLabel: string,
+) {
+  if (!value) return emptyLabel;
+  return new Intl.DateTimeFormat(languageTag, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -29,7 +43,9 @@ function titleCase(value: string) {
     .join(" ");
 }
 
-function detailEntries(details: Record<string, string | null> | null | undefined) {
+function detailEntries(
+  details: Record<string, string | null> | null | undefined,
+) {
   return Object.entries(details || {}).filter(([, value]) => value);
 }
 
@@ -74,24 +90,35 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function AdminPayoutDetail() {
+  const { languageTag, t, text } = useLocalization();
   const { payout } = useLoaderData<typeof loader>();
 
   return (
-    <s-page heading="Payout History Detail">
+    <s-page
+      heading={t("admin.generated.payouts_id.payout_history_detail_90e8e1f")}
+    >
       <AdminStyles />
       <div className="creator-admin-page payout-admin-page payout-detail-page">
         <header className="payout-admin-header">
           <span className="payout-home-icon" aria-hidden="true" />
-          <span className="payout-header-divider" aria-hidden="true">/</span>
-          <h1>Payout History Detail</h1>
-          <Link className="payout-modal-close" to="/app/payouts">Back</Link>
+          <span className="payout-header-divider" aria-hidden="true">
+            /
+          </span>
+          <h1>
+            {t("admin.generated.payouts_id.payout_history_detail_90e8e1f")}
+          </h1>
+          <Link className="payout-modal-close" to="/app/payouts">
+            {t("admin.generated.payouts_id.back_b52b36b")}
+          </Link>
         </header>
 
         <section className="creator-admin-card payout-admin-panel payout-detail-header">
           <header className="payout-panel-header">
             <div>
               <h2>{payout.creator.displayName}</h2>
-              <p>{payout.amount} · {payout.currency}</p>
+              <p>
+                {payout.amount} · {payout.currency}
+              </p>
             </div>
             <div className="creator-inline-actions payout-action-group">
               <StatusBadge status={payout.status} />
@@ -99,19 +126,40 @@ export default function AdminPayoutDetail() {
                 <>
                   <Form method="post">
                     <input type="hidden" name="intent" value="approve" />
-                    <SubmitButton>Approve</SubmitButton>
+                    <SubmitButton>
+                      {t("admin.generated.payouts_id.approve_7b2c7f1")}
+                    </SubmitButton>
                   </Form>
                   <Form method="post">
                     <input type="hidden" name="intent" value="reject" />
-                    <input name="rejectionReason" placeholder="Reason" required />
-                    <SubmitButton>Reject</SubmitButton>
+                    <input
+                      name="rejectionReason"
+                      placeholder={t(
+                        "admin.generated.payouts_id.reason_f219cc0",
+                      )}
+                      required
+                    />
+                    <SubmitButton>
+                      {t("admin.generated.payouts_id.reject_2b03b59")}
+                    </SubmitButton>
                   </Form>
                 </>
               ) : payout.status === "APPROVED" ? (
-                <Form method="post" className="creator-inline-actions payout-action-group">
+                <Form
+                  method="post"
+                  className="creator-inline-actions payout-action-group"
+                >
                   <input type="hidden" name="intent" value="mark-paid" />
-                  <input name="transactionReference" placeholder="Payment reference" required />
-                  <SubmitButton>Mark Paid</SubmitButton>
+                  <input
+                    name="transactionReference"
+                    placeholder={t(
+                      "admin.generated.payouts_id.payment_reference_197b45d",
+                    )}
+                    required
+                  />
+                  <SubmitButton>
+                    {t("admin.generated.payouts_id.mark_paid_522bb48")}
+                  </SubmitButton>
                 </Form>
               ) : null}
             </div>
@@ -124,49 +172,57 @@ export default function AdminPayoutDetail() {
 
         <div className="payout-detail-grid">
           <section className="creator-admin-card payout-admin-panel">
-            <h2>Payout History</h2>
+            <h2>{t("admin.generated.payouts_id.payout_history_877b60e")}</h2>
             <dl className="creator-admin-definition-grid">
-              <dt>Requested</dt>
+              <dt>{t("admin.generated.payouts_id.requested_c26bf60")}</dt>
               <dd>{payout.requestedAmount}</dd>
-              <dt>Fee</dt>
+              <dt>{t("admin.generated.payouts_id.fee_c6e89c9")}</dt>
               <dd>{payout.fee}</dd>
-              <dt>Net</dt>
+              <dt>{t("admin.generated.payouts_id.net_9bb81c2")}</dt>
               <dd>{payout.netAmount}</dd>
-              <dt>Product Allocation</dt>
+              <dt>
+                {t("admin.generated.payouts_id.product_allocation_9bda6a3")}
+              </dt>
               <dd>{payout.productAllocation}</dd>
-              <dt>Referral Allocation</dt>
+              <dt>
+                {t("admin.generated.payouts_id.referral_allocation_c1900d8")}
+              </dt>
               <dd>{payout.referralAllocation}</dd>
-              <dt>Requested At</dt>
-              <dd>{formatDateTime(payout.requestedAt)}</dd>
-              <dt>Approved At</dt>
-              <dd>{formatDateTime(payout.approvedAt)}</dd>
-              <dt>Paid At</dt>
-              <dd>{formatDateTime(payout.paidAt)}</dd>
-              <dt>Rejected At</dt>
-              <dd>{formatDateTime(payout.rejectedAt)}</dd>
-              <dt>Cancelled At</dt>
-              <dd>{formatDateTime(payout.cancelledAt)}</dd>
-              <dt>Transaction Reference</dt>
-              <dd>{payout.transactionReference || "Not recorded"}</dd>
+              <dt>{t("admin.generated.payouts_id.requested_at_f00f0a0")}</dt>
+              <dd>{formatDateTime(payout.requestedAt, languageTag, t("admin.common.notRecorded"))}</dd>
+              <dt>{t("admin.generated.payouts_id.approved_at_954ea97")}</dt>
+              <dd>{formatDateTime(payout.approvedAt, languageTag, t("admin.common.notRecorded"))}</dd>
+              <dt>{t("admin.generated.payouts_id.paid_at_55c62e1")}</dt>
+              <dd>{formatDateTime(payout.paidAt, languageTag, t("admin.common.notRecorded"))}</dd>
+              <dt>{t("admin.generated.payouts_id.rejected_at_c5bab54")}</dt>
+              <dd>{formatDateTime(payout.rejectedAt, languageTag, t("admin.common.notRecorded"))}</dd>
+              <dt>{t("admin.generated.payouts_id.cancelled_at_5122e8d")}</dt>
+              <dd>{formatDateTime(payout.cancelledAt, languageTag, t("admin.common.notRecorded"))}</dd>
+              <dt>
+                {t("admin.generated.payouts_id.transaction_reference_976a747")}
+              </dt>
+              <dd>{payout.transactionReference || t("admin.common.notRecorded")}</dd>
             </dl>
           </section>
           <section className="creator-admin-card payout-admin-panel">
-            <h2>Payment Snapshot</h2>
+            <h2>{t("admin.generated.payouts_id.payment_snapshot_d9e264f")}</h2>
             <dl className="creator-admin-definition-grid">
-              <dt>Method</dt>
+              <dt>{t("admin.generated.payouts_id.method_8830694")}</dt>
               <dd>{payout.method}</dd>
               {detailEntries(payout.methodDetails).map(([key, value]) => (
                 <div key={key}>
-                  <dt>{titleCase(key)}</dt>
+                  <dt>{text(titleCase(key))}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
-              <dt>Creator Note</dt>
-              <dd>{payout.creatorNote || "Not recorded"}</dd>
-              <dt>Admin Note</dt>
-              <dd>{payout.adminNote || "Not recorded"}</dd>
-              <dt>Rejection Reason</dt>
-              <dd>{payout.rejectionReason || "Not recorded"}</dd>
+              <dt>{t("admin.generated.payouts_id.creator_note_78d9c67")}</dt>
+              <dd>{payout.creatorNote || t("admin.common.notRecorded")}</dd>
+              <dt>{t("admin.generated.payouts_id.admin_note_4b73857")}</dt>
+              <dd>{payout.adminNote || t("admin.common.notRecorded")}</dd>
+              <dt>
+                {t("admin.generated.payouts_id.rejection_reason_24561f1")}
+              </dt>
+              <dd>{payout.rejectionReason || t("admin.common.notRecorded")}</dd>
             </dl>
           </section>
         </div>
@@ -176,7 +232,15 @@ export default function AdminPayoutDetail() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Payout history detail unavailable" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t(
+        "admin.generated.payouts_id.payout_history_detail_unavailable_b52be1a",
+      )}
+    />
+  );
 }
 
-export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);
+export const headers: HeadersFunction = (headersArgs) =>
+  boundary.headers(headersArgs);

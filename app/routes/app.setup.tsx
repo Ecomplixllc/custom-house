@@ -10,6 +10,7 @@ import { authenticate } from "../shopify.server";
 import { parseJsonList } from "../services/domain";
 import { AdminGraphqlClient } from "../services/shopify-graphql.server";
 import { AdminStyles, SubmitButton } from "../components/admin-ui";
+import { useLocalization } from "../localization";
 
 type SetupMetafieldsQuery = {
   metafieldDefinitions: { nodes: Array<{ key: string }> };
@@ -51,7 +52,16 @@ async function loadRegisteredWebhookTopics(client: AdminGraphqlClient) {
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session, admin } = await authenticate.admin(request);
   const client = new AdminGraphqlClient(admin);
-  const [config, conflicts] = await Promise.all([db.shopConfig.upsert({ where: { shop: session.shop }, update: {}, create: { shop: session.shop } }), db.creator.count({ where: { shop: session.shop, externalSyncConflict: true } })]);
+  const [config, conflicts] = await Promise.all([
+    db.shopConfig.upsert({
+      where: { shop: session.shop },
+      update: {},
+      create: { shop: session.shop },
+    }),
+    db.creator.count({
+      where: { shop: session.shop, externalSyncConflict: true },
+    }),
+  ]);
   const [definitions, webhookTopics] = await Promise.all([
     client.request<SetupMetafieldsQuery>(`#graphql
     query SetupProductMetafields {
@@ -104,6 +114,7 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function SetupGuide() {
+  const { t } = useLocalization();
   const data = useLoaderData<typeof loader>();
   const customerWebhooksReady = data.webhookTopics
     ? REQUIRED_CUSTOMER_WEBHOOKS.every((topic) =>
@@ -116,61 +127,73 @@ export default function SetupGuide() {
       state: REQUIRED_PRODUCT_METAFIELDS.every((key) => data.keys.includes(key))
         ? "Ready"
         : "Missing",
-      detail: "Global products use origin global and design mode PitchPrint customizable.",
+      detail:
+        "Global products use origin global and design mode PitchPrint customizable.",
       owner: "App",
     },
     {
       name: "Online Store publication",
-      state: data.config.onlineStorePublicationId ? "Ready" : "Needs configuration",
-      detail: "Add the Online Store publication GID so approved creator products publish automatically.",
+      state: data.config.onlineStorePublicationId
+        ? "Ready"
+        : "Needs configuration",
+      detail:
+        "Add the Online Store publication GID so approved creator products publish automatically.",
       owner: "Shopify Admin",
     },
     {
       name: "App Proxy",
       state: "Ready",
-      detail: "Storefront proxy endpoints are available for creator dashboard and submissions.",
+      detail:
+        "Storefront proxy endpoints are available for creator dashboard and submissions.",
       owner: "Shopify Admin",
     },
     {
       name: "Theme Extension availability",
       state: "Ready",
-      detail: "Creator dashboard, submission, attribution, and PitchPrint compatibility blocks are bundled.",
+      detail:
+        "Creator dashboard, submission, attribution, and PitchPrint compatibility blocks are bundled.",
       owner: "Shopify Admin",
     },
     {
       name: "Creator Dashboard block",
       state: "Ready",
-      detail: "Responsive creator dashboard block is ready to add in the theme editor.",
+      detail:
+        "Responsive creator dashboard block is ready to add in the theme editor.",
       owner: "Shopify Admin",
     },
     {
       name: "Creator Submission block",
       state: "Ready",
-      detail: "Creators can submit PitchPrint saved-design URLs from customizable global products.",
+      detail:
+        "Creators can submit PitchPrint saved-design URLs from customizable global products.",
       owner: "Shopify Admin",
     },
     {
       name: "Creator Attribution block",
       state: "Ready",
-      detail: "Published creator products can show creator attribution on the storefront.",
+      detail:
+        "Published creator products can show creator attribution on the storefront.",
       owner: "Shopify Admin",
     },
     {
       name: "Buy-only Product Form block",
       state: "Ready",
-      detail: "Creator buy-only products keep customer purchase controls without design submission controls.",
+      detail:
+        "Creator buy-only products keep customer purchase controls without design submission controls.",
       owner: "Shopify Admin",
     },
     {
       name: "PitchPrint Compatibility Embed",
       state: "Ready",
-      detail: "Legacy compatibility embed is labeled for PitchPrint and remains safe for existing installs.",
+      detail:
+        "Legacy compatibility embed is labeled for PitchPrint and remains safe for existing installs.",
       owner: "Shopify Admin",
     },
     {
       name: "Customer webhook subscriptions",
       state: customerWebhooksReady ? "Ready" : "Needs configuration",
-      detail: "Customer webhooks are available for legacy data sync and privacy lifecycle events.",
+      detail:
+        "Customer webhooks are available for legacy data sync and privacy lifecycle events.",
       owner: "Shopify Admin",
     },
     {
@@ -188,7 +211,8 @@ export default function SetupGuide() {
         data.config.onlineStorePublicationId
           ? "Ready"
           : "Needs configuration",
-      detail: "Automatic collections are enabled after Online Store publication is configured.",
+      detail:
+        "Automatic collections are enabled after Online Store publication is configured.",
       owner: "App",
     },
     {
@@ -202,52 +226,61 @@ export default function SetupGuide() {
   ];
   const readyCount = checks.filter((check) => check.state === "Ready").length;
   const needsCount = checks.filter(
-    (check) => check.state === "Needs configuration" || check.state === "Missing",
+    (check) =>
+      check.state === "Needs configuration" || check.state === "Missing",
   ).length;
-  const conflictCount = checks.filter((check) => check.state === "Conflict").length;
+  const conflictCount = checks.filter(
+    (check) => check.state === "Conflict",
+  ).length;
 
   return (
-    <s-page heading="Setup guide">
+    <s-page heading={t("admin.generated.setup.setup_guide_6b2f076")}>
       <AdminStyles />
       <div className="setup-admin-page">
         <header className="setup-hero">
           <div>
-            <span className="setup-eyebrow">Creator marketplace setup</span>
-            <h1>App readiness</h1>
+            <span className="setup-eyebrow">
+              {t("admin.generated.setup.creator_marketplace_setup_b28d163")}
+            </span>
+            <h1>{t("admin.generated.setup.app_readiness_e23f35a")}</h1>
             <p>
-              Prepare the Custom House Creator app for PitchPrint
-              customizable products, native creator applications, storefront
-              dashboard blocks, and creator collection publishing.
+              {t(
+                "admin.generated.setup.prepare_the_custom_house_creator_app_for_pitchprint_cu_1fef70c",
+              )}
             </p>
           </div>
           <Form method="post">
             <SubmitButton name="intent" value="make-ready">
-              Make app defaults ready
+              {t("admin.generated.setup.make_app_defaults_ready_625c9fb")}
             </SubmitButton>
           </Form>
         </header>
 
-        <section className="setup-summary-grid" aria-label="Readiness summary">
+        <section
+          className="setup-summary-grid"
+          aria-label={t("admin.generated.setup.readiness_summary_3be913a")}
+        >
           <div className="setup-summary-card setup-summary-card--ready">
-            <span>Ready</span>
+            <span>{t("admin.generated.setup.ready_20c7c55")}</span>
             <strong>{readyCount}</strong>
           </div>
           <div className="setup-summary-card setup-summary-card--needs">
-            <span>Needs setup</span>
+            <span>{t("admin.generated.setup.needs_setup_522ebae")}</span>
             <strong>{needsCount}</strong>
           </div>
           <div className="setup-summary-card setup-summary-card--conflict">
-            <span>Conflicts</span>
+            <span>{t("admin.generated.setup.conflicts_1e6b4f9")}</span>
             <strong>{conflictCount}</strong>
           </div>
         </section>
 
         <section className="setup-check-panel">
           <div className="setup-panel-heading">
-            <h2>Readiness checklist</h2>
+            <h2>{t("admin.generated.setup.readiness_checklist_82c902a")}</h2>
             <p>
-              App-controlled defaults can be prepared here. Shopify Admin and
-              theme editor items still need merchant verification after install.
+              {t(
+                "admin.generated.setup.app_controlled_defaults_can_be_prepared_here_shopify_a_d2308ad",
+              )}
             </p>
           </div>
           <div className="setup-check-list">
@@ -284,5 +317,17 @@ export default function SetupGuide() {
   );
 }
 
-export function ErrorBoundary() { useRouteError(); return <s-page heading="Setup guide"><s-banner tone="critical">The Setup Guide could not be loaded. Sensitive diagnostic details are not shown.</s-banner></s-page>; }
+export function ErrorBoundary() {
+  const { t } = useLocalization();
+  useRouteError();
+  return (
+    <s-page heading={t("admin.generated.setup.setup_guide_6b2f076")}>
+      <s-banner tone="critical">
+        {t(
+          "admin.generated.setup.the_setup_guide_could_not_be_loaded_sensitive_diagnost_042bfee",
+        )}
+      </s-banner>
+    </s-page>
+  );
+}
 export const headers: HeadersFunction = (args) => boundary.headers(args);

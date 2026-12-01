@@ -85,7 +85,7 @@
                   class="customhouse-product-v2__thumb"
                   type="button"
                   data-media-target="{{ media.id }}"
-                  aria-label="Show media {{ forloop.index }} for {{ product_title }}"
+                  aria-label="{{ 'customhouse.show_media' | t: index: forloop.index, title: product_title | escape }}"
                   aria-current="{% if is_active_media %}true{% else %}false{% endif %}"
                 >
                   {% if media_preview != blank %}
@@ -230,7 +230,7 @@
                   <span class="customhouse-product-v2__option-meta">
                     <span class="customhouse-product-v2__selected-option" data-selected-option>{{ option.selected_value | escape }}</span>
                     {% if is_size_option %}
-                      <a class="customhouse-product-v2__size-guide" href="#{{ section_id }}-accordion-3-panel">Size Guide</a>
+                      <a class="customhouse-product-v2__size-guide" href="#{{ section_id }}-accordion-3-panel">{{ 'customhouse.size_guide' | t }}</a>
                     {% endif %}
                   </span>
                 </legend>
@@ -306,11 +306,11 @@
             <div class="customhouse-product-v2__quantity-row">
               <label class="customhouse-product-v2__label" for="{{ section_id }}-quantity">{{ section.settings.quantity_label | escape }}</label>
               <div class="customhouse-product-v2__quantity">
-                <button class="customhouse-product-v2__quantity-button" type="button" data-quantity-minus aria-label="Decrease quantity">
+                <button class="customhouse-product-v2__quantity-button" type="button" data-quantity-minus aria-label="{{ 'customhouse.decrease_quantity' | t | escape }}">
                   <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 12h12"></path></svg>
                 </button>
                 <input class="customhouse-product-v2__quantity-input" id="{{ section_id }}-quantity" type="number" name="quantity" min="1" value="1" inputmode="numeric" data-quantity-input>
-                <button class="customhouse-product-v2__quantity-button" type="button" data-quantity-plus aria-label="Increase quantity">
+                <button class="customhouse-product-v2__quantity-button" type="button" data-quantity-plus aria-label="{{ 'customhouse.increase_quantity' | t | escape }}">
                   <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
                 </button>
               </div>

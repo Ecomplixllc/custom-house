@@ -25,8 +25,8 @@ test("admin pages use the final full-width layout override", () => {
   const submissionsRoute = readFileSync("app/routes/app.submissions.tsx", "utf8");
   const styles = readFileSync("app/styles/admin.css", "utf8");
 
-  assert.match(productsRoute, /<s-page heading="Marketplace products"><AdminStyles \/><s-section>/);
-  assert.match(submissionsRoute, /<s-page heading="Design submissions">/);
+  assert.match(productsRoute, /heading=\{t\("admin\.generated\.products\.marketplace_products_f217338"\)\}/);
+  assert.match(submissionsRoute, /heading=\{t\("admin\.generated\.submissions\.design_submissions_34374d4"\)\}/);
   assert.match(styles, /Global full-width admin page override/);
   assert.match(styles, /s-page > s-section,[\s\S]*width: calc\(100vw - 40px\)/);
   assert.match(styles, /\.admin-dashboard,[\s\S]*\.setup-admin-page[\s\S]*width: calc\(100vw - 40px\)/);

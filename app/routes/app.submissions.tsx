@@ -11,6 +11,7 @@ import { authenticate } from "../shopify.server";
 import { safeJson } from "../services/domain";
 import { publishSubmission } from "../services/publishing.server";
 import { AdminGraphqlClient } from "../services/shopify-graphql.server";
+import { useLocalization } from "../localization";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
@@ -40,11 +41,7 @@ export async function action({ request }: ActionFunctionArgs) {
     throw new Response("The reason is too long", { status: 422 });
   }
   if (intent === "PUBLISH") {
-    await publishSubmission(
-      session.shop,
-      id,
-      new AdminGraphqlClient(admin),
-    );
+    await publishSubmission(session.shop, id, new AdminGraphqlClient(admin));
     return { ok: true };
   }
   if (intent !== "REJECTED" && intent !== "ARCHIVED") {
@@ -87,9 +84,12 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function Submissions() {
+  const { t } = useLocalization();
   const rows = useLoaderData<typeof loader>();
   return (
-    <s-page heading="Design submissions">
+    <s-page
+      heading={t("admin.generated.submissions.design_submissions_34374d4")}
+    >
       <AdminStyles />
       <s-section>
         {rows.length ? (
@@ -97,7 +97,9 @@ export default function Submissions() {
             {rows.map((submission) => (
               <div className="dashboard-card" key={submission.id}>
                 <h3>
-                  {submission.designName} by {submission.creator.displayName}
+                  {submission.designName}
+                  {t("admin.generated.submissions.by_4081586")}
+                  {submission.creator.displayName}
                 </h3>
                 <p>
                   <StatusBadge status={submission.status} /> ·{" "}
@@ -109,7 +111,7 @@ export default function Submissions() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open saved design
+                    {t("admin.generated.submissions.open_saved_design_a5679a4")}
                   </a>
                 </p>
                 {submission.previewUrl && (
@@ -119,14 +121,14 @@ export default function Submissions() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Open preview
+                      {t("admin.generated.submissions.open_preview_7a3aa87")}
                     </a>
                   </p>
                 )}
                 <Form method="post">
                   <input type="hidden" name="id" value={submission.id} />
                   <label className="dashboard-field">
-                    Review reason
+                    {t("admin.generated.submissions.review_reason_280c4f5")}
                     <input name="reason" maxLength={1000} />
                   </label>
                   <div className="dashboard-actions">
@@ -135,21 +137,23 @@ export default function Submissions() {
                       value="PUBLISH"
                       confirmMessage="Approve and publish this design? Publishing will use the existing guarded publishing workflow."
                     >
-                      Approve and publish
+                      {t(
+                        "admin.generated.submissions.approve_and_publish_5b007df",
+                      )}
                     </SubmitButton>
                     <SubmitButton
                       name="intent"
                       value="REJECTED"
                       confirmMessage="Reject this design submission?"
                     >
-                      Reject
+                      {t("admin.generated.submissions.reject_2b03b59")}
                     </SubmitButton>
                     <SubmitButton
                       name="intent"
                       value="ARCHIVED"
                       confirmMessage="Archive this design submission?"
                     >
-                      Archive
+                      {t("admin.generated.submissions.archive_2621c6f")}
                     </SubmitButton>
                   </div>
                 </Form>
@@ -158,9 +162,15 @@ export default function Submissions() {
           </div>
         ) : (
           <div className="dashboard-empty">
-            <strong>No design submissions were found.</strong>
+            <strong>
+              {t(
+                "admin.generated.submissions.no_design_submissions_were_found_04291f6",
+              )}
+            </strong>
             <span className="dashboard-muted">
-              New creator submissions will appear here for review.
+              {t(
+                "admin.generated.submissions.new_creator_submissions_will_appear_here_for_review_151d039",
+              )}
             </span>
           </div>
         )}
@@ -170,5 +180,10 @@ export default function Submissions() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Design submissions" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t("admin.generated.submissions.design_submissions_34374d4")}
+    />
+  );
 }

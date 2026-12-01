@@ -12,7 +12,7 @@ test("setup readiness does not hard-code deployed storefront checks as unverifia
   assert.match(setupRoute, /name: "Creator Dashboard block"/);
   assert.match(setupRoute, /name: "PitchPrint Compatibility Embed"/);
   assert.match(setupRoute, /PitchPrint customizable/);
-  assert.match(setupRoute, /Make app defaults ready/);
+  assert.match(setupRoute, /admin\.generated\.setup\.make_app_defaults_ready_625c9fb/);
 });
 
 test("native marketplace uses canonical collection IDs instead of creator names", () => {

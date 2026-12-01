@@ -2201,6 +2201,36 @@
 
 </style>
 
+<!-- customhouse-pitchprint-localization -->
+<script>
+(function () {
+  function normalize(value) {
+    var base = String(value || "").trim().replace(/_/g, "-").toLowerCase().split("-")[0];
+    return base === "en" ? "en" : "sv";
+  }
+  function activeLocale() {
+    var params = new URLSearchParams(window.location.search || "");
+    return normalize(params.get("langCode") || params.get("locale") || params.get("language") || document.documentElement.lang);
+  }
+  window.chPitchPrintLocale = activeLocale();
+  window.chPitchPrintT = function (english, swedish) {
+    return window.chPitchPrintLocale === "en" ? english : swedish;
+  };
+  var htmlCopy = {"Calculated at checkout":"Beräknat i kassan","CUSTOMISE YOUR GARMENT":"ANPASSA DITT PLAG","Next step: review and save your design.":"Nästa steg: granska och spara din design.","Next step: choose printing method, colors, sizes & quantities.":"Nästa steg: välj tryckmetod, färger, storlekar och kvantiteter.","YOUR TEXT HERE":"DIN TEXT HÄR","Text only":"Endast text","Image / logo":"Bild / logotyp","Maximum artwork ":"Maximalt konstverk","Pricing unavailable. Please try again later.":"Prissättning är inte tillgänglig. Försök igen senare.","Pricing will be calculated from your artwork.":"Priset kommer att beräknas från ditt konstverk.","Production methods are still loading.":"Produktionsmetoder laddas fortfarande.","No production methods are currently available for this product.":"Inga tillverkningsmetoder finns för närvarande tillgängliga för denna produkt.","Select a production method to see more information.":"Välj en produktionsmetod för att se mer information.","No printable artwork detected":"Inget utskrivbart konstverk upptäcktes","Loading product colors…":"Laddar produktfärger...","This product has no separate color option.":"Denna produkt har inget separat färgalternativ.","Select product color ":"Välj produktfärg","Edit sizes for color ":"Redigera storlekar för färg","Product sizes will load from the product page.":"Produktstorlekar laddas från produktsidan.","No available size combination for the selected color.":"Ingen tillgänglig storlekskombination för den valda färgen.","Select a production method.":"Välj en produktionsmetod.","Maximum width: ":"Maximal bredd:","Maximum height: ":"Maximal höjd:","Current artwork: ":"Aktuellt konstverk:","The Creator printing method is unavailable. Reopen this design from the Creator Dashboard.":"tryckmetoden Creator är inte tillgänglig. Öppna den här designen igen från Creator Dashboard.","The active garment color could not be confirmed. Please select the color again.":"Den aktiva plaggfärgen kunde inte bekräftas. Välj färg igen.","Add printable artwork before submitting this Creator design.":"Lägg till utskrivbara konstverk innan du skickar in den här Creator-designen.","PitchPrint could not classify the embroidery artwork. Edit the artwork and try again.":"PitchPrint kunde inte klassificera broderikonstverket. Redigera konstverket och försök igen.","Complete the Creator design review before submitting.":"Slutför designgranskningen av Creatorn innan du skickar in.","Product options are still loading.":"Produktalternativ laddas fortfarande.","Add printable text or artwork before continuing.":"Lägg till utskrivbar text eller konstverk innan du fortsätter.","The customization project is incomplete. Reopen the product customizer and try again.":"Anpassningsprojektet är ofullständigt. Öppna produktanpassaren igen och försök igen.","Select a production method before continuing.":"Välj en produktionsmetod innan du fortsätter.","Select at least one size and quantity.":"Välj minst en storlek och antal.","Embroidery text pricing is currently unavailable.":"Prissättning för broderitext är för närvarande inte tillgänglig.","Embroidery image/logo pricing is currently unavailable.":"Priser för broderibilder/logotyper är för närvarande inte tillgängliga.","Add printable text or artwork so PitchPrint can determine the embroidery category.":"Lägg till utskrivbar text eller konstverk så att PitchPrint kan bestämma broderikategorin.","Confirm that you own or have the necessary rights to use this artwork/design.":"Bekräfta att du äger eller har de nödvändiga rättigheterna att använda detta konstverk/design.","Confirm the copyright/usage rights and custom-made product terms before continuing.":"Bekräfta upphovsrätten/användarrättigheterna och skräddarsydda produktvillkor innan du fortsätter.","The cart handoff failed. Please try again.":"Överlämningen av vagnen misslyckades. Försök igen.","CustomHouse could not add this customization to the cart. Please try again.":"CustomHouse kunde inte lägga till denna anpassning i kundvagnen. Försök igen.","A selected product option is missing its Shopify variant ID. Reopen the customizer and try again.":"Ett valt produktalternativ saknar dess Shopify-variant-ID. Öppna anpassaren igen och försök igen.","CustomHouse did not confirm the cart request. Please try again.":"CustomHouse bekräftade inte varukorgsbegäran. Försök igen.","PitchPrint did not return the saved Creator project ID.":"PitchPrint returnerade inte det sparade Creator-projekt-ID:t.","PitchPrint did not return saved artwork data.":"PitchPrint returnerade inte sparad grafikdata.","PitchPrint has not produced the saved project preview yet.":"PitchPrint har inte producerat den sparade förhandsvisningen av projektet ännu.","The saved design no longer matches the final review. Please review the artwork and color, then save again.":"Den sparade designen matchar inte längre den slutliga recensionen. Granska konstverket och färgen och spara sedan igen.","The production method or artwork tier is no longer available for this product. Reopen the design from the Creator Dashboard.":"Produktionsmetoden eller konstnivån är inte längre tillgänglig för den här produkten. Öppna designen igen från Creator Dashboard.","PitchPrint could not prepare the Creator save result.":"PitchPrint kunde inte förbereda Creator-sparresultatet.","PitchPrint could not save the Creator project. Please try again.":"PitchPrint kunde inte spara Creator-projektet. Försök igen.","Add, edit and position your design.":"Lägg till, redigera och placera din design.","Final step":"Sista steget","Order details":"Beställningsinformation","Production method":"Produktionsmetod","Embroidery artwork":"Broderi konstverk","Choose a color, set its size quantities, then switch to another color if needed. Previous quantities will stay selected.":"Välj en färg, ställ in dess storlek och byt sedan till en annan färg om det behövs. Tidigare kvantiteter förblir valda.","Product colors will load from the product page.":"Produktfärger laddas från produktsidan.","Sizes / Amount":"Storlekar / Antal","Quantity per size":"Antal per storlek","Required confirmation":"Krävs bekräftelse","I confirm that I have the necessary rights/copyrights to use the image or design I provided.":"Jag bekräftar att jag har nödvändiga rättigheter/upphovsrätter för att använda bilden eller designen som jag tillhandahållit.","I understand that this is a custom-made product and therefore cannot be returned.":"Jag förstår att detta är en specialtillverkad produkt och därför inte kan returneras.","Order review":"Beställningsgranskning","Selected variants":"Utvalda varianter","Total quantity":"Total kvantitet","Artwork placements":"Konstverksplaceringar","Total price":"Totalt pris"};
+  function localizeTemplateText() {
+    var root = document.getElementById("container");
+    if (!root || window.chPitchPrintLocale === "en") return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var original = String(node.nodeValue || "").trim();
+      if (htmlCopy[original]) node.nodeValue = node.nodeValue.replace(original, htmlCopy[original]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", localizeTemplateText);
+  else localizeTemplateText();
+})();
+</script>
 <script>
   
   window.ppLayoutVersion = 10.84;
@@ -2896,7 +2926,7 @@
 
     function formatMoney(value) {
       var number = Number(value);
-      if (!isFinite(number)) return "Calculated at checkout";
+      if (!isFinite(number)) return window.chPitchPrintT("Calculated at checkout", "Beräknat i kassan");
 
       var currency = state.config && state.config.currency
         ? state.config.currency
@@ -3108,13 +3138,13 @@
         configLaunch === "creator dashboard";
 
       if (title) {
-        title.textContent = "CUSTOMISE YOUR GARMENT";
+        title.textContent = window.chPitchPrintT("CUSTOMISE YOUR GARMENT", "ANPASSA DITT PLAG");
       }
 
       if (message) {
         message.textContent = creatorDesign
-          ? "Next step: review and save your design."
-          : "Next step: choose printing method, colors, sizes & quantities.";
+          ? window.chPitchPrintT("Next step: review and save your design.", "Nästa steg: granska och spara din design.")
+          : window.chPitchPrintT("Next step: choose printing method, colors, sizes & quantities.", "Nästa steg: välj tryckmetod, färger, storlekar och kvantiteter.");
       }
     }
 
@@ -3738,7 +3768,7 @@
       ) ? state.config.exampleTexts : [
         "Your text here",
         "Your Text Here",
-        "YOUR TEXT HERE"
+        window.chPitchPrintT("YOUR TEXT HERE", "DIN TEXT HÄR")
       ];
 
       var payload = {
@@ -3794,10 +3824,10 @@
         if (note) {
           note.textContent = isPublicFlow() && isEmbroidery(method) && displayMethod.embroiderySubtype
             ? String(displayMethod.embroiderySubtypeLabel || (
-                displayMethod.embroiderySubtype === "TEXT_ONLY" ? "Text only" : "Image / logo"
+                displayMethod.embroiderySubtype === "TEXT_ONLY" ? window.chPitchPrintT("Text only", "Endast text") : window.chPitchPrintT("Image / logo", "Bild / logotyp")
               ))
             : (method.maxWidthCm > 0 && method.maxHeightCm > 0
-                ? "Maximum artwork " + method.maxWidthCm + " × " + method.maxHeightCm + " cm"
+                ? window.chPitchPrintT("Maximum artwork ", "Maximalt konstverk") + method.maxWidthCm + " × " + method.maxHeightCm + " cm"
                 : method.description);
         }
 
@@ -3807,8 +3837,8 @@
           );
           price.textContent = unresolvedEmbroidery
             ? (displayMethod && displayMethod.pricingUnavailable
-                ? "Pricing unavailable. Please try again later."
-                : "Pricing will be calculated from your artwork.")
+                ? window.chPitchPrintT("Pricing unavailable. Please try again later.", "Prissättning är inte tillgänglig. Försök igen senare.")
+                : window.chPitchPrintT("Pricing will be calculated from your artwork.", "Priset kommer att beräknas från ditt konstverk."))
             : "+" + formatMoney(Number(displayMethod.surcharge || 0)) + " / placement / item";
         }
 
@@ -3856,12 +3886,12 @@
       var info = document.getElementById("ch-production-info");
       if (info) {
         info.textContent = !state.methodConfigReceived
-          ? "Production methods are still loading."
+          ? window.chPitchPrintT("Production methods are still loading.", "Produktionsmetoder laddas fortfarande.")
           : !state.methods.length
-          ? "No production methods are currently available for this product."
+          ? window.chPitchPrintT("No production methods are currently available for this product.", "Inga tillverkningsmetoder finns för närvarande tillgängliga för denna produkt.")
           : method
           ? method.description
-          : "Select a production method to see more information.";
+          : window.chPitchPrintT("Select a production method to see more information.", "Välj en produktionsmetod för att se mer information.");
       }
     }
 
@@ -3883,15 +3913,15 @@
       var configuredPriceMinor = embroiderySubtypePriceMinor(configured);
       var subtypeLabel = configured && configured.label
         ? String(configured.label)
-        : (subtype === "TEXT_ONLY" ? "Text only" : (subtype === "IMAGE_OR_LOGO" ? "Image / logo" : null));
+        : (subtype === "TEXT_ONLY" ? window.chPitchPrintT("Text only", "Endast text") : (subtype === "IMAGE_OR_LOGO" ? window.chPitchPrintT("Image / logo", "Bild / logotyp") : null));
       if (resultLabel) {
-        resultLabel.textContent = subtypeLabel || "No printable artwork detected";
+        resultLabel.textContent = subtypeLabel || window.chPitchPrintT("No printable artwork detected", "Inget utskrivbart konstverk upptäcktes");
       }
       if (resultPrice) {
         resultPrice.textContent = !subtype
-          ? "Pricing will be calculated from your artwork."
+          ? window.chPitchPrintT("Pricing will be calculated from your artwork.", "Priset kommer att beräknas från ditt konstverk.")
           : (configuredPriceMinor == null
-              ? "Pricing unavailable. Please try again later."
+              ? window.chPitchPrintT("Pricing unavailable. Please try again later.", "Prissättning är inte tillgänglig. Försök igen senare.")
               : "+" + formatMoney(configuredPriceMinor / 100) + " / placement / item");
       }
     }
@@ -3905,7 +3935,7 @@
       if (!state.active) {
         var pending = document.createElement("span");
         pending.className = "ch-empty-option";
-        pending.textContent = "Loading product colors…";
+        pending.textContent = window.chPitchPrintT("Loading product colors…", "Laddar produktfärger...");
         list.appendChild(pending);
         return;
       }
@@ -3928,7 +3958,7 @@
       if (!colors.length) {
         var empty = document.createElement("span");
         empty.className = "ch-empty-option";
-        empty.textContent = "This product has no separate color option.";
+        empty.textContent = window.chPitchPrintT("This product has no separate color option.", "Denna produkt har inget separat färgalternativ.");
         list.appendChild(empty);
         return;
       }
@@ -3999,8 +4029,8 @@
         button.setAttribute(
           "aria-label",
           isCreatorDesignFlow()
-            ? "Select product color " + String(color)
-            : "Edit sizes for color " + String(color)
+            ? window.chPitchPrintT("Select product color ", "Välj produktfärg") + String(color)
+            : window.chPitchPrintT("Edit sizes for color ", "Redigera storlekar för färg") + String(color)
         );
 
         button.addEventListener("click", function (event) {
@@ -4613,7 +4643,7 @@
       if (!state.active) {
         var pending = document.createElement("div");
         pending.className = "ch-size-placeholder";
-        pending.textContent = "Product sizes will load from the product page.";
+        pending.textContent = window.chPitchPrintT("Product sizes will load from the product page.", "Produktstorlekar laddas från produktsidan.");
         list.appendChild(pending);
         return;
       }
@@ -4623,7 +4653,7 @@
       if (!rows.length) {
         var empty = document.createElement("div");
         empty.className = "ch-size-placeholder";
-        empty.textContent = "No available size combination for the selected color.";
+        empty.textContent = window.chPitchPrintT("No available size combination for the selected color.", "Ingen tillgänglig storlekskombination för den valda färgen.");
         list.appendChild(empty);
         return;
       }
@@ -4699,15 +4729,15 @@
       var method = getSelectedMethod();
 
       if (!method) {
-        target.textContent = "Select a production method.";
+        target.textContent = window.chPitchPrintT("Select a production method.", "Välj en produktionsmetod.");
         target.classList.remove("ch-invalid");
         return;
       }
 
       var maximum = method.maxWidthCm > 0 && method.maxHeightCm > 0
         ? "Maximum: " + method.maxWidthCm + " × " + method.maxHeightCm + " cm"
-        : (method.maxWidthCm > 0 ? "Maximum width: " + method.maxWidthCm + " cm"
-          : (method.maxHeightCm > 0 ? "Maximum height: " + method.maxHeightCm + " cm" : ""));
+        : (method.maxWidthCm > 0 ? window.chPitchPrintT("Maximum width: ", "Maximal bredd:") + method.maxWidthCm + " cm"
+          : (method.maxHeightCm > 0 ? window.chPitchPrintT("Maximum height: ", "Maximal höjd:") + method.maxHeightCm + " cm" : ""));
 
       var value = maximum;
 
@@ -4717,7 +4747,7 @@
         isFinite(Number(state.designDimensionsCm.height))
       ) {
         value =
-          "Current artwork: " +
+          window.chPitchPrintT("Current artwork: ", "Aktuellt konstverk:") +
           Number(state.designDimensionsCm.width).toFixed(1) +
           " × " +
           Number(state.designDimensionsCm.height).toFixed(1) +
@@ -4774,13 +4804,13 @@
         } else if (isPublicFlow() && isEmbroidery(method) && method.pricingResolved === false) {
           methodTarget.textContent = method.label + " (" + (
             method.pricingUnavailable
-              ? "Pricing unavailable. Please try again later."
-              : "Pricing will be calculated from your artwork."
+              ? window.chPitchPrintT("Pricing unavailable. Please try again later.", "Prissättning är inte tillgänglig. Försök igen senare.")
+              : window.chPitchPrintT("Pricing will be calculated from your artwork.", "Priset kommer att beräknas från ditt konstverk.")
           ) + ")";
         } else if (isPublicFlow() && isEmbroidery(method)) {
           methodTarget.textContent = method.label + " — " + (
             method.embroiderySubtypeLabel ||
-            (method.embroiderySubtype === "TEXT_ONLY" ? "Text only" : "Image / logo")
+            (method.embroiderySubtype === "TEXT_ONLY" ? window.chPitchPrintT("Text only", "Endast text") : window.chPitchPrintT("Image / logo", "Bild / logotyp"))
           );
         } else if (!isCreatorDesignFlow() && Number(method.surcharge || 0) > 0) {
           methodTarget.textContent =
@@ -4798,12 +4828,12 @@
         var canonicalSubtype = normalizeEmbroiderySubtype(state.selectedEmbroiderySubtype);
         if (canonicalSubtype) {
           embroideryTarget.textContent = String(
-            subtype && subtype.label || (canonicalSubtype === "TEXT_ONLY" ? "Text only" : "Image / logo")
+            subtype && subtype.label || (canonicalSubtype === "TEXT_ONLY" ? window.chPitchPrintT("Text only", "Endast text") : window.chPitchPrintT("Image / logo", "Bild / logotyp"))
           );
         } else if (isCreatorDesignFlow() && state.selectedEmbroiderySubtype === "TEXT_ONLY") {
-          embroideryTarget.textContent = "Text only";
+          embroideryTarget.textContent = window.chPitchPrintT("Text only", "Endast text");
         } else if (isCreatorDesignFlow() && state.selectedEmbroiderySubtype === "IMAGE_OR_LOGO") {
-          embroideryTarget.textContent = "Image / logo";
+          embroideryTarget.textContent = window.chPitchPrintT("Image / logo", "Bild / logotyp");
         } else {
           embroideryTarget.textContent = "—";
         }
@@ -4868,7 +4898,7 @@
       if (totalPriceTarget) {
         var breakdown = calculatePriceBreakdown();
         totalPriceTarget.textContent = breakdown.totalPrice == null
-          ? "Calculated at checkout"
+          ? window.chPitchPrintT("Calculated at checkout", "Beräknat i kassan")
           : formatMoney(breakdown.totalPrice);
       }
 
@@ -4942,31 +4972,31 @@
 
       if (quantityError) {
         if (!state.methodConfigReceived) {
-          quantityError.textContent = "Production methods are still loading.";
+          quantityError.textContent = window.chPitchPrintT("Production methods are still loading.", "Produktionsmetoder laddas fortfarande.");
         } else if (!state.methods.length) {
-          quantityError.textContent = "No production methods are currently available for this product.";
+          quantityError.textContent = window.chPitchPrintT("No production methods are currently available for this product.", "Inga tillverkningsmetoder finns för närvarande tillgängliga för denna produkt.");
         } else if (!creatorDesign && state.publicCartHandoff.error) {
           quantityError.textContent = state.publicCartHandoff.error;
         } else if (creatorDesign && !creatorMethodValid) {
-          quantityError.textContent = "The Creator printing method is unavailable. Reopen this design from the Creator Dashboard.";
+          quantityError.textContent = window.chPitchPrintT("The Creator printing method is unavailable. Reopen this design from the Creator Dashboard.", "tryckmetoden Creator är inte tillgänglig. Öppna den här designen igen från Creator Dashboard.");
         } else if (creatorDesign && !creatorColorValid) {
-          quantityError.textContent = "The active garment color could not be confirmed. Please select the color again.";
+          quantityError.textContent = window.chPitchPrintT("The active garment color could not be confirmed. Please select the color again.", "Den aktiva plaggfärgen kunde inte bekräftas. Välj färg igen.");
         } else if (creatorDesign && !creatorArtworkValid) {
-          quantityError.textContent = "Add printable artwork before submitting this Creator design.";
+          quantityError.textContent = window.chPitchPrintT("Add printable artwork before submitting this Creator design.", "Lägg till utskrivbara konstverk innan du skickar in den här Creator-designen.");
         } else if (creatorDesign && !embroiderySubtypeValid) {
-          quantityError.textContent = "PitchPrint could not classify the embroidery artwork. Edit the artwork and try again.";
+          quantityError.textContent = window.chPitchPrintT("PitchPrint could not classify the embroidery artwork. Edit the artwork and try again.", "PitchPrint kunde inte klassificera broderikonstverket. Redigera konstverket och försök igen.");
         } else {
           quantityError.textContent = creatorDesign
-            ? "Complete the Creator design review before submitting."
+            ? window.chPitchPrintT("Complete the Creator design review before submitting.", "Slutför designgranskningen av Creatorn innan du skickar in.")
             : (!publicConfigValid
-                ? "Product options are still loading."
+                ? window.chPitchPrintT("Product options are still loading.", "Produktalternativ laddas fortfarande.")
                 : (!publicArtworkValid
-                ? "Add printable text or artwork before continuing."
+                ? window.chPitchPrintT("Add printable text or artwork before continuing.", "Lägg till utskrivbar text eller konstverk innan du fortsätter.")
                 : (!publicProjectValid || !publicDesignValid
-                    ? "The customization project is incomplete. Reopen the product customizer and try again."
+                    ? window.chPitchPrintT("The customization project is incomplete. Reopen the product customizer and try again.", "Anpassningsprojektet är ofullständigt. Öppna produktanpassaren igen och försök igen.")
                     : (!publicMethodValid
-                        ? "Select a production method before continuing."
-                        : "Select at least one size and quantity."))));
+                        ? window.chPitchPrintT("Select a production method before continuing.", "Välj en produktionsmetod innan du fortsätter.")
+                        : window.chPitchPrintT("Select at least one size and quantity.", "Välj minst en storlek och antal.")))));
         }
         quantityError.classList.toggle(
           "ch-show",
@@ -4978,10 +5008,10 @@
       if (embroideryError) {
         var detectedSubtype = normalizeEmbroiderySubtype(state.selectedEmbroiderySubtype);
         embroideryError.textContent = detectedSubtype === "TEXT_ONLY"
-          ? "Embroidery text pricing is currently unavailable."
+          ? window.chPitchPrintT("Embroidery text pricing is currently unavailable.", "Prissättning för broderitext är för närvarande inte tillgänglig.")
           : (detectedSubtype === "IMAGE_OR_LOGO"
-              ? "Embroidery image/logo pricing is currently unavailable."
-              : "Add printable text or artwork so PitchPrint can determine the embroidery category.");
+              ? window.chPitchPrintT("Embroidery image/logo pricing is currently unavailable.", "Priser för broderibilder/logotyper är för närvarande inte tillgängliga.")
+              : window.chPitchPrintT("Add printable text or artwork so PitchPrint can determine the embroidery category.", "Lägg till utskrivbar text eller konstverk så att PitchPrint kan bestämma broderikategorin."));
         embroideryError.classList.toggle(
           "ch-show",
           !!showErrors && !creatorDesign && !embroiderySubtypeValid
@@ -5001,8 +5031,8 @@
 
       if (legalError) {
         legalError.textContent = creatorDesign
-          ? "Confirm that you own or have the necessary rights to use this artwork/design."
-          : "Confirm the copyright/usage rights and custom-made product terms before continuing.";
+          ? window.chPitchPrintT("Confirm that you own or have the necessary rights to use this artwork/design.", "Bekräfta att du äger eller har de nödvändiga rättigheterna att använda detta konstverk/design.")
+          : window.chPitchPrintT("Confirm the copyright/usage rights and custom-made product terms before continuing.", "Bekräfta upphovsrätten/användarrättigheterna och skräddarsydda produktvillkor innan du fortsätter.");
         legalError.classList.toggle(
           "ch-show",
           !!showErrors && (!copyrightValid || !nonReturnValid)
@@ -5157,7 +5187,7 @@
       publicCartAckTimer = 0;
       handoff.inFlight = false;
       handoff.failureStage = stage || "PUBLIC_CART_HANDOFF_FAILED";
-      handoff.error = String(message || "The cart handoff failed. Please try again.");
+      handoff.error = String(message || window.chPitchPrintT("The cart handoff failed. Please try again.", "Överlämningen av vagnen misslyckades. Försök igen."));
       updateValidation(false);
       var errorTarget = document.getElementById("ch-order-error");
       if (errorTarget) {
@@ -5212,7 +5242,7 @@
       publicCartAckTimer = 0;
       if (detail.ok !== true) {
         return publicCartError(
-          detail.error || "CustomHouse could not add this customization to the cart. Please try again.",
+          detail.error || window.chPitchPrintT("CustomHouse could not add this customization to the cart. Please try again.", "CustomHouse kunde inte lägga till denna anpassning i kundvagnen. Försök igen."),
           detail.stage || "HOST_ACK_FAILED"
         );
       }
@@ -5235,7 +5265,7 @@
         });
         if (invalidSelection || !(payload.variantSelections || []).length) {
           publicCartError(
-            "A selected product option is missing its Shopify variant ID. Reopen the customizer and try again.",
+            window.chPitchPrintT("A selected product option is missing its Shopify variant ID. Reopen the customizer and try again.", "Ett valt produktalternativ saknar dess Shopify-variant-ID. Öppna anpassaren igen och försök igen."),
             "VARIANT_IDENTITY_MISSING"
           );
           return null;
@@ -5286,7 +5316,7 @@
         setNativeOkEnabled(false);
         publicCartAckTimer = setTimeout(function () {
           publicCartError(
-            "CustomHouse did not confirm the cart request. Please try again.",
+            window.chPitchPrintT("CustomHouse did not confirm the cart request. Please try again.", "CustomHouse bekräftade inte varukorgsbegäran. Försök igen."),
             "HOST_ACK_TIMEOUT"
           );
         }, 15000);
@@ -5825,7 +5855,7 @@
         ""
       ).trim();
       if (!projectId) {
-        return { error: ["CREATOR_SAVE_PROJECT_UNAVAILABLE", "PitchPrint did not return the saved Creator project ID."] };
+        return { error: ["CREATOR_SAVE_PROJECT_UNAVAILABLE", window.chPitchPrintT("PitchPrint did not return the saved Creator project ID.", "PitchPrint returnerade inte det sparade Creator-projekt-ID:t.")] };
       }
 
       syncCreatorGarmentColor({ requireVerified: true });
@@ -5834,18 +5864,18 @@
       if (!selectedColor) {
         return { error: [
           "CREATOR_SAVE_COLOR_UNAVAILABLE",
-          "The active garment color could not be confirmed. Please select the color again."
+          window.chPitchPrintT("The active garment color could not be confirmed. Please select the color again.", "Den aktiva plaggfärgen kunde inte bekräftas. Välj färg igen.")
         ] };
       }
 
       var pages = source && Array.isArray(source.pages) ? source.pages : null;
       if (!pages) {
-        return { error: ["CREATOR_SAVE_ARTWORK_UNAVAILABLE", "PitchPrint did not return saved artwork data."] };
+        return { error: ["CREATOR_SAVE_ARTWORK_UNAVAILABLE", window.chPitchPrintT("PitchPrint did not return saved artwork data.", "PitchPrint returnerade inte sparad grafikdata.")] };
       }
 
       var canonicalPreviews = canonicalPreviewUrls(saved);
       if (!canonicalPreviews.length) {
-        return { error: ["CREATOR_SAVE_PREVIEW_UNAVAILABLE", "PitchPrint has not produced the saved project preview yet."] };
+        return { error: ["CREATOR_SAVE_PREVIEW_UNAVAILABLE", window.chPitchPrintT("PitchPrint has not produced the saved project preview yet.", "PitchPrint har inte producerat den sparade förhandsvisningen av projektet ännu.")] };
       }
 
       var sidePreviews = {};
@@ -5865,7 +5895,7 @@
       });
       var artworkType = savedArtwork.artworkType;
       if (!artworkType) {
-        return { error: ["CREATOR_SAVE_ARTWORK_EMPTY", "Add printable artwork before submitting this Creator design."] };
+        return { error: ["CREATOR_SAVE_ARTWORK_EMPTY", window.chPitchPrintT("Add printable artwork before submitting this Creator design.", "Lägg till utskrivbara konstverk innan du skickar in den här Creator-designen.")] };
       }
       var preSave = state.creatorPreSaveSummary;
       var artworkMismatch = !!(
@@ -5878,7 +5908,7 @@
       if (artworkMismatch || colorMismatch) {
         return { error: [
           "CREATOR_SAVE_CONTRACT_MISMATCH",
-          "The saved design no longer matches the final review. Please review the artwork and color, then save again.",
+          window.chPitchPrintT("The saved design no longer matches the final review. Please review the artwork and color, then save again.", "Den sparade designen matchar inte längre den slutliga recensionen. Granska konstverket och färgen och spara sedan igen."),
           {
             preSaveArtworkType: preSave && preSave.artworkType || null,
             postSaveArtworkType: artworkType,
@@ -5891,7 +5921,7 @@
       }
       var method = effectiveSelectedMethod();
       if (!method || (isEmbroidery(method) && (method.pricingResolved === false || !embroiderySubtypeConfig(method, artworkType)))) {
-        return { error: ["CREATOR_SAVE_METHOD_UNAVAILABLE", "The production method or artwork tier is no longer available for this product. Reopen the design from the Creator Dashboard."] };
+        return { error: ["CREATOR_SAVE_METHOD_UNAVAILABLE", window.chPitchPrintT("The production method or artwork tier is no longer available for this product. Reopen the design from the Creator Dashboard.", "Produktionsmetoden eller konstnivån är inte längre tillgänglig för den här produkten. Öppna designen igen från Creator Dashboard.")] };
       }
       var payload = buildPayload();
 
@@ -5951,7 +5981,7 @@
       if (!result || !result.payload) {
         var failure = result && result.error || [
           "CREATOR_SAVE_RESULT_UNAVAILABLE",
-          "PitchPrint could not prepare the Creator save result."
+          window.chPitchPrintT("PitchPrint could not prepare the Creator save result.", "PitchPrint kunde inte förbereda Creator-sparresultatet.")
         ];
         return creatorSaveError(failure[0], failure[1], failure[2]);
       }
@@ -5995,7 +6025,7 @@
         if (!isCreatorDesignFlow()) return;
         creatorSaveError(
           "CREATOR_SAVE_FAILED",
-          "PitchPrint could not save the Creator project. Please try again."
+          window.chPitchPrintT("PitchPrint could not save the Creator project. Please try again.", "PitchPrint kunde inte spara Creator-projektet. Försök igen.")
         );
       });
       creatorSaveBusBound = true;

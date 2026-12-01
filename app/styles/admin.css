@@ -189,18 +189,18 @@
   gap: 8px;
 }
 
-.creator-table td[data-label="Activity"],
-.creator-table td[data-label="Actions"],
+.creator-table td[data-column="Activity"],
+.creator-table td[data-column="Actions"],
 .creator-table th:nth-child(6),
 .creator-table th:nth-child(7) {
   text-align: center;
 }
 
-.creator-table td[data-label="Status"] {
+.creator-table td[data-column="Status"] {
   overflow: visible;
 }
 
-.creator-table td[data-label="Actions"] {
+.creator-table td[data-column="Actions"] {
   padding-right: 16px;
 }
 
@@ -362,7 +362,7 @@
     font-size: 11px;
   }
 
-  .creator-table td[data-label="Actions"] {
+  .creator-table td[data-column="Actions"] {
     text-align: left;
   }
 
@@ -935,7 +935,7 @@
     padding: 10px 0;
   }
 
-  .creator-table td[data-label="Actions"] {
+  .creator-table td[data-column="Actions"] {
     justify-content: stretch;
   }
 
@@ -4908,12 +4908,12 @@ button:disabled {
     text-transform: uppercase;
   }
 
-  .creator-table td[data-label="Creator"] {
+  .creator-table td[data-column="Creator"] {
     grid-template-columns: 1fr;
     padding-top: 0;
   }
 
-  .creator-table td[data-label="Creator"]::before {
+  .creator-table td[data-column="Creator"]::before {
     display: none;
   }
 
@@ -6194,13 +6194,13 @@ button:disabled {
   vertical-align: top;
 }
 
-.referral-overview-table td[data-label="Referrer"],
-.referral-overview-table td[data-label="Referred Customer/Creator"] {
+.referral-overview-table td[data-column="Referrer"],
+.referral-overview-table td[data-column="Referred Customer/Creator"] {
   display: table-cell;
 }
 
-.referral-overview-table td[data-label="Referrer"] a,
-.referral-overview-table td[data-label="Referred Customer/Creator"] a,
+.referral-overview-table td[data-column="Referrer"] a,
+.referral-overview-table td[data-column="Referred Customer/Creator"] a,
 .creator-referral-table a,
 .creator-referral-cell a,
 .creator-detail-list a {
@@ -6209,8 +6209,8 @@ button:disabled {
   text-decoration: none;
 }
 
-.referral-overview-table td[data-label="Referrer"] small,
-.referral-overview-table td[data-label="Referred Customer/Creator"] small {
+.referral-overview-table td[data-column="Referrer"] small,
+.referral-overview-table td[data-column="Referred Customer/Creator"] small {
   display: block;
   margin-top: 4px;
 }
@@ -6614,7 +6614,7 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
-.creator-table td[data-label="Actions"] {
+.creator-table td[data-column="Actions"] {
   overflow: visible;
 }
 
@@ -7011,13 +7011,13 @@ button:disabled {
     text-transform: uppercase;
   }
 
-  .creator-table td[data-label="Creator"] {
+  .creator-table td[data-column="Creator"] {
     grid-template-columns: minmax(0, 1fr);
     padding: 16px 14px;
     background: #fbfcff;
   }
 
-  .creator-table td[data-label="Creator"]::before {
+  .creator-table td[data-column="Creator"]::before {
     display: none;
   }
 
@@ -7028,7 +7028,7 @@ button:disabled {
     grid-column: 2;
   }
 
-  .creator-table td[data-label="Creator"] .creator-table-profile {
+  .creator-table td[data-column="Creator"] .creator-table-profile {
     grid-column: 1;
   }
 
@@ -8178,7 +8178,7 @@ button:disabled {
 .creator-orders-table th:nth-child(9) { width: 8%; }
 
 .creator-orders-table th:last-child,
-.creator-orders-table td[data-label="Actions"] {
+.creator-orders-table td[data-column="Actions"] {
   text-align: center;
 }
 
@@ -9737,18 +9737,18 @@ button:disabled {
   gap: 8px !important;
 }
 
-.creator-table td[data-label="Activity"],
-.creator-table td[data-label="Actions"],
+.creator-table td[data-column="Activity"],
+.creator-table td[data-column="Actions"],
 .creator-table th:nth-child(6),
 .creator-table th:nth-child(7) {
   text-align: center !important;
 }
 
-.creator-table td[data-label="Status"] {
+.creator-table td[data-column="Status"] {
   overflow: visible !important;
 }
 
-.creator-table td[data-label="Actions"] {
+.creator-table td[data-column="Actions"] {
   padding-right: 16px !important;
   overflow: visible !important;
 }
@@ -9911,7 +9911,7 @@ button:disabled {
     font-size: 11px !important;
   }
 
-  .creator-table td[data-label="Actions"] {
+  .creator-table td[data-column="Actions"] {
     text-align: left !important;
   }
 
@@ -10749,7 +10749,7 @@ s-page > s-banner {
 .creator-admin-page .creator-directory-table th:nth-child(6) { width: 11% !important; }
 .creator-admin-page .creator-directory-table th:nth-child(7) { width: 15% !important; }
 
-.creator-admin-page .creator-directory-table td[data-label="Actions"] {
+.creator-admin-page .creator-directory-table td[data-column="Actions"] {
   padding-right: 12px !important;
   padding-left: 12px !important;
 }
@@ -11063,7 +11063,7 @@ s-page > s-banner {
 .creator-admin-page .creator-directory-table th:nth-child(6) { width: 10% !important; }
 .creator-admin-page .creator-directory-table th:nth-child(7) { width: 21% !important; }
 
-.creator-admin-page .creator-directory-table td[data-label="Actions"] {
+.creator-admin-page .creator-directory-table td[data-column="Actions"] {
   min-width: 236px !important;
   overflow: visible !important;
   padding: 14px 16px !important;
@@ -11250,13 +11250,13 @@ s-page > s-banner {
     min-width: 0 !important;
   }
 
-  .creator-admin-page .creator-directory-table td[data-label="Actions"] {
+  .creator-admin-page .creator-directory-table td[data-column="Actions"] {
     min-width: 0 !important;
     padding: 14px 16px !important;
     text-align: left !important;
   }
 
-  .creator-admin-page .creator-directory-table td[data-label="Actions"] .creator-action-group {
+  .creator-admin-page .creator-directory-table td[data-column="Actions"] .creator-action-group {
     display: grid !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -11282,7 +11282,7 @@ s-page > s-banner {
 }
 
 @media (max-width: 460px) {
-  .creator-admin-page .creator-directory-table td[data-label="Actions"] .creator-action-group {
+  .creator-admin-page .creator-directory-table td[data-column="Actions"] .creator-action-group {
     grid-template-columns: 1fr !important;
   }
 }

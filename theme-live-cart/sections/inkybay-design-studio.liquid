@@ -27,7 +27,7 @@
   <div class="pitchprint-design-studio-launcher__loading-overlay" data-pitchprint-loading hidden>
     <span aria-hidden="true"></span>
     <p data-pitchprint-loading-text>{{ section.settings.loading_text | replace: 'InkyBay', 'PitchPrint' | replace: 'inkybay', 'PitchPrint' | escape }}</p>
-    <button type="button" class="pitchprint-design-studio-launcher__loading-close" data-pitchprint-loading-close aria-label="Close PitchPrint customizer">Close</button>
+    <button type="button" class="pitchprint-design-studio-launcher__loading-close" data-pitchprint-loading-close aria-label="{{ 'customhouse.close_customizer' | t | escape }}">{{ 'actions.close' | t }}</button>
   </div>
 
   <div class="pitchprint-design-studio-launcher__inner">

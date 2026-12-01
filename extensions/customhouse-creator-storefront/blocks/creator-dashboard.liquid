@@ -144,12 +144,12 @@
               <strong data-dashboard-total-sales>{{ 'creator_dashboard.not_configured' | t }}</strong>
               <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
-            <p>Paid creator-product sales after line discounts and refunds.</p>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_paid_creator_product_sales_after_line_discounts_and_958891' | t }}</p>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="wallet">
             <summary>
               <span>{{ 'creator_dashboard.total_earnings' | t }}</span>
-              <span hidden>Commission earnings</span>
+              <span hidden>{{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_2d412c' | t }}</span>
               <strong data-dashboard-total-earnings>{{ 'creator_dashboard.not_configured' | t }}</strong>
               <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
@@ -161,15 +161,15 @@
               <strong data-dashboard-orders>{{ 'creator_dashboard.not_configured' | t }}</strong>
               <small>{{ 'creator_dashboard.all_time' | t }}</small>
             </summary>
-            <p>Unique paid orders containing creator-attributed products.</p>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_unique_paid_orders_containing_creator_attributed_products_a3e653' | t }}</p>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="box">
             <summary>
-              <span>Published Products</span>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_published_products_69177f' | t }}</span>
               <strong data-dashboard-products>0</strong>
-              <small>Live</small>
+              <small>{{ 'creator_dashboard_extended.dashboard_overview_live_3ff959' | t }}</small>
             </summary>
-            <p>This is the number of approved creator products currently recorded as published.</p>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_this_is_the_number_of_approved_creator_products_f2ba2c' | t }}</p>
           </details>
         </div>
         <span data-dashboard-collections hidden>0</span>
@@ -178,28 +178,28 @@
         <section class="customhouse-dashboard-section customhouse-referral-panel">
           <span class="customhouse-referral-icon material-symbols-outlined notranslate" translate="no" aria-hidden="true">redeem</span>
           <div>
-            <h3>Invite creators and earn a 2% referral bonus</h3>
-            <p>Share your referral link and earn 2% of eligible referred creator earnings.</p>
+            <h3>{{ 'creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0' | t }}</h3>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c' | t }}</p>
           </div>
           <div class="customhouse-referral-row">
             <input data-dashboard-referral-link type="text" readonly value="">
-            <button type="button" data-dashboard-copy-referral>Copy Link</button>
+            <button type="button" data-dashboard-copy-referral>{{ 'creator_dashboard_extended.dashboard_overview_copy_link_34bb1c' | t }}</button>
             <span class="customhouse-copy-feedback" data-dashboard-copy-referral-message role="status" aria-live="polite"></span>
           </div>
-          <p class="customhouse-referral-code">Referral Code: <strong data-dashboard-referral-code></strong></p>
+          <p class="customhouse-referral-code">{{ 'creator_dashboard_extended.dashboard_overview_referral_code_1c6bcb' | t }} <strong data-dashboard-referral-code></strong></p>
         </section>
 
         <div class="customhouse-dashboard-bottom">
         <section class="customhouse-dashboard-section customhouse-submissions-panel">
           <div class="customhouse-section-heading">
-            <h3>Recent Activity</h3>
-            <a data-dashboard-view-submissions href="{{ routes.root_url }}">View All</a>
+            <h3>{{ 'creator_dashboard_extended.dashboard_overview_recent_activity_34f0c1' | t }}</h3>
+            <a data-dashboard-view-submissions href="{{ routes.root_url }}">{{ 'creator_dashboard_extended.dashboard_overview_view_all_53d06c' | t }}</a>
           </div>
-          <div class="customhouse-submission-table" role="table" aria-label="Recent activity">
+          <div class="customhouse-submission-table" role="table" aria-label="{{ 'creator_dashboard_extended.dashboard_overview_recent_activity_43c931' | t | escape }}">
             <div class="customhouse-submission-head" role="row">
-              <span>Product / Design</span>
-              <span>Status</span>
-              <span>Action</span>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_product_design_57bf7c' | t }}</span>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_status_482654' | t }}</span>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_action_42f217' | t }}</span>
             </div>
             <ul data-dashboard-submissions></ul>
           </div>
@@ -213,175 +213,175 @@
           <strong data-dashboard-total-earnings>{{ 'creator_dashboard.not_configured' | t }}</strong>
           <small>{{ 'creator_dashboard.total_earnings' | t }}</small>
           <p><b>0%</b> {{ 'creator_dashboard.vs_last_month' | t }}</p>
-          <div class="customhouse-earnings-chart" data-dashboard-earnings-chart aria-label="Commission earnings by date"></div>
+          <div class="customhouse-earnings-chart" data-dashboard-earnings-chart aria-label="{{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_by_date_79ac8a' | t | escape }}"></div>
         </section>
         </div>
       </div>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-add-product-panel" data-dashboard-tab-panel="add-product" aria-label="Add Product">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-add-product-panel" data-dashboard-tab-panel="add-product" aria-label="{{ 'creator_dashboard_extended.navigation_and_access_add_product_715718' | t | escape }}">
         <div class="customhouse-section-heading">
           <div>
-            <h3>Add Product</h3>
-            <span hidden>Start a New Design</span>
-            <p>Choose a base product and start a new creator design.</p>
+            <h3>{{ 'creator_dashboard_extended.navigation_and_access_add_product_715718' | t }}</h3>
+            <span hidden>{{ 'creator_dashboard_extended.products_start_a_new_design_eb83a6' | t }}</span>
+            <p>{{ 'creator_dashboard_extended.products_choose_a_base_product_and_start_a_new_8a695d' | t }}</p>
           </div>
         </div>
         <div class="customhouse-base-products" data-dashboard-base-products></div>
         <p class="customhouse-dashboard-message" data-dashboard-creator-products-message aria-live="polite"></p>
       </section>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-creator-products-panel ch-designs" data-dashboard-tab-panel="my-products" aria-label="My Designs">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-creator-products-panel ch-designs" data-dashboard-tab-panel="my-products" aria-label="{{ 'creator_dashboard_extended.products_my_designs_7d5c6c' | t | escape }}">
         <div class="customhouse-dashboard-empty" data-dashboard-creator-products-empty>
           <span data-empty-icon="bag"></span>
-          <strong>No products yet</strong>
-          <p>Create your first product from an approved CustomHouse base product.</p>
-          <button type="button" data-dashboard-tab-target="add-product" data-dashboard-new-product>Create Product</button>
+          <strong>{{ 'creator_dashboard_extended.products_no_products_yet_1696ab' | t }}</strong>
+          <p>{{ 'creator_dashboard_extended.products_create_your_first_product_from_an_approved_customhouse_c1d70b' | t }}</p>
+          <button type="button" data-dashboard-tab-target="add-product" data-dashboard-new-product>{{ 'creator_dashboard_extended.products_create_product_a9f796' | t }}</button>
         </div>
         <div class="customhouse-section-heading customhouse-my-designs-heading">
-          <div><h3>My Products</h3><p>Manage your designs, review status, and published products.</p></div>
-          <button type="button" data-dashboard-tab-target="add-product" data-dashboard-new-product data-dashboard-my-products-create hidden>Create Product</button>
+          <div><h3>{{ 'creator_dashboard_extended.navigation_and_access_my_products_91b0bc' | t }}</h3><p>{{ 'creator_dashboard_extended.products_manage_your_designs_review_status_and_published_products_f679fe' | t }}</p></div>
+          <button type="button" data-dashboard-tab-target="add-product" data-dashboard-new-product data-dashboard-my-products-create hidden>{{ 'creator_dashboard_extended.products_create_product_a9f796' | t }}</button>
         </div>
         <div class="ch-designs__toolbar" data-dashboard-design-toolbar>
-          <div class="ch-designs__filters" data-dashboard-design-filters aria-label="Filter designs"></div>
+          <div class="ch-designs__filters" data-dashboard-design-filters aria-label="{{ 'creator_dashboard_extended.products_filter_designs_d8c12e' | t | escape }}"></div>
           <label class="ch-designs__search">
-            <span class="visually-hidden">Search your designs</span>
-            <input data-dashboard-design-search type="search" placeholder="Search your designs" autocomplete="off">
+            <span class="visually-hidden">{{ 'creator_dashboard_extended.products_search_your_designs_d932b1' | t }}</span>
+            <input data-dashboard-design-search type="search" placeholder="{{ 'creator_dashboard_extended.products_search_your_designs_d932b1' | t | escape }}" autocomplete="off">
           </label>
           <label class="ch-designs__sort">
-            <span class="visually-hidden">Sort designs</span>
+            <span class="visually-hidden">{{ 'creator_dashboard_extended.products_sort_designs_6aac2d' | t }}</span>
             <select data-dashboard-design-sort>
-              <option value="updated">Recently Updated</option>
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
-              <option value="published">Published First</option>
+              <option value="updated">{{ 'creator_dashboard_extended.products_recently_updated_fe10a5' | t }}</option>
+              <option value="newest">{{ 'creator_dashboard_extended.products_newest_9b4dbf' | t }}</option>
+              <option value="oldest">{{ 'creator_dashboard_extended.products_oldest_5689a3' | t }}</option>
+              <option value="published">{{ 'creator_dashboard_extended.products_published_first_e5656c' | t }}</option>
             </select>
           </label>
         </div>
         <ul class="customhouse-creator-products-list ch-designs__grid" data-dashboard-creator-products></ul>
       </section>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-referrals-tab-panel" data-dashboard-tab-panel="referrals" aria-label="Referrals">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-referrals-tab-panel" data-dashboard-tab-panel="referrals" aria-label="{{ 'creator_dashboard_extended.navigation_and_access_referrals_53b1ed' | t | escape }}">
         <div class="customhouse-section-heading">
           <div>
-            <h3>Referrals</h3>
-            <p>Share your referral link and earn 2% of eligible referred creator earnings.</p>
+            <h3>{{ 'creator_dashboard_extended.navigation_and_access_referrals_53b1ed' | t }}</h3>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c' | t }}</p>
           </div>
         </div>
         <section class="customhouse-dashboard-section customhouse-referral-panel">
           <span class="customhouse-referral-icon material-symbols-outlined notranslate" translate="no" aria-hidden="true">redeem</span>
           <div>
-            <h3>Invite creators and earn a 2% referral bonus</h3>
-            <p>Share your referral link and earn 2% of eligible referred creator earnings.</p>
+            <h3>{{ 'creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0' | t }}</h3>
+            <p>{{ 'creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c' | t }}</p>
           </div>
           <div class="customhouse-referral-row">
             <input data-dashboard-referral-link type="text" readonly value="">
-            <button type="button" data-dashboard-copy-referral>Copy Link</button>
+            <button type="button" data-dashboard-copy-referral>{{ 'creator_dashboard_extended.dashboard_overview_copy_link_34bb1c' | t }}</button>
             <span class="customhouse-copy-feedback" data-dashboard-copy-referral-message role="status" aria-live="polite"></span>
           </div>
-          <p class="customhouse-referral-code">Referral Code: <strong data-dashboard-referral-code></strong></p>
+          <p class="customhouse-referral-code">{{ 'creator_dashboard_extended.dashboard_overview_referral_code_1c6bcb' | t }} <strong data-dashboard-referral-code></strong></p>
         </section>
-        <div class="customhouse-dashboard-grid" aria-label="Referral financial overview">
+        <div class="customhouse-dashboard-grid" aria-label="{{ 'creator_dashboard_extended.referrals_referral_financial_overview_0aac76' | t | escape }}">
           <details class="customhouse-dashboard-stat" data-stat-icon="team">
             <summary>
-              <span>Referred Creators</span>
+              <span>{{ 'creator_dashboard_extended.referrals_referred_creators_1f662b' | t }}</span>
               <strong data-dashboard-referral-total-creators>0</strong>
-              <small>All statuses</small>
+              <small>{{ 'creator_dashboard_extended.referrals_all_statuses_086aac' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="money">
             <summary>
-              <span>Original 2%</span>
+              <span>{{ 'creator_dashboard_extended.referrals_original_2_4ef583' | t }}</span>
               <strong data-dashboard-referral-original>0.00 kr</strong>
-              <small>Before refunds</small>
+              <small>{{ 'creator_dashboard_extended.referrals_before_refunds_ce9b7d' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="wallet">
             <summary>
-              <span>Refund Adjustments</span>
+              <span>{{ 'creator_dashboard_extended.referrals_refund_adjustments_5384db' | t }}</span>
               <strong data-dashboard-referral-adjustments>0.00 kr</strong>
-              <small>Returns and reversals</small>
+              <small>{{ 'creator_dashboard_extended.referrals_returns_and_reversals_510991' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="box">
             <summary>
-              <span>Final Entitlement</span>
+              <span>{{ 'creator_dashboard_extended.referrals_final_entitlement_b2ec66' | t }}</span>
               <strong data-dashboard-referral-final>0.00 kr</strong>
-              <small>Original plus adjustments</small>
+              <small>{{ 'creator_dashboard_extended.referrals_original_plus_adjustments_4a1171' | t }}</small>
             </summary>
           </details>
         </div>
-        <div class="customhouse-dashboard-referral-statuses" aria-label="Referred creator statuses">
+        <div class="customhouse-dashboard-referral-statuses" aria-label="{{ 'creator_dashboard_extended.referrals_referred_creator_statuses_407846' | t | escape }}">
           <span>Pending <strong data-dashboard-referral-pending>0</strong></span>
           <span>Approved <strong data-dashboard-referral-approved>0</strong></span>
           <span>Rejected <strong data-dashboard-referral-rejected>0</strong></span>
-          <span>Suspended <strong data-dashboard-referral-suspended>0</strong></span>
+          <span>{{ 'creator_dashboard_extended.referrals_suspended_a3df40' | t }} <strong data-dashboard-referral-suspended>0</strong></span>
         </div>
         <div class="customhouse-dashboard-bottom">
           <section class="customhouse-dashboard-section customhouse-referral-creators-panel">
             <div class="customhouse-section-heading">
-              <h3>Referred Creators</h3>
+              <h3>{{ 'creator_dashboard_extended.referrals_referred_creators_1f662b' | t }}</h3>
             </div>
             <ul class="customhouse-referral-list" data-dashboard-referral-creators></ul>
-            <p class="customhouse-dashboard-empty" data-dashboard-referral-creators-empty>No referred creators have generated referral earnings yet.</p>
+            <p class="customhouse-dashboard-empty" data-dashboard-referral-creators-empty>{{ 'creator_dashboard_extended.referrals_no_referred_creators_have_generated_referral_earnings_yet_015f6a' | t }}</p>
           </section>
           <section class="customhouse-dashboard-section customhouse-referral-history-panel">
             <div class="customhouse-section-heading">
-              <h3>Earning History</h3>
+              <h3>{{ 'creator_dashboard_extended.referrals_earning_history_7a538d' | t }}</h3>
             </div>
             <ul class="customhouse-referral-list" data-dashboard-referral-earnings></ul>
-            <p class="customhouse-dashboard-empty" data-dashboard-referral-earnings-empty>No referral earnings yet.</p>
+            <p class="customhouse-dashboard-empty" data-dashboard-referral-earnings-empty>{{ 'creator_dashboard_extended.referrals_no_referral_earnings_yet_9ed7b8' | t }}</p>
           </section>
         </div>
       </section>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-sales-tab-panel" data-dashboard-tab-panel="sales" aria-label="Sales and Earnings">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-sales-tab-panel" data-dashboard-tab-panel="sales" aria-label="{{ 'creator_dashboard_extended.sales_and_earnings_sales_and_earnings_f2543e' | t | escape }}">
         <div class="customhouse-section-heading">
           <div>
-            <h3>Sales & Earnings</h3>
-            <p>Track your all-time sales, earnings, orders, and recent activity.</p>
+            <h3>{{ 'creator_dashboard_extended.navigation_and_access_sales_earnings_5d62bd' | t }}</h3>
+            <p>{{ 'creator_dashboard_extended.sales_and_earnings_track_your_all_time_sales_earnings_orders_and_6f51df' | t }}</p>
           </div>
         </div>
-        <div class="customhouse-dashboard-grid customhouse-sales-summary-grid" aria-label="Sales overview">
+        <div class="customhouse-dashboard-grid customhouse-sales-summary-grid" aria-label="{{ 'creator_dashboard_extended.sales_and_earnings_sales_overview_8e015e' | t | escape }}">
           <details class="customhouse-dashboard-stat" data-stat-icon="money">
             <summary>
-              <span>Total Sales</span>
-              <strong data-dashboard-total-sales>Not configured</strong>
-              <small>All time</small>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_total_sales_02dc42' | t }}</span>
+              <strong data-dashboard-total-sales>{{ 'creator_dashboard_extended.dashboard_overview_not_configured_a0e419' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.dashboard_overview_all_time_c35bbf' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="wallet">
             <summary>
-              <span>Total Earnings</span>
-              <strong data-dashboard-total-earnings>Not configured</strong>
-              <small>All time</small>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_total_earnings_aa74e2' | t }}</span>
+              <strong data-dashboard-total-earnings>{{ 'creator_dashboard_extended.dashboard_overview_not_configured_a0e419' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.dashboard_overview_all_time_c35bbf' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="team">
             <summary>
-              <span>Referral Earnings</span>
+              <span>{{ 'creator_dashboard_extended.sales_and_earnings_referral_earnings_4532c8' | t }}</span>
               <strong data-dashboard-referral-earnings-total>0.00 kr</strong>
-              <small>Final entitlement</small>
+              <small>{{ 'creator_dashboard_extended.sales_and_earnings_final_entitlement_9cc443' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="bag">
             <summary>
-              <span>Total Orders</span>
-              <strong data-dashboard-orders>Not configured</strong>
-              <small>All time</small>
+              <span>{{ 'creator_dashboard_extended.dashboard_overview_total_orders_d82212' | t }}</span>
+              <strong data-dashboard-orders>{{ 'creator_dashboard_extended.dashboard_overview_not_configured_a0e419' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.dashboard_overview_all_time_c35bbf' | t }}</small>
             </summary>
           </details>
           <span data-dashboard-product-earnings hidden>0.00 kr</span>
-          <span hidden>Commission earnings</span>
+          <span hidden>{{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_2d412c' | t }}</span>
         </div>
         <section class="customhouse-dashboard-section customhouse-earnings-panel">
           <div class="customhouse-section-heading">
-            <h3>Earnings Overview</h3>
-            <span>This Month</span>
+            <h3>{{ 'creator_dashboard_extended.dashboard_overview_earnings_overview_fa334b' | t }}</h3>
+            <span>{{ 'creator_dashboard_extended.dashboard_overview_this_month_ae3be3' | t }}</span>
           </div>
-          <strong data-dashboard-total-earnings>Not configured</strong>
-          <small>Total Earnings</small>
-          <p><b>0%</b> vs last month</p>
-          <div class="customhouse-earnings-chart" data-dashboard-earnings-chart aria-label="Commission earnings by date"></div>
+          <strong data-dashboard-total-earnings>{{ 'creator_dashboard_extended.dashboard_overview_not_configured_a0e419' | t }}</strong>
+          <small>{{ 'creator_dashboard_extended.dashboard_overview_total_earnings_aa74e2' | t }}</small>
+          <p><b>0%</b> {{ 'creator_dashboard_extended.dashboard_overview_vs_last_month_eb7df8' | t }}</p>
+          <div class="customhouse-earnings-chart" data-dashboard-earnings-chart aria-label="{{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_by_date_79ac8a' | t | escape }}"></div>
         </section>
       </section>
 
@@ -424,7 +424,7 @@
               <h4>{{ 'creator_dashboard.account_details' | t }}</h4>
               <p>{{ 'creator_dashboard.manage_information' | t }}</p>
             </div>
-            <button class="customhouse-account-mobile-toggle" data-dashboard-account-toggle="details" type="button" aria-controls="customhouse-account-details" aria-expanded="false" aria-label="Toggle account details">
+            <button class="customhouse-account-mobile-toggle" data-dashboard-account-toggle="details" type="button" aria-controls="customhouse-account-details" aria-expanded="false" aria-label="{{ 'creator_dashboard_extended.account_toggle_account_details_fa942b' | t | escape }}">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">chevron_right</span>
             </button>
           </header>
@@ -544,90 +544,90 @@
             <header class="customhouse-account-section-heading">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">bolt</span>
               <div>
-                <h4>Account actions</h4>
-                <p>Manage your profile and collection</p>
+                <h4>{{ 'creator_dashboard_extended.account_account_actions_54b451' | t }}</h4>
+                <p>{{ 'creator_dashboard_extended.account_manage_your_profile_and_collection_e5429e' | t }}</p>
               </div>
-              <button class="customhouse-account-mobile-toggle" data-dashboard-account-toggle="actions" type="button" aria-controls="customhouse-account-actions" aria-expanded="false" aria-label="Toggle account actions">
+              <button class="customhouse-account-mobile-toggle" data-dashboard-account-toggle="actions" type="button" aria-controls="customhouse-account-actions" aria-expanded="false" aria-label="{{ 'creator_dashboard_extended.account_toggle_account_actions_267668' | t | escape }}">
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">chevron_right</span>
               </button>
             </header>
             <button class="customhouse-account-action-card" data-dashboard-edit-profile type="button">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">edit</span>
-              <strong>Edit profile</strong>
-              <small>Update your account details</small>
+              <strong>{{ 'creator_dashboard_extended.account_edit_profile_125226' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.account_update_your_account_details_0da434' | t }}</small>
             </button>
             <a class="customhouse-account-action-card customhouse-secondary-button" data-dashboard-collection href="{{ routes.root_url }}" hidden>
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">open_in_new</span>
-              <strong>View collection</strong>
-              <small>Explore your creator collection</small>
+              <strong>{{ 'creator_dashboard_extended.account_view_collection_f8dc14' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.account_explore_your_creator_collection_104e72' | t }}</small>
             </a>
             <label class="customhouse-account-action-card customhouse-file-button">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">photo_camera</span>
-              <strong>Change photo</strong>
-              <small>Upload or change profile picture</small>
+              <strong>{{ 'creator_dashboard_extended.account_change_photo_eadcc5' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.account_upload_or_change_profile_picture_b2d0ae' | t }}</small>
               <input data-dashboard-image-input type="file" name="profileImage" accept="image/jpeg,image/png,image/webp">
             </label>
             <button class="customhouse-account-action-card customhouse-secondary-button" data-dashboard-remove-image type="button">
               <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">delete</span>
-              <strong>Remove photo</strong>
-              <small>Use the standard initials placeholder</small>
+              <strong>{{ 'creator_dashboard_extended.account_remove_photo_d2fd57' | t }}</strong>
+              <small>{{ 'creator_dashboard_extended.account_use_the_standard_initials_placeholder_b1649b' | t }}</small>
             </button>
-            <button class="customhouse-account-upload-submit" type="submit">Upload selected photo</button>
+            <button class="customhouse-account-upload-submit" type="submit">{{ 'creator_dashboard_extended.account_upload_selected_photo_38e487' | t }}</button>
             <span data-dashboard-image-message role="status"></span>
           </form>
         </div>
         <div class="customhouse-account-visibility-note">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">health_and_safety</span>
-          <p>Your information is visible on your creator profile and collection.<br>We make sure all information is accurate and up to date.</p>
-          <a data-dashboard-account-learn-more href="{{ routes.root_url }}" target="_blank" rel="noreferrer">Learn more about your profile</a>
+          <p>{{ 'creator_dashboard_extended.account_your_information_is_visible_on_your_creator_profile_ff036e' | t }}<br>{{ 'creator_dashboard_extended.account_we_make_sure_all_information_is_accurate_and_1498e5' | t }}</p>
+          <a data-dashboard-account-learn-more href="{{ routes.root_url }}" target="_blank" rel="noreferrer">{{ 'creator_dashboard_extended.account_learn_more_about_your_profile_0aaf51' | t }}</a>
         </div>
-        <section class="customhouse-creator-danger-zone" aria-label="Creator account danger zone">
+        <section class="customhouse-creator-danger-zone" aria-label="{{ 'creator_dashboard_extended.account_creator_account_danger_zone_2537c6' | t | escape }}">
           <span class="customhouse-creator-danger-zone__icon material-symbols-outlined notranslate" translate="no" aria-hidden="true">shield_lock</span>
           <div class="customhouse-creator-danger-zone__content">
-            <span class="customhouse-creator-danger-zone__eyebrow">Sensitive account action</span>
-            <h4>Deactivate creator profile</h4>
-            <p>Hide your public Creator presence and pause Creator participation. Your Shopify customer account, orders, earnings, payouts, and audit history are preserved.</p>
+            <span class="customhouse-creator-danger-zone__eyebrow">{{ 'creator_dashboard_extended.account_sensitive_account_action_3c2c17' | t }}</span>
+            <h4>{{ 'creator_dashboard_extended.account_deactivate_creator_profile_ed08c8' | t }}</h4>
+            <p>{{ 'creator_dashboard_extended.account_hide_your_public_creator_presence_and_pause_creator_bb02ea' | t }}</p>
           </div>
           <button class="customhouse-creator-danger-zone__button" type="button" data-dashboard-deactivate-creator>
-            Deactivate profile
+            {{ 'creator_dashboard_extended.account_deactivate_profile_04ee41' | t }}
           </button>
         </section>
       </section>
 
-      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-withdraw-panel" data-dashboard-tab-panel="withdraw" aria-label="Withdraw earnings">
+      <section class="customhouse-dashboard-tab-panel customhouse-dashboard-section customhouse-withdraw-panel" data-dashboard-tab-panel="withdraw" aria-label="{{ 'creator_dashboard_extended.withdrawals_and_payouts_withdraw_earnings_f34276' | t | escape }}">
         <div class="customhouse-section-heading">
           <div>
-            <h3>Withdraw</h3>
-            <p>Request manual payouts from your available creator balance.</p>
+            <h3>{{ 'creator_dashboard_extended.navigation_and_access_withdraw_103b26' | t }}</h3>
+            <p>{{ 'creator_dashboard_extended.withdrawals_and_payouts_request_manual_payouts_from_your_available_creator_balance_b2d851' | t }}</p>
           </div>
         </div>
-        <div class="customhouse-dashboard-grid customhouse-withdraw-summary-grid" aria-label="Payout balance">
+        <div class="customhouse-dashboard-grid customhouse-withdraw-summary-grid" aria-label="{{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_balance_fb2b44' | t | escape }}">
           <details class="customhouse-dashboard-stat" data-stat-icon="wallet" open>
             <summary>
-              <span>Available to Withdraw</span>
+              <span>{{ 'creator_dashboard_extended.withdrawals_and_payouts_available_to_withdraw_8e64a3' | t }}</span>
               <strong data-dashboard-payout-available>0.00 kr</strong>
-              <small data-dashboard-payout-currency>Balance</small>
+              <small data-dashboard-payout-currency>{{ 'creator_dashboard_extended.withdrawals_and_payouts_balance_d1cb04' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="money">
             <summary>
-              <span>Pending Withdrawal</span>
+              <span>{{ 'creator_dashboard_extended.withdrawals_and_payouts_pending_withdrawal_99ebbd' | t }}</span>
               <strong data-dashboard-payout-reserved>0.00 kr</strong>
-              <small>Reserved</small>
+              <small>{{ 'creator_dashboard_extended.withdrawals_and_payouts_reserved_86c1a2' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="box">
             <summary>
-              <span>Already Paid</span>
+              <span>{{ 'creator_dashboard_extended.withdrawals_and_payouts_already_paid_179a1d' | t }}</span>
               <strong data-dashboard-payout-paid>0.00 kr</strong>
-              <small>Manual payouts</small>
+              <small>{{ 'creator_dashboard_extended.withdrawals_and_payouts_manual_payouts_b6308f' | t }}</small>
             </summary>
           </details>
           <details class="customhouse-dashboard-stat" data-stat-icon="team">
             <summary>
-              <span>Current Total Earnings</span>
+              <span>{{ 'creator_dashboard_extended.withdrawals_and_payouts_current_total_earnings_920cb3' | t }}</span>
               <strong data-dashboard-payout-total-earned>0.00 kr</strong>
-              <small>Product + referral</small>
+              <small>{{ 'creator_dashboard_extended.withdrawals_and_payouts_product_referral_83b096' | t }}</small>
             </summary>
           </details>
         </div>
@@ -639,47 +639,47 @@
             <section class="customhouse-dashboard-section customhouse-withdraw-methods-card">
               <div class="customhouse-section-heading">
                 <div>
-                  <h3>Payout Methods</h3>
-                  <p>Manage your saved payout methods or add a new one.</p>
+                  <h3>{{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_methods_abb7d5' | t }}</h3>
+                  <p>{{ 'creator_dashboard_extended.withdrawals_and_payouts_manage_your_saved_payout_methods_or_add_a_9f9ca8' | t }}</p>
                 </div>
               </div>
-            <h4 class="customhouse-payout-subheading">Saved Methods</h4>
+            <h4 class="customhouse-payout-subheading">{{ 'creator_dashboard_extended.withdrawals_and_payouts_saved_methods_4cb0fe' | t }}</h4>
             <ul class="customhouse-referral-list" data-dashboard-payout-methods></ul>
-            <p class="customhouse-dashboard-empty" data-dashboard-payout-methods-empty>No saved payout methods yet.</p>
+            <p class="customhouse-dashboard-empty" data-dashboard-payout-methods-empty>{{ 'creator_dashboard_extended.withdrawals_and_payouts_no_saved_payout_methods_yet_173823' | t }}</p>
             <p class="customhouse-payout-method-status-note" data-dashboard-payout-method-note hidden></p>
-            <h4 class="customhouse-payout-subheading" data-dashboard-payout-method-form-title>Add Payout Method</h4>
+            <h4 class="customhouse-payout-subheading" data-dashboard-payout-method-form-title>{{ 'creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc' | t }}</h4>
             <form class="customhouse-payout-method-form" data-dashboard-payout-method-form>
               <input type="hidden" name="payoutMethodId" data-payout-method-id>
               <label>
-                Method
+                {{ 'creator_dashboard_extended.withdrawals_and_payouts_method_a9945b' | t }}
                 <select name="type" data-payout-method-type>
                   <option value="PAYPAL">PayPal</option>
-                  <option value="BANK_TRANSFER">Bank Transfer</option>
+                  <option value="BANK_TRANSFER">{{ 'creator_dashboard_extended.withdrawals_and_payouts_bank_transfer_a5579a' | t }}</option>
                 </select>
               </label>
               <label data-payout-paypal-field>
-                PayPal Email
+                {{ 'creator_dashboard_extended.payout_method_editor_paypal_email_c70767' | t }}
                 <input name="paypalEmail" type="email" autocomplete="email">
               </label>
               <label>
-                Account Holder Name
+                {{ 'creator_dashboard_extended.payout_method_editor_account_holder_name_9a4fba' | t }}
                 <input name="accountHolderName" autocomplete="name">
               </label>
               <div data-payout-bank-fields hidden>
-                <label>Bank Name <input name="bankName"></label>
-                <label>Country <input name="country" autocomplete="country-name"></label>
+                <label>{{ 'creator_dashboard_extended.payout_method_editor_bank_name_b9ba21' | t }} <input name="bankName"></label>
+                <label>{{ 'creator_dashboard_extended.account_country_0e209b' | t }} <input name="country" autocomplete="country-name"></label>
                 <label>IBAN <input name="iban"></label>
                 <label>SWIFT / BIC <input name="swiftBic"></label>
-                <label>Local Account Number <input name="accountNumber"></label>
-                <label>Routing / Clearing Number <input name="routingNumber"></label>
+                <label>{{ 'creator_dashboard_extended.payout_method_editor_local_account_number_a4c202' | t }} <input name="accountNumber"></label>
+                <label>{{ 'creator_dashboard_extended.payout_method_editor_routing_clearing_number_479035' | t }} <input name="routingNumber"></label>
               </div>
               <label class="customhouse-native-profile-check">
                 <input type="checkbox" name="isDefault" checked>
-                <span>Set as default</span>
+                <span>{{ 'creator_dashboard_extended.payout_method_editor_set_as_default_cac46e' | t }}</span>
               </label>
               <div class="customhouse-payout-form-actions">
-                <button type="submit" data-dashboard-payout-method-submit>Save Method</button>
-                <button type="button" class="customhouse-secondary-button" data-dashboard-payout-method-cancel hidden>Cancel Edit</button>
+                <button type="submit" data-dashboard-payout-method-submit>{{ 'creator_dashboard_extended.withdrawals_and_payouts_save_method_90b7a2' | t }}</button>
+                <button type="button" class="customhouse-secondary-button" data-dashboard-payout-method-cancel hidden>{{ 'creator_dashboard_extended.withdrawals_and_payouts_cancel_edit_db7729' | t }}</button>
               </div>
             </form>
             <p class="customhouse-payout-method-status-note" data-dashboard-payout-method-save-message hidden></p>
@@ -687,51 +687,51 @@
           <section class="customhouse-dashboard-section customhouse-withdraw-request-card">
             <div class="customhouse-section-heading">
               <div>
-                <h3>Request Withdrawal</h3>
-                <p>Submit a withdrawal request using your saved method.</p>
+                <h3>{{ 'creator_dashboard_extended.withdrawals_and_payouts_request_withdrawal_2b2aa1' | t }}</h3>
+                <p>{{ 'creator_dashboard_extended.withdrawals_and_payouts_submit_a_withdrawal_request_using_your_saved_method_c9636a' | t }}</p>
               </div>
             </div>
             <form class="customhouse-payout-request-form" data-dashboard-payout-request-form>
               <label>
-                Payout Method
+                {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_method_66b5a0' | t }}
                 <select name="payoutMethodId" data-dashboard-payout-method-select></select>
               </label>
               <p class="customhouse-payout-method-status-note" data-dashboard-payout-request-note hidden></p>
               <label>
                 <span class="customhouse-payout-amount-label">
-                  Amount
-                  <small data-dashboard-payout-request-currency>Available balance</small>
+                  {{ 'creator_dashboard_extended.withdrawals_and_payouts_amount_c00227' | t }}
+                  <small data-dashboard-payout-request-currency>{{ 'creator_dashboard_extended.withdrawals_and_payouts_available_balance_fa8d91' | t }}</small>
                 </span>
                 <input name="amount" inputmode="decimal" placeholder="0.00">
               </label>
               <input type="hidden" name="currency" data-dashboard-payout-currency-select>
               <label>
-                Note
-                <textarea name="creatorNote" placeholder="Optional note for admin"></textarea>
+                {{ 'creator_dashboard_extended.withdrawals_and_payouts_note_628063' | t }}
+                <textarea name="creatorNote" placeholder="{{ 'creator_dashboard_extended.withdrawals_and_payouts_optional_note_for_admin_37447e' | t | escape }}"></textarea>
               </label>
-              <button type="submit" data-dashboard-payout-request-button>Request Withdrawal</button>
+              <button type="submit" data-dashboard-payout-request-button>{{ 'creator_dashboard_extended.withdrawals_and_payouts_request_withdrawal_2b2aa1' | t }}</button>
             </form>
           </section>
         </div>
         <section class="customhouse-dashboard-section customhouse-withdraw-history-card">
           <div class="customhouse-section-heading">
-            <h3>Payout History</h3>
+            <h3>{{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_history_910a17' | t }}</h3>
           </div>
           <div class="customhouse-payout-history-table-wrap">
             <table class="customhouse-payout-history-table">
               <thead>
                 <tr>
-                  <th scope="col">Amount</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Reference</th>
-                  <th scope="col">Method</th>
-                  <th scope="col">Date</th>
+                  <th scope="col">{{ 'creator_dashboard_extended.withdrawals_and_payouts_amount_c00227' | t }}</th>
+                  <th scope="col">{{ 'creator_dashboard_extended.withdrawals_and_payouts_type_da14ae' | t }}</th>
+                  <th scope="col">{{ 'creator_dashboard_extended.withdrawals_and_payouts_reference_b22a29' | t }}</th>
+                  <th scope="col">{{ 'creator_dashboard_extended.withdrawals_and_payouts_method_a9945b' | t }}</th>
+                  <th scope="col">{{ 'creator_dashboard_extended.withdrawals_and_payouts_date_d517a0' | t }}</th>
                 </tr>
               </thead>
               <tbody data-dashboard-payout-history></tbody>
             </table>
           </div>
-          <p class="customhouse-dashboard-empty" data-dashboard-payout-history-empty>No payout requests yet.</p>
+          <p class="customhouse-dashboard-empty" data-dashboard-payout-history-empty>{{ 'creator_dashboard_extended.withdrawals_and_payouts_no_payout_requests_yet_539397' | t }}</p>
         </section>
       </section>
       </section>
@@ -740,30 +740,30 @@
         <section class="customhouse-dashboard-section customhouse-top-products-panel">
           <div class="customhouse-dashboard-empty" data-dashboard-top-products-empty>
             <span data-empty-icon="bag"></span>
-            <strong>No sales yet</strong>
-            <p>Your top performing products will appear here once you start getting sales.</p>
+            <strong>{{ 'creator_dashboard_extended.mobile_navigation_no_sales_yet_348540' | t }}</strong>
+            <p>{{ 'creator_dashboard_extended.mobile_navigation_your_top_performing_products_will_appear_here_once_6229b5' | t }}</p>
           </div>
           <ol data-dashboard-top-products></ol>
         </section>
       </div>
     </main>
 
-    <nav class="customhouse-dashboard-mobile-nav" aria-label="Mobile creator dashboard navigation">
+    <nav class="customhouse-dashboard-mobile-nav" aria-label="{{ 'creator_dashboard_extended.mobile_navigation_mobile_creator_dashboard_navigation_46daed' | t | escape }}">
       <button class="is-active" data-dashboard-tab-target="overview" type="button">
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">home</span>
-        <span>Home</span>
+        <span>{{ 'creator_dashboard_extended.mobile_navigation_home_099c01' | t }}</span>
       </button>
       <button data-dashboard-tab-target="my-products" type="button">
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">inventory_2</span>
-        <span>Products</span>
+        <span>{{ 'creator_dashboard_extended.mobile_navigation_products_d8c35f' | t }}</span>
       </button>
       <button data-dashboard-tab-target="sales" type="button">
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">monitoring</span>
-        <span>Sales</span>
+        <span>{{ 'creator_dashboard_extended.mobile_navigation_sales_90484f' | t }}</span>
       </button>
       <button data-dashboard-tab-target="account" type="button">
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">account_circle</span>
-        <span>Account</span>
+        <span>{{ 'creator_dashboard_extended.account_account_5bd500' | t }}</span>
       </button>
     </nav>
   </div>
@@ -775,11 +775,11 @@
     <section class="ch-creator-modal__dialog ch-creator-modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="customhouse-payout-method-modal-title">
       <header>
         <div>
-          <span>Edit Payout Method</span>
-          <h3 id="customhouse-payout-method-modal-title" data-dashboard-payout-method-modal-title>Edit payout method</h3>
-          <p data-dashboard-payout-method-modal-summary>Enter new details for this saved method.</p>
+          <span>{{ 'creator_dashboard_extended.payout_method_editor_edit_payout_method_d189b7' | t }}</span>
+          <h3 id="customhouse-payout-method-modal-title" data-dashboard-payout-method-modal-title>{{ 'creator_dashboard_extended.payout_method_editor_edit_payout_method_ce490d' | t }}</h3>
+          <p data-dashboard-payout-method-modal-summary>{{ 'creator_dashboard_extended.payout_method_editor_enter_new_details_for_this_saved_method_a99270' | t }}</p>
         </div>
-        <button type="button" data-dashboard-payout-method-modal-close aria-label="Close payout method editor">
+        <button type="button" data-dashboard-payout-method-modal-close aria-label="{{ 'creator_dashboard_extended.payout_method_editor_close_payout_method_editor_e11fde' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
@@ -789,36 +789,36 @@
         <div class="customhouse-payout-method-current">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true" data-payout-method-modal-current-icon>payments</span>
           <div>
-            <small>Current saved details</small>
-            <strong data-payout-method-modal-current>Saved destination</strong>
+            <small>{{ 'creator_dashboard_extended.payout_method_editor_current_saved_details_032091' | t }}</small>
+            <strong data-payout-method-modal-current>{{ 'creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b' | t }}</strong>
           </div>
         </div>
         <div class="customhouse-payout-method-modal-grid">
           <label data-payout-modal-paypal-field>
-            <span>PayPal Email</span>
-            <input name="paypalEmail" type="email" autocomplete="email" placeholder="you@example.com">
+            <span>{{ 'creator_dashboard_extended.payout_method_editor_paypal_email_c70767' | t }}</span>
+            <input name="paypalEmail" type="email" autocomplete="email" placeholder="{{ 'creator_dashboard_extended.payout_method_editor_you_example_com_22ad5d' | t | escape }}">
           </label>
           <label>
-            <span>Account Holder Name</span>
-            <input name="accountHolderName" autocomplete="name" placeholder="Full legal name">
+            <span>{{ 'creator_dashboard_extended.payout_method_editor_account_holder_name_9a4fba' | t }}</span>
+            <input name="accountHolderName" autocomplete="name" placeholder="{{ 'creator_dashboard_extended.payout_method_editor_full_legal_name_071023' | t | escape }}">
           </label>
         </div>
         <div class="customhouse-payout-method-modal-grid" data-payout-modal-bank-fields hidden>
-          <label><span>Bank Name</span><input name="bankName" placeholder="Bank name"></label>
-          <label><span>Country</span><input name="country" autocomplete="country-name" placeholder="Country"></label>
+          <label><span>{{ 'creator_dashboard_extended.payout_method_editor_bank_name_b9ba21' | t }}</span><input name="bankName" placeholder="{{ 'creator_dashboard_extended.payout_method_editor_bank_name_fc966b' | t | escape }}"></label>
+          <label><span>{{ 'creator_dashboard_extended.account_country_0e209b' | t }}</span><input name="country" autocomplete="country-name" placeholder="{{ 'creator_dashboard_extended.account_country_0e209b' | t | escape }}"></label>
           <label><span>IBAN</span><input name="iban" placeholder="IBAN"></label>
           <label><span>SWIFT / BIC</span><input name="swiftBic" placeholder="SWIFT / BIC"></label>
-          <label><span>Local Account Number</span><input name="accountNumber" placeholder="Account number"></label>
-          <label><span>Routing / Clearing Number</span><input name="routingNumber" placeholder="Routing number"></label>
+          <label><span>{{ 'creator_dashboard_extended.payout_method_editor_local_account_number_a4c202' | t }}</span><input name="accountNumber" placeholder="{{ 'creator_dashboard_extended.payout_method_editor_account_number_a74e2d' | t | escape }}"></label>
+          <label><span>{{ 'creator_dashboard_extended.payout_method_editor_routing_clearing_number_479035' | t }}</span><input name="routingNumber" placeholder="{{ 'creator_dashboard_extended.payout_method_editor_routing_number_6cd9a5' | t | escape }}"></label>
         </div>
         <label class="customhouse-native-profile-check customhouse-payout-method-default-toggle">
           <input type="checkbox" name="isDefault" data-payout-method-modal-default>
-          <span>Set as default</span>
+          <span>{{ 'creator_dashboard_extended.payout_method_editor_set_as_default_cac46e' | t }}</span>
         </label>
         <p class="customhouse-payout-method-status-note" data-dashboard-payout-method-modal-message hidden></p>
         <footer>
-          <button type="button" class="customhouse-secondary-button" data-dashboard-payout-method-modal-close>Cancel</button>
-          <button type="submit" data-dashboard-payout-method-modal-submit>Save Changes</button>
+          <button type="button" class="customhouse-secondary-button" data-dashboard-payout-method-modal-close>{{ 'creator_dashboard_extended.design_actions_cancel_2493f8' | t }}</button>
+          <button type="submit" data-dashboard-payout-method-modal-submit>{{ 'creator_dashboard_extended.design_details_save_changes_9aff1d' | t }}</button>
         </footer>
       </form>
     </section>
@@ -829,11 +829,11 @@
     <section class="customhouse-profile-modal-panel" role="dialog" aria-modal="true" aria-labelledby="customhouse-profile-modal-title">
       <header>
         <div>
-          <span>← Back to Account</span>
-          <h3 id="customhouse-profile-modal-title">Edit creator profile</h3>
-          <p>Keep your profile and creator presence up to date.</p>
+          <span>{{ 'creator_dashboard_extended.profile_editor_back_to_account_71eddd' | t }}</span>
+          <h3 id="customhouse-profile-modal-title">{{ 'creator_dashboard_extended.account_edit_creator_profile_9ee4f2' | t }}</h3>
+          <p>{{ 'creator_dashboard_extended.profile_editor_keep_your_profile_and_creator_presence_up_to_a40568' | t }}</p>
         </div>
-        <button type="button" data-dashboard-profile-modal-close aria-label="Close profile update form">
+        <button type="button" data-dashboard-profile-modal-close aria-label="{{ 'creator_dashboard_extended.profile_editor_close_profile_update_form_427396' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
@@ -842,44 +842,44 @@
         <form class="customhouse-native-profile-form" data-dashboard-profile-update-form>
           <div class="customhouse-profile-editor-layout">
             <div class="customhouse-profile-editor-main">
-              <section class="customhouse-profile-editor-photo" aria-label="Profile photo">
+              <section class="customhouse-profile-editor-photo" aria-label="{{ 'creator_dashboard_extended.profile_editor_profile_photo_44bf32' | t | escape }}">
                 <div class="customhouse-profile-editor-avatar" data-profile-modal-avatar>
                   <span data-profile-modal-avatar-initials>CK</span>
-                  <img data-profile-modal-avatar-image alt="Creator profile picture" width="88" height="88" hidden>
+                  <img data-profile-modal-avatar-image alt="{{ 'creator_dashboard_extended.profile_editor_creator_profile_picture_29189e' | t | escape }}" width="88" height="88" hidden>
                 </div>
                 <div>
-                  <strong>Profile photo</strong>
-                  <p>JPG, PNG or WebP. Use a clear square image for best results.</p>
-                  <button type="button" class="customhouse-profile-photo-remove" data-profile-modal-remove-photo>Remove photo</button>
+                  <strong>{{ 'creator_dashboard_extended.profile_editor_profile_photo_44bf32' | t }}</strong>
+                  <p>{{ 'creator_dashboard_extended.profile_editor_jpg_png_or_webp_use_a_clear_square_0a135f' | t }}</p>
+                  <button type="button" class="customhouse-profile-photo-remove" data-profile-modal-remove-photo>{{ 'creator_dashboard_extended.account_remove_photo_d2fd57' | t }}</button>
                 </div>
               </section>
               <div class="customhouse-native-profile-grid">
                 <label>
-                  <span>Creator publikt namn *</span>
+                  <span>{{ 'creator_dashboard_extended.account_creator_c48ab2' | t }} publikt namn *</span>
                   <input name="displayName" data-profile-field="displayName" type="text" maxlength="80" autocomplete="name">
                 </label>
                 <label>
-                  <span>Legal Name</span>
+                  <span>{{ 'creator_dashboard_extended.account_legal_name_3ffdc9' | t }}</span>
                   <input name="legalName" data-profile-field="legalName" type="text" maxlength="120" autocomplete="name">
                 </label>
                 <label>
-                  <span>Email</span>
+                  <span>{{ 'creator_dashboard_extended.account_email_d0fd46' | t }}</span>
                   <input name="email" data-profile-field="email" type="email" readonly>
                 </label>
                 <label>
-                  <span>City</span>
+                  <span>{{ 'creator_dashboard_extended.account_city_5cdee3' | t }}</span>
                   <input name="city" data-profile-field="city" type="text" maxlength="100" autocomplete="address-level2">
                 </label>
                 <label>
-                  <span>Country *</span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_country_d48d0a' | t }}</span>
                   <input name="country" data-profile-field="country" type="text" maxlength="80" autocomplete="country-name">
                 </label>
                 <label>
-                  <span>Portfolio URL</span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_portfolio_url_49dbde' | t }}</span>
                   <input name="portfolioUrl" data-profile-field="portfolioUrl" type="url" inputmode="url" autocomplete="url">
                 </label>
                 <label>
-                  <span>Primary Platform</span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_primary_platform_c530e9' | t }}</span>
                   <select name="primaryPlatform" data-profile-field="primaryPlatform">
                     <option value="">None</option>
                     <option>Instagram</option>
@@ -887,68 +887,68 @@
                     <option>YouTube</option>
                     <option>Facebook</option>
                     <option>Website</option>
-                    <option>Other</option>
+                    <option>{{ 'creator_dashboard_extended.profile_editor_other_dc43f7' | t }}</option>
                   </select>
                 </label>
                 <label>
-                  <span>Primary Profile URL</span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_primary_profile_url_c9081b' | t }}</span>
                   <input name="primaryProfileUrl" data-profile-field="primaryProfileUrl" type="url" inputmode="url" autocomplete="url">
                 </label>
                 <label class="customhouse-native-profile-wide">
-                  <span>Additional Social/Profile URLs</span>
-                  <textarea name="socialLinks" data-profile-field="socialLinks" rows="3" placeholder="One HTTPS URL per line"></textarea>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_additional_social_profile_urls_700e98' | t }}</span>
+                  <textarea name="socialLinks" data-profile-field="socialLinks" rows="3" placeholder="{{ 'creator_dashboard_extended.profile_editor_one_https_url_per_line_c48706' | t | escape }}"></textarea>
                 </label>
                 <label class="customhouse-native-profile-wide">
-                  <span>Short Creator Bio <small>(optional)</small></span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_short_creator_bio_90245a' | t }} <small>(optional)</small></span>
                   <textarea name="bio" data-profile-field="bio" maxlength="1000" rows="5"></textarea>
                 </label>
                 <label class="customhouse-native-profile-check customhouse-native-profile-wide">
                   <input name="termsAccepted" data-profile-field="termsAccepted" type="checkbox">
-                  <span>I agree to the Creator Terms.</span>
+                  <span>{{ 'creator_dashboard_extended.profile_editor_i_agree_to_the_creator_terms_e7cd42' | t }}</span>
                 </label>
               </div>
               <div class="customhouse-profile-editor-note">
                 <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">verified_user</span>
-                <p>Your information is visible on your creator profile and collection. Make sure all information is accurate and up to date.</p>
+                <p>{{ 'creator_dashboard_extended.profile_editor_your_information_is_visible_on_your_creator_profile_73b12a' | t }}</p>
               </div>
               <footer>
-                <button type="button" class="customhouse-secondary-button" data-dashboard-profile-modal-close>Cancel</button>
-                <button type="submit">Update account</button>
+                <button type="button" class="customhouse-secondary-button" data-dashboard-profile-modal-close>{{ 'creator_dashboard_extended.design_actions_cancel_2493f8' | t }}</button>
+                <button type="submit">{{ 'creator_dashboard_extended.account_update_account_2a4f48' | t }}</button>
               </footer>
             </div>
             <aside class="customhouse-profile-editor-sidebar">
               <section class="customhouse-profile-editor-card customhouse-profile-editor-progress">
                 <div>
-                  <strong>Profile completeness</strong>
+                  <strong>{{ 'creator_dashboard_extended.profile_editor_profile_completeness_080f19' | t }}</strong>
                   <span data-profile-modal-progress-label>85%</span>
                 </div>
                 <meter min="0" max="100" value="85" data-profile-modal-progress>85%</meter>
-                <p>Great job! Add portfolio and categories to complete your profile.</p>
+                <p>{{ 'creator_dashboard_extended.profile_editor_great_job_add_portfolio_and_categories_to_complete_aa39a4' | t }}</p>
               </section>
               <section class="customhouse-profile-editor-card customhouse-profile-editor-preview">
                 <div>
                   <span class="customhouse-profile-editor-avatar customhouse-profile-editor-avatar--small" data-profile-modal-sidebar-avatar>
                     <span data-profile-modal-sidebar-initials>CK</span>
-                    <img data-profile-modal-sidebar-image alt="Creator profile picture" width="54" height="54" hidden>
+                    <img data-profile-modal-sidebar-image alt="{{ 'creator_dashboard_extended.profile_editor_creator_profile_picture_29189e' | t | escape }}" width="54" height="54" hidden>
                   </span>
                   <div>
-                    <strong data-profile-modal-summary-name>Creator</strong>
-                    <p data-profile-modal-summary-collection>Creator collection</p>
+                    <strong data-profile-modal-summary-name>{{ 'creator_dashboard_extended.account_creator_c48ab2' | t }}</strong>
+                    <p data-profile-modal-summary-collection>{{ 'creator_dashboard_extended.account_creator_collection_8de655' | t }}</p>
                   </div>
                   <em>Approved</em>
                 </div>
                 <a data-dashboard-modal-collection-link href="/apps/customhouse/creators" target="_blank" rel="noreferrer">
                   <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">open_in_new</span>
-                  View my collection
+                  {{ 'creator_dashboard_extended.profile_editor_view_my_collection_855a00' | t }}
                 </a>
               </section>
               <section class="customhouse-profile-editor-card customhouse-profile-editor-tips">
-                <h4>Profile tips</h4>
+                <h4>{{ 'creator_dashboard_extended.profile_editor_profile_tips_155d25' | t }}</h4>
                 <ul>
-                  <li>Add a clear profile photo</li>
-                  <li>Write a short and engaging bio</li>
-                  <li>Share your portfolio or social link</li>
-                  <li>Keep your information up to date</li>
+                  <li>{{ 'creator_dashboard_extended.profile_editor_add_a_clear_profile_photo_07b3d8' | t }}</li>
+                  <li>{{ 'creator_dashboard_extended.profile_editor_write_a_short_and_engaging_bio_5bec62' | t }}</li>
+                  <li>{{ 'creator_dashboard_extended.profile_editor_share_your_portfolio_or_social_link_9af8a1' | t }}</li>
+                  <li>{{ 'creator_dashboard_extended.profile_editor_keep_your_information_up_to_date_4fd0e7' | t }}</li>
                 </ul>
               </section>
             </aside>
@@ -963,11 +963,11 @@
     <section class="ch-creator-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="customhouse-review-modal-title" aria-describedby="customhouse-review-modal-description">
       <header>
         <div>
-          <span>Creator Design</span>
-          <h3 id="customhouse-review-modal-title">Design saved</h3>
-          <p id="customhouse-review-modal-description">Review your design before submitting it for approval.</p>
+          <span>{{ 'creator_dashboard_extended.design_review_creator_design_3a4932' | t }}</span>
+          <h3 id="customhouse-review-modal-title">{{ 'creator_dashboard_extended.design_review_design_saved_57751b' | t }}</h3>
+          <p id="customhouse-review-modal-description">{{ 'creator_dashboard_extended.design_review_review_your_design_before_submitting_it_for_approval_441b09' | t }}</p>
         </div>
-        <button type="button" data-dashboard-review-close aria-label="Close review modal">
+        <button type="button" data-dashboard-review-close aria-label="{{ 'creator_dashboard_extended.design_review_close_review_modal_6afdc0' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
@@ -976,22 +976,22 @@
       <section class="ch-creator-content-editor" data-dashboard-creator-content-editor>
         <div class="ch-creator-content-editor__heading">
           <div>
-            <strong>Creator Content</strong>
-            <p>This product will appear on the Creator Content page after it is approved and published. Turn this off if you do not want it shown there.</p>
+            <strong>{{ 'creator_dashboard_extended.design_review_creator_content_c40b84' | t }}</strong>
+            <p>{{ 'creator_dashboard_extended.design_review_this_product_will_appear_on_the_creator_content_81f76c' | t }}</p>
           </div>
           <label class="ch-creator-content-editor__toggle">
             <input type="checkbox" data-dashboard-creator-content-opt-in checked>
-            <span>Show this product in Creator Content</span>
+            <span>{{ 'creator_dashboard_extended.design_review_show_this_product_in_creator_content_8919b6' | t }}</span>
           </label>
         </div>
         <div data-dashboard-creator-content-tags-panel>
-          <label class="ch-creator-content-editor__tag-label" for="customhouse-creator-content-tag">Tags</label>
-          <p>Add up to 5 tags that describe your design.</p>
+          <label class="ch-creator-content-editor__tag-label" for="customhouse-creator-content-tag">{{ 'creator_dashboard_extended.design_details_tags_cf6d77' | t }}</label>
+          <p>{{ 'creator_dashboard_extended.design_review_add_up_to_5_tags_that_describe_your_e52e40' | t }}</p>
           <div class="ch-creator-content-editor__tags" data-dashboard-creator-content-tags></div>
           <div class="ch-creator-content-editor__add">
-            <input id="customhouse-creator-content-tag" type="text" maxlength="30" list="customhouse-creator-content-tag-suggestions" autocomplete="off" placeholder="Add a tag" data-dashboard-creator-content-tag-input>
+            <input id="customhouse-creator-content-tag" type="text" maxlength="30" list="customhouse-creator-content-tag-suggestions" autocomplete="off" placeholder="{{ 'creator_dashboard_extended.design_details_add_a_tag_092928' | t | escape }}" data-dashboard-creator-content-tag-input>
             <datalist id="customhouse-creator-content-tag-suggestions" data-dashboard-creator-content-tag-suggestions></datalist>
-            <button type="button" data-dashboard-creator-content-tag-add>Add tag</button>
+            <button type="button" data-dashboard-creator-content-tag-add>{{ 'creator_dashboard_extended.design_details_add_tag_c25edf' | t }}</button>
           </div>
           <div class="ch-creator-content-editor__meta">
             <span data-dashboard-creator-content-tag-count>0 / 5 tags</span>
@@ -1000,14 +1000,14 @@
         </div>
       </section>
       <dl class="ch-creator-modal__summary">
-        <div data-summary-icon="sell"><dt>Product</dt><dd data-dashboard-review-product>Creator product</dd></div>
-        <div data-summary-icon="layers"><dt>Status</dt><dd><span class="customhouse-status-badge customhouse-status-badge--draft" data-dashboard-review-status>Draft</span></dd></div>
-        <div data-summary-icon="schedule"><dt>Last saved</dt><dd data-dashboard-review-saved>Just now</dd></div>
+        <div data-summary-icon="sell"><dt>{{ 'creator_dashboard_extended.design_review_product_ede978' | t }}</dt><dd data-dashboard-review-product>{{ 'creator_dashboard_extended.design_review_creator_product_e9b688' | t }}</dd></div>
+        <div data-summary-icon="layers"><dt>{{ 'creator_dashboard_extended.dashboard_overview_status_482654' | t }}</dt><dd><span class="customhouse-status-badge customhouse-status-badge--draft" data-dashboard-review-status>Draft</span></dd></div>
+        <div data-summary-icon="schedule"><dt>{{ 'creator_dashboard_extended.design_review_last_saved_758ae8' | t }}</dt><dd data-dashboard-review-saved>{{ 'creator_dashboard_extended.design_review_just_now_647dcc' | t }}</dd></div>
       </dl>
       <footer>
-        <button type="button" class="customhouse-secondary-button" data-dashboard-review-edit>Continue Editing</button>
-        <button type="button" class="customhouse-secondary-button" data-dashboard-review-draft>Keep as Draft</button>
-        <button type="button" class="customhouse-action" data-dashboard-review-submit>Submit Design</button>
+        <button type="button" class="customhouse-secondary-button" data-dashboard-review-edit>{{ 'creator_dashboard_extended.design_review_continue_editing_1ca4ba' | t }}</button>
+        <button type="button" class="customhouse-secondary-button" data-dashboard-review-draft>{{ 'creator_dashboard_extended.design_review_keep_as_draft_732a0e' | t }}</button>
+        <button type="button" class="customhouse-action" data-dashboard-review-submit>{{ 'creator_dashboard_extended.design_review_submit_design_b29929' | t }}</button>
       </footer>
     </section>
   </div>
@@ -1017,34 +1017,34 @@
     <section class="ch-creator-modal__dialog ch-creator-modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="customhouse-details-modal-title" aria-describedby="customhouse-details-modal-description">
       <header>
         <div>
-          <span>Edit Design Details</span>
-          <h3 id="customhouse-details-modal-title">Edit design details</h3>
-          <p id="customhouse-details-modal-description">Update how your design appears in your collection.</p>
+          <span>{{ 'creator_dashboard_extended.design_details_edit_design_details_ac678a' | t }}</span>
+          <h3 id="customhouse-details-modal-title">{{ 'creator_dashboard_extended.design_details_edit_design_details_b6d006' | t }}</h3>
+          <p id="customhouse-details-modal-description">{{ 'creator_dashboard_extended.design_details_update_how_your_design_appears_in_your_collection_58a12c' | t }}</p>
         </div>
-        <button type="button" data-dashboard-details-close aria-label="Close design details">
+        <button type="button" data-dashboard-details-close aria-label="{{ 'creator_dashboard_extended.design_details_close_design_details_fd7db6' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
       <form class="ch-design-edit-modal__form" data-dashboard-details-form>
-        <p class="ch-design-edit-modal__notice" data-dashboard-details-lock hidden>Details are locked while this design is under review.</p>
+        <p class="ch-design-edit-modal__notice" data-dashboard-details-lock hidden>{{ 'creator_dashboard_extended.design_details_details_are_locked_while_this_design_is_under_cc361e' | t }}</p>
         <label>
-          <span>Design title</span>
+          <span>{{ 'creator_dashboard_extended.design_details_design_title_8264f3' | t }}</span>
           <input data-dashboard-details-title type="text" maxlength="120" autocomplete="off">
           <small data-dashboard-details-title-error></small>
         </label>
         <label>
-          <span>Description</span>
+          <span>{{ 'creator_dashboard_extended.account_description_fc2113' | t }}</span>
           <textarea data-dashboard-details-description maxlength="1000" rows="5"></textarea>
           <small><span data-dashboard-details-count>0</span> / 1000</small>
         </label>
         <section class="ch-creator-content-editor ch-design-edit-modal__tags-editor" data-dashboard-details-tags-editor>
-          <label class="ch-creator-content-editor__tag-label" for="customhouse-details-tag">Tags</label>
-          <p>Add up to 5 tags that help customers discover this design.</p>
+          <label class="ch-creator-content-editor__tag-label" for="customhouse-details-tag">{{ 'creator_dashboard_extended.design_details_tags_cf6d77' | t }}</label>
+          <p>{{ 'creator_dashboard_extended.design_details_add_up_to_5_tags_that_help_customers_b9d107' | t }}</p>
           <div class="ch-creator-content-editor__tags" data-dashboard-details-tags></div>
           <div class="ch-creator-content-editor__add">
-            <input id="customhouse-details-tag" type="text" maxlength="30" list="customhouse-details-tag-suggestions" autocomplete="off" placeholder="Add a tag" data-dashboard-details-tag-input>
+            <input id="customhouse-details-tag" type="text" maxlength="30" list="customhouse-details-tag-suggestions" autocomplete="off" placeholder="{{ 'creator_dashboard_extended.design_details_add_a_tag_092928' | t | escape }}" data-dashboard-details-tag-input>
             <datalist id="customhouse-details-tag-suggestions" data-dashboard-creator-content-tag-suggestions></datalist>
-            <button type="button" data-dashboard-details-tag-add>Add tag</button>
+            <button type="button" data-dashboard-details-tag-add>{{ 'creator_dashboard_extended.design_details_add_tag_c25edf' | t }}</button>
           </div>
           <div class="ch-creator-content-editor__meta">
             <span data-dashboard-details-tag-count>0 / 5 tags</span>
@@ -1053,25 +1053,25 @@
         </section>
         <dl class="ch-creator-modal__summary">
           <div data-summary-icon="deployed_code">
-            <dt>Base product</dt>
-            <dd data-dashboard-details-base>Base product</dd>
+            <dt>{{ 'creator_dashboard_extended.base_products_and_submission_base_product_ba0721' | t }}</dt>
+            <dd data-dashboard-details-base>{{ 'creator_dashboard_extended.base_products_and_submission_base_product_ba0721' | t }}</dd>
           </div>
           <div data-summary-icon="circle">
-            <dt>Status</dt>
+            <dt>{{ 'creator_dashboard_extended.dashboard_overview_status_482654' | t }}</dt>
             <dd data-dashboard-details-status>Draft</dd>
           </div>
         </dl>
         <p class="ch-design-edit-modal__error" data-dashboard-details-error role="alert" hidden></p>
         <div class="ch-design-edit-modal__discard" data-dashboard-details-discard hidden>
-          <p>Discard unsaved changes?</p>
+          <p>{{ 'creator_dashboard_extended.design_details_discard_unsaved_changes_d09392' | t }}</p>
           <div>
-            <button type="button" class="customhouse-secondary-button" data-dashboard-details-keep-editing>Keep Editing</button>
-            <button type="button" data-dashboard-details-discard-confirm>Discard</button>
+            <button type="button" class="customhouse-secondary-button" data-dashboard-details-keep-editing>{{ 'creator_dashboard_extended.design_details_keep_editing_a3ede5' | t }}</button>
+            <button type="button" data-dashboard-details-discard-confirm>{{ 'creator_dashboard_extended.design_details_discard_f727e2' | t }}</button>
           </div>
         </div>
         <footer>
-          <button type="button" class="customhouse-secondary-button" data-dashboard-details-close>Cancel</button>
-          <button type="submit" data-dashboard-details-save disabled>Save Changes</button>
+          <button type="button" class="customhouse-secondary-button" data-dashboard-details-close>{{ 'creator_dashboard_extended.design_actions_cancel_2493f8' | t }}</button>
+          <button type="submit" data-dashboard-details-save disabled>{{ 'creator_dashboard_extended.design_details_save_changes_9aff1d' | t }}</button>
         </footer>
       </form>
     </section>
@@ -1082,20 +1082,20 @@
     <section class="ch-creator-modal__dialog ch-creator-modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="customhouse-submit-feedback-title" aria-describedby="customhouse-submit-feedback-description">
       <header>
         <div>
-          <span data-dashboard-submit-feedback-eyebrow>Design Submission</span>
-          <h3 id="customhouse-submit-feedback-title" data-dashboard-submit-feedback-title>Design submitted for review</h3>
-          <p id="customhouse-submit-feedback-description" data-dashboard-submit-feedback-description>Your design is now in My Products with a pending review status.</p>
+          <span data-dashboard-submit-feedback-eyebrow>{{ 'creator_dashboard_extended.submission_feedback_design_submission_c0280e' | t }}</span>
+          <h3 id="customhouse-submit-feedback-title" data-dashboard-submit-feedback-title>{{ 'creator_dashboard_extended.base_products_and_submission_design_submitted_for_review_5fb815' | t }}</h3>
+          <p id="customhouse-submit-feedback-description" data-dashboard-submit-feedback-description>{{ 'creator_dashboard_extended.base_products_and_submission_your_design_is_now_in_my_products_with_364539' | t }}</p>
         </div>
-        <button type="button" data-dashboard-submit-feedback-close aria-label="Close submission message">
+        <button type="button" data-dashboard-submit-feedback-close aria-label="{{ 'creator_dashboard_extended.submission_feedback_close_submission_message_eeac00' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
       <div class="ch-submit-feedback-modal__body">
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true" data-dashboard-submit-feedback-icon>check_circle</span>
-        <p>We will show the latest status in your product list.</p>
+        <p>{{ 'creator_dashboard_extended.submission_feedback_we_will_show_the_latest_status_in_your_a7e770' | t }}</p>
       </div>
       <footer>
-        <button type="button" class="customhouse-action" data-dashboard-submit-feedback-primary>View My Products</button>
+        <button type="button" class="customhouse-action" data-dashboard-submit-feedback-primary>{{ 'creator_dashboard_extended.base_products_and_submission_view_my_products_bdbdc9' | t }}</button>
       </footer>
     </section>
   </div>
@@ -1105,36 +1105,500 @@
     <section class="ch-creator-modal__dialog ch-creator-modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="customhouse-action-modal-title" aria-describedby="customhouse-action-modal-description">
       <header>
         <div>
-          <span data-dashboard-action-eyebrow>Design Action</span>
-          <h3 id="customhouse-action-modal-title" data-dashboard-action-title>Delete design?</h3>
-          <p id="customhouse-action-modal-description" data-dashboard-action-description>This action cannot be undone.</p>
+          <span data-dashboard-action-eyebrow>{{ 'creator_dashboard_extended.design_actions_design_action_464aad' | t }}</span>
+          <h3 id="customhouse-action-modal-title" data-dashboard-action-title>{{ 'creator_dashboard_extended.design_actions_delete_design_83b58b' | t }}</h3>
+          <p id="customhouse-action-modal-description" data-dashboard-action-description>{{ 'creator_dashboard_extended.design_actions_this_action_cannot_be_undone_680bcd' | t }}</p>
         </div>
-        <button type="button" data-dashboard-action-close aria-label="Close confirmation">
+        <button type="button" data-dashboard-action-close aria-label="{{ 'creator_dashboard_extended.design_actions_close_confirmation_ba880d' | t | escape }}">
           <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">close</span>
         </button>
       </header>
       <div class="ch-design-withdraw-notice" data-dashboard-withdraw-notice hidden>
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">priority_high</span>
         <div>
-          <strong>Pending review will be canceled</strong>
-          <p>The design will be moved back to Draft, and you can edit it anytime.</p>
+          <strong>{{ 'creator_dashboard_extended.design_actions_pending_review_will_be_canceled_b7550c' | t }}</strong>
+          <p>{{ 'creator_dashboard_extended.design_actions_the_design_will_be_moved_back_to_draft_f6a1eb' | t }}</p>
         </div>
       </div>
       <div class="ch-design-delete-notice" data-dashboard-delete-notice hidden>
         <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">delete_forever</span>
         <div>
-          <strong>Design will be permanently deleted</strong>
-          <p>This action cannot be undone, and the design cannot be recovered.</p>
+          <strong>{{ 'creator_dashboard_extended.design_actions_design_will_be_permanently_deleted_8501c3' | t }}</strong>
+          <p>{{ 'creator_dashboard_extended.design_actions_this_action_cannot_be_undone_and_the_design_c86e40' | t }}</p>
         </div>
       </div>
       <p class="ch-design-edit-modal__error" data-dashboard-action-error role="alert" hidden></p>
       <footer>
-        <button type="button" class="customhouse-secondary-button" data-dashboard-action-close data-dashboard-action-cancel>Cancel</button>
-        <button type="button" class="ch-design-delete-modal__confirm" data-dashboard-action-confirm>Delete Design</button>
+        <button type="button" class="customhouse-secondary-button" data-dashboard-action-close data-dashboard-action-cancel>{{ 'creator_dashboard_extended.design_actions_cancel_2493f8' | t }}</button>
+        <button type="button" class="ch-design-delete-modal__confirm" data-dashboard-action-confirm>{{ 'creator_dashboard_extended.design_actions_delete_design_6420fd' | t }}</button>
       </footer>
     </section>
   </div>
 </section>
+<!-- customhouse-dashboard-translations:start -->
+<script type="application/json" data-dashboard-translations>
+{
+  "creator_dashboard_extended.account_accepted_ba330e": {{ 'creator_dashboard_extended.account_accepted_ba330e' | t | json }},
+  "creator_dashboard_extended.account_account_5bd500": {{ 'creator_dashboard_extended.account_account_5bd500' | t | json }},
+  "creator_dashboard_extended.account_account_actions_54b451": {{ 'creator_dashboard_extended.account_account_actions_54b451' | t | json }},
+  "creator_dashboard_extended.account_approved_creator_30d25f": {{ 'creator_dashboard_extended.account_approved_creator_30d25f' | t | json }},
+  "creator_dashboard_extended.account_change_photo_eadcc5": {{ 'creator_dashboard_extended.account_change_photo_eadcc5' | t | json }},
+  "creator_dashboard_extended.account_city_5cdee3": {{ 'creator_dashboard_extended.account_city_5cdee3' | t | json }},
+  "creator_dashboard_extended.account_collection_banner_63d2f2": {{ 'creator_dashboard_extended.account_collection_banner_63d2f2' | t | json }},
+  "creator_dashboard_extended.account_collection_banner_preview_4bfe93": {{ 'creator_dashboard_extended.account_collection_banner_preview_4bfe93' | t | json }},
+  "creator_dashboard_extended.account_country_0e209b": {{ 'creator_dashboard_extended.account_country_0e209b' | t | json }},
+  "creator_dashboard_extended.account_creator_account_could_not_be_deactivated_df061e": {{ 'creator_dashboard_extended.account_creator_account_could_not_be_deactivated_df061e' | t | json }},
+  "creator_dashboard_extended.account_creator_account_danger_zone_2537c6": {{ 'creator_dashboard_extended.account_creator_account_danger_zone_2537c6' | t | json }},
+  "creator_dashboard_extended.account_creator_c48ab2": {{ 'creator_dashboard_extended.account_creator_c48ab2' | t | json }},
+  "creator_dashboard_extended.account_creator_collection_8de655": {{ 'creator_dashboard_extended.account_creator_collection_8de655' | t | json }},
+  "creator_dashboard_extended.account_deactivate_creator_profile_ed08c8": {{ 'creator_dashboard_extended.account_deactivate_creator_profile_ed08c8' | t | json }},
+  "creator_dashboard_extended.account_deactivate_profile_04ee41": {{ 'creator_dashboard_extended.account_deactivate_profile_04ee41' | t | json }},
+  "creator_dashboard_extended.account_description_fc2113": {{ 'creator_dashboard_extended.account_description_fc2113' | t | json }},
+  "creator_dashboard_extended.account_edit_creator_profile_9ee4f2": {{ 'creator_dashboard_extended.account_edit_creator_profile_9ee4f2' | t | json }},
+  "creator_dashboard_extended.account_edit_profile_125226": {{ 'creator_dashboard_extended.account_edit_profile_125226' | t | json }},
+  "creator_dashboard_extended.account_email_d0fd46": {{ 'creator_dashboard_extended.account_email_d0fd46' | t | json }},
+  "creator_dashboard_extended.account_explore_your_creator_collection_104e72": {{ 'creator_dashboard_extended.account_explore_your_creator_collection_104e72' | t | json }},
+  "creator_dashboard_extended.account_hide_your_public_creator_presence_and_pause_creator_bb02ea": {{ 'creator_dashboard_extended.account_hide_your_public_creator_presence_and_pause_creator_bb02ea' | t | json }},
+  "creator_dashboard_extended.account_learn_more_about_your_profile_0aaf51": {{ 'creator_dashboard_extended.account_learn_more_about_your_profile_0aaf51' | t | json }},
+  "creator_dashboard_extended.account_legal_name_3ffdc9": {{ 'creator_dashboard_extended.account_legal_name_3ffdc9' | t | json }},
+  "creator_dashboard_extended.account_manage_your_profile_and_collection_e5429e": {{ 'creator_dashboard_extended.account_manage_your_profile_and_collection_e5429e' | t | json }},
+  "creator_dashboard_extended.account_needs_changes_9a95fc": {{ 'creator_dashboard_extended.account_needs_changes_9a95fc' | t | json }},
+  "creator_dashboard_extended.account_not_accepted_e745ef": {{ 'creator_dashboard_extended.account_not_accepted_e745ef' | t | json }},
+  "creator_dashboard_extended.account_not_provided_0f9d44": {{ 'creator_dashboard_extended.account_not_provided_0f9d44' | t | json }},
+  "creator_dashboard_extended.account_pending_review_887099": {{ 'creator_dashboard_extended.account_pending_review_887099' | t | json }},
+  "creator_dashboard_extended.account_profile_details_could_not_be_updated_please_check_aa474d": {{ 'creator_dashboard_extended.account_profile_details_could_not_be_updated_please_check_aa474d' | t | json }},
+  "creator_dashboard_extended.account_profile_details_updated_77a507": {{ 'creator_dashboard_extended.account_profile_details_updated_77a507' | t | json }},
+  "creator_dashboard_extended.account_remove_photo_d2fd57": {{ 'creator_dashboard_extended.account_remove_photo_d2fd57' | t | json }},
+  "creator_dashboard_extended.account_sensitive_account_action_3c2c17": {{ 'creator_dashboard_extended.account_sensitive_account_action_3c2c17' | t | json }},
+  "creator_dashboard_extended.account_toggle_account_actions_267668": {{ 'creator_dashboard_extended.account_toggle_account_actions_267668' | t | json }},
+  "creator_dashboard_extended.account_toggle_account_details_fa942b": {{ 'creator_dashboard_extended.account_toggle_account_details_fa942b' | t | json }},
+  "creator_dashboard_extended.account_update_account_2a4f48": {{ 'creator_dashboard_extended.account_update_account_2a4f48' | t | json }},
+  "creator_dashboard_extended.account_update_your_account_details_0da434": {{ 'creator_dashboard_extended.account_update_your_account_details_0da434' | t | json }},
+  "creator_dashboard_extended.account_updating_140a14": {{ 'creator_dashboard_extended.account_updating_140a14' | t | json }},
+  "creator_dashboard_extended.account_upload_banner_7befee": {{ 'creator_dashboard_extended.account_upload_banner_7befee' | t | json }},
+  "creator_dashboard_extended.account_upload_or_change_profile_picture_b2d0ae": {{ 'creator_dashboard_extended.account_upload_or_change_profile_picture_b2d0ae' | t | json }},
+  "creator_dashboard_extended.account_upload_selected_photo_38e487": {{ 'creator_dashboard_extended.account_upload_selected_photo_38e487' | t | json }},
+  "creator_dashboard_extended.account_use_the_standard_initials_placeholder_b1649b": {{ 'creator_dashboard_extended.account_use_the_standard_initials_placeholder_b1649b' | t | json }},
+  "creator_dashboard_extended.account_value_designs_e9f3ff": {{ 'creator_dashboard_extended.account_value_designs_e9f3ff' | t | json }},
+  "creator_dashboard_extended.account_value_profile_picture_d71564": {{ 'creator_dashboard_extended.account_value_profile_picture_d71564' | t | json }},
+  "creator_dashboard_extended.account_view_collection_f8dc14": {{ 'creator_dashboard_extended.account_view_collection_f8dc14' | t | json }},
+  "creator_dashboard_extended.account_we_make_sure_all_information_is_accurate_and_1498e5": {{ 'creator_dashboard_extended.account_we_make_sure_all_information_is_accurate_and_1498e5' | t | json }},
+  "creator_dashboard_extended.account_your_information_is_visible_on_your_creator_profile_ff036e": {{ 'creator_dashboard_extended.account_your_information_is_visible_on_your_creator_profile_ff036e' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_base_product_ba0721": {{ 'creator_dashboard_extended.base_products_and_submission_base_product_ba0721' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_choose_one_method_2b42bc": {{ 'creator_dashboard_extended.base_products_and_submission_choose_one_method_2b42bc' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_creator_product_could_not_be_submitted_4d9746": {{ 'creator_dashboard_extended.base_products_and_submission_creator_product_could_not_be_submitted_4d9746' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_design_submitted_for_review_5fb815": {{ 'creator_dashboard_extended.base_products_and_submission_design_submitted_for_review_5fb815' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_no_eligible_base_products_are_configured_yet_75c864": {{ 'creator_dashboard_extended.base_products_and_submission_no_eligible_base_products_are_configured_yet_75c864' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_no_printing_methods_are_currently_available_for_this_04e61f": {{ 'creator_dashboard_extended.base_products_and_submission_no_printing_methods_are_currently_available_for_this_04e61f' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_please_check_your_design_details_and_try_again_68cf58": {{ 'creator_dashboard_extended.base_products_and_submission_please_check_your_design_details_and_try_again_68cf58' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_please_select_a_printing_method_before_you_start_456ea7": {{ 'creator_dashboard_extended.base_products_and_submission_please_select_a_printing_method_before_you_start_456ea7' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_printing_method_fa601d": {{ 'creator_dashboard_extended.base_products_and_submission_printing_method_fa601d' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_product_image_127aef": {{ 'creator_dashboard_extended.base_products_and_submission_product_image_127aef' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_start_design_d1dfc8": {{ 'creator_dashboard_extended.base_products_and_submission_start_design_d1dfc8' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_submission_could_not_be_completed_b54195": {{ 'creator_dashboard_extended.base_products_and_submission_submission_could_not_be_completed_b54195' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_submitted_for_review_5a61d4": {{ 'creator_dashboard_extended.base_products_and_submission_submitted_for_review_5a61d4' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_try_again_4cb3c9": {{ 'creator_dashboard_extended.base_products_and_submission_try_again_4cb3c9' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_view_my_products_bdbdc9": {{ 'creator_dashboard_extended.base_products_and_submission_view_my_products_bdbdc9' | t | json }},
+  "creator_dashboard_extended.base_products_and_submission_your_design_is_now_in_my_products_with_364539": {{ 'creator_dashboard_extended.base_products_and_submission_your_design_is_now_in_my_products_with_364539' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_action_42f217": {{ 'creator_dashboard_extended.dashboard_overview_action_42f217' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_all_time_c35bbf": {{ 'creator_dashboard_extended.dashboard_overview_all_time_c35bbf' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_commission_earnings_2d412c": {{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_2d412c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_commission_earnings_by_date_79ac8a": {{ 'creator_dashboard_extended.dashboard_overview_commission_earnings_by_date_79ac8a' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_copy_link_34bb1c": {{ 'creator_dashboard_extended.dashboard_overview_copy_link_34bb1c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_earnings_overview_fa334b": {{ 'creator_dashboard_extended.dashboard_overview_earnings_overview_fa334b' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0": {{ 'creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_live_3ff959": {{ 'creator_dashboard_extended.dashboard_overview_live_3ff959' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_not_configured_a0e419": {{ 'creator_dashboard_extended.dashboard_overview_not_configured_a0e419' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_paid_creator_product_sales_after_line_discounts_and_958891": {{ 'creator_dashboard_extended.dashboard_overview_paid_creator_product_sales_after_line_discounts_and_958891' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_product_design_57bf7c": {{ 'creator_dashboard_extended.dashboard_overview_product_design_57bf7c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_published_products_69177f": {{ 'creator_dashboard_extended.dashboard_overview_published_products_69177f' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_recent_activity_34f0c1": {{ 'creator_dashboard_extended.dashboard_overview_recent_activity_34f0c1' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_recent_activity_43c931": {{ 'creator_dashboard_extended.dashboard_overview_recent_activity_43c931' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_referral_code_1c6bcb": {{ 'creator_dashboard_extended.dashboard_overview_referral_code_1c6bcb' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c": {{ 'creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_status_482654": {{ 'creator_dashboard_extended.dashboard_overview_status_482654' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_this_is_the_number_of_approved_creator_products_f2ba2c": {{ 'creator_dashboard_extended.dashboard_overview_this_is_the_number_of_approved_creator_products_f2ba2c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_this_month_ae3be3": {{ 'creator_dashboard_extended.dashboard_overview_this_month_ae3be3' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_total_earnings_aa74e2": {{ 'creator_dashboard_extended.dashboard_overview_total_earnings_aa74e2' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_total_orders_d82212": {{ 'creator_dashboard_extended.dashboard_overview_total_orders_d82212' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_total_sales_02dc42": {{ 'creator_dashboard_extended.dashboard_overview_total_sales_02dc42' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_unique_paid_orders_containing_creator_attributed_products_a3e653": {{ 'creator_dashboard_extended.dashboard_overview_unique_paid_orders_containing_creator_attributed_products_a3e653' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_view_all_53d06c": {{ 'creator_dashboard_extended.dashboard_overview_view_all_53d06c' | t | json }},
+  "creator_dashboard_extended.dashboard_overview_vs_last_month_eb7df8": {{ 'creator_dashboard_extended.dashboard_overview_vs_last_month_eb7df8' | t | json }},
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_photo_could_not_be_removed_please_try_eb4166": {{ 'creator_dashboard_extended.dashboard_rendering_and_uploads_profile_photo_could_not_be_removed_please_try_eb4166' | t | json }},
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_could_not_be_uploaded_use_a_4d282a": {{ 'creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_could_not_be_uploaded_use_a_4d282a' | t | json }},
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_it_may_take_a_moment_942013": {{ 'creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_it_may_take_a_moment_942013' | t | json }},
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_successfully_7e721b": {{ 'creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_successfully_7e721b' | t | json }},
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_value_creator_dashboard_overview_fef17c": {{ 'creator_dashboard_extended.dashboard_rendering_and_uploads_value_creator_dashboard_overview_fef17c' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_base_products_request_failed_c04397": {{ 'creator_dashboard_extended.dashboard_states_and_errors_base_products_request_failed_c04397' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_removed_1b7eba": {{ 'creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_removed_1b7eba' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_saved_5e7027": {{ 'creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_saved_5e7027' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_content_settings_could_not_be_saved_eeb17b": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_content_settings_could_not_be_saved_eeb17b' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_identity_could_not_be_loaded_40165c": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_identity_could_not_be_loaded_40165c' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_loaded_3cd35e": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_loaded_3cd35e' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_submitted_2e247d": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_submitted_2e247d' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_draft_could_not_be_created_16f4d3": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_product_draft_could_not_be_created_16f4d3' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_is_missing_from_the_final_submission_7770c0": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_product_is_missing_from_the_final_submission_7770c0' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_submission_did_not_reach_pending_review_043e05": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_product_submission_did_not_reach_pending_review_043e05' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_products_request_failed_1cf28e": {{ 'creator_dashboard_extended.dashboard_states_and_errors_creator_products_request_failed_1cf28e' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_dashboard_request_failed_244e28": {{ 'creator_dashboard_extended.dashboard_states_and_errors_dashboard_request_failed_244e28' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_design_action_could_not_be_completed_81ebd7": {{ 'creator_dashboard_extended.dashboard_states_and_errors_design_action_could_not_be_completed_81ebd7' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_design_details_could_not_be_updated_b15464": {{ 'creator_dashboard_extended.dashboard_states_and_errors_design_details_could_not_be_updated_b15464' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_design_draft_could_not_be_saved_357ba6": {{ 'creator_dashboard_extended.dashboard_states_and_errors_design_draft_could_not_be_saved_357ba6' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_did_not_return_a_saved_project_for_f1468b": {{ 'creator_dashboard_extended.dashboard_states_and_errors_pitchprint_did_not_return_a_saved_project_for_f1468b' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_project_could_not_be_saved_9a2770": {{ 'creator_dashboard_extended.dashboard_states_and_errors_pitchprint_project_could_not_be_saved_9a2770' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_saved_a_different_creator_product_6a236c": {{ 'creator_dashboard_extended.dashboard_states_and_errors_pitchprint_saved_a_different_creator_product_6a236c' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_photo_removed_7b3031": {{ 'creator_dashboard_extended.dashboard_states_and_errors_profile_photo_removed_7b3031' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_update_failed_f75072": {{ 'creator_dashboard_extended.dashboard_states_and_errors_profile_update_failed_f75072' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_upload_failed_5c6ab7": {{ 'creator_dashboard_extended.dashboard_states_and_errors_profile_upload_failed_5c6ab7' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_removing_photo_8e5b8a": {{ 'creator_dashboard_extended.dashboard_states_and_errors_removing_photo_8e5b8a' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_secure_1c93cc": {{ 'creator_dashboard_extended.dashboard_states_and_errors_secure_1c93cc' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_the_latest_pitchprint_project_was_not_persisted_for_d78fb7": {{ 'creator_dashboard_extended.dashboard_states_and_errors_the_latest_pitchprint_project_was_not_persisted_for_d78fb7' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_unable_to_request_payout_653960": {{ 'creator_dashboard_extended.dashboard_states_and_errors_unable_to_request_payout_653960' | t | json }},
+  "creator_dashboard_extended.dashboard_states_and_errors_unable_to_save_payout_method_745deb": {{ 'creator_dashboard_extended.dashboard_states_and_errors_unable_to_save_payout_method_745deb' | t | json }},
+  "creator_dashboard_extended.design_actions_cancel_2493f8": {{ 'creator_dashboard_extended.design_actions_cancel_2493f8' | t | json }},
+  "creator_dashboard_extended.design_actions_close_confirmation_ba880d": {{ 'creator_dashboard_extended.design_actions_close_confirmation_ba880d' | t | json }},
+  "creator_dashboard_extended.design_actions_delete_design_6420fd": {{ 'creator_dashboard_extended.design_actions_delete_design_6420fd' | t | json }},
+  "creator_dashboard_extended.design_actions_delete_design_83b58b": {{ 'creator_dashboard_extended.design_actions_delete_design_83b58b' | t | json }},
+  "creator_dashboard_extended.design_actions_design_action_464aad": {{ 'creator_dashboard_extended.design_actions_design_action_464aad' | t | json }},
+  "creator_dashboard_extended.design_actions_design_will_be_permanently_deleted_8501c3": {{ 'creator_dashboard_extended.design_actions_design_will_be_permanently_deleted_8501c3' | t | json }},
+  "creator_dashboard_extended.design_actions_pending_review_will_be_canceled_b7550c": {{ 'creator_dashboard_extended.design_actions_pending_review_will_be_canceled_b7550c' | t | json }},
+  "creator_dashboard_extended.design_actions_the_design_will_be_moved_back_to_draft_f6a1eb": {{ 'creator_dashboard_extended.design_actions_the_design_will_be_moved_back_to_draft_f6a1eb' | t | json }},
+  "creator_dashboard_extended.design_actions_this_action_cannot_be_undone_680bcd": {{ 'creator_dashboard_extended.design_actions_this_action_cannot_be_undone_680bcd' | t | json }},
+  "creator_dashboard_extended.design_actions_this_action_cannot_be_undone_and_the_design_c86e40": {{ 'creator_dashboard_extended.design_actions_this_action_cannot_be_undone_and_the_design_c86e40' | t | json }},
+  "creator_dashboard_extended.design_details_add_a_tag_092928": {{ 'creator_dashboard_extended.design_details_add_a_tag_092928' | t | json }},
+  "creator_dashboard_extended.design_details_add_tag_c25edf": {{ 'creator_dashboard_extended.design_details_add_tag_c25edf' | t | json }},
+  "creator_dashboard_extended.design_details_add_up_to_5_tags_that_help_customers_b9d107": {{ 'creator_dashboard_extended.design_details_add_up_to_5_tags_that_help_customers_b9d107' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_action_could_not_be_completed_4d3c31": {{ 'creator_dashboard_extended.design_details_and_actions_action_could_not_be_completed_4d3c31' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_archive_design_e7f274": {{ 'creator_dashboard_extended.design_details_and_actions_archive_design_e7f274' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_archive_value_3bdda0": {{ 'creator_dashboard_extended.design_details_and_actions_archive_value_3bdda0' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_archiving_3ce711": {{ 'creator_dashboard_extended.design_details_and_actions_archiving_3ce711' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_confirm_5dfa9d": {{ 'creator_dashboard_extended.design_details_and_actions_confirm_5dfa9d' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_continue_58c12b": {{ 'creator_dashboard_extended.design_details_and_actions_continue_58c12b' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_deleting_083727": {{ 'creator_dashboard_extended.design_details_and_actions_deleting_083727' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_archived_c74db4": {{ 'creator_dashboard_extended.design_details_and_actions_design_archived_c74db4' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_deleted_ad74da": {{ 'creator_dashboard_extended.design_details_and_actions_design_deleted_ad74da' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_details_updated_210e91": {{ 'creator_dashboard_extended.design_details_and_actions_design_details_updated_210e91' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_restored_to_draft_897476": {{ 'creator_dashboard_extended.design_details_and_actions_design_restored_to_draft_897476' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_returned_to_draft_87d092": {{ 'creator_dashboard_extended.design_details_and_actions_design_returned_to_draft_87d092' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_design_updated_3b6ba4": {{ 'creator_dashboard_extended.design_details_and_actions_design_updated_3b6ba4' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_enter_a_tag_first_64da8c": {{ 'creator_dashboard_extended.design_details_and_actions_enter_a_tag_first_64da8c' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_it_will_be_removed_from_your_public_collection_817552": {{ 'creator_dashboard_extended.design_details_and_actions_it_will_be_removed_from_your_public_collection_817552' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_please_confirm_this_action_e83805": {{ 'creator_dashboard_extended.design_details_and_actions_please_confirm_this_action_e83805' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_remove_value_a1d41c": {{ 'creator_dashboard_extended.design_details_and_actions_remove_value_a1d41c' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_restore_design_1cd070": {{ 'creator_dashboard_extended.design_details_and_actions_restore_design_1cd070' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_restore_to_draft_f2eddc": {{ 'creator_dashboard_extended.design_details_and_actions_restore_to_draft_f2eddc' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_restore_value_2a95a5": {{ 'creator_dashboard_extended.design_details_and_actions_restore_value_2a95a5' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_that_tag_is_already_added_eae2df": {{ 'creator_dashboard_extended.design_details_and_actions_that_tag_is_already_added_eae2df' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_this_will_cancel_the_pending_review_and_return_fd3cca": {{ 'creator_dashboard_extended.design_details_and_actions_this_will_cancel_the_pending_review_and_return_fd3cca' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_this_will_return_the_archived_design_to_draft_eec14d": {{ 'creator_dashboard_extended.design_details_and_actions_this_will_return_the_archived_design_to_draft_eec14d' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_updated_50769a": {{ 'creator_dashboard_extended.design_details_and_actions_updated_50769a' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_use_a_safe_tag_with_30_characters_or_1e5e5a": {{ 'creator_dashboard_extended.design_details_and_actions_use_a_safe_tag_with_30_characters_or_1e5e5a' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_use_at_least_2_characters_a347ee": {{ 'creator_dashboard_extended.design_details_and_actions_use_at_least_2_characters_a347ee' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_value_5_tags_a1409c": {{ 'creator_dashboard_extended.design_details_and_actions_value_5_tags_a1409c' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_value_will_be_permanently_deleted_this_cannot_be_a9098d": {{ 'creator_dashboard_extended.design_details_and_actions_value_will_be_permanently_deleted_this_cannot_be_a9098d' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_withdraw_design_6849c6": {{ 'creator_dashboard_extended.design_details_and_actions_withdraw_design_6849c6' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_withdraw_to_draft_ef711c": {{ 'creator_dashboard_extended.design_details_and_actions_withdraw_to_draft_ef711c' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_withdraw_value_07748e": {{ 'creator_dashboard_extended.design_details_and_actions_withdraw_value_07748e' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_withdrawing_f8dc2d": {{ 'creator_dashboard_extended.design_details_and_actions_withdrawing_f8dc2d' | t | json }},
+  "creator_dashboard_extended.design_details_and_actions_you_can_add_up_to_5_tags_db7e83": {{ 'creator_dashboard_extended.design_details_and_actions_you_can_add_up_to_5_tags_db7e83' | t | json }},
+  "creator_dashboard_extended.design_details_close_design_details_fd7db6": {{ 'creator_dashboard_extended.design_details_close_design_details_fd7db6' | t | json }},
+  "creator_dashboard_extended.design_details_design_title_8264f3": {{ 'creator_dashboard_extended.design_details_design_title_8264f3' | t | json }},
+  "creator_dashboard_extended.design_details_details_are_locked_while_this_design_is_under_cc361e": {{ 'creator_dashboard_extended.design_details_details_are_locked_while_this_design_is_under_cc361e' | t | json }},
+  "creator_dashboard_extended.design_details_discard_f727e2": {{ 'creator_dashboard_extended.design_details_discard_f727e2' | t | json }},
+  "creator_dashboard_extended.design_details_discard_unsaved_changes_d09392": {{ 'creator_dashboard_extended.design_details_discard_unsaved_changes_d09392' | t | json }},
+  "creator_dashboard_extended.design_details_edit_design_details_ac678a": {{ 'creator_dashboard_extended.design_details_edit_design_details_ac678a' | t | json }},
+  "creator_dashboard_extended.design_details_edit_design_details_b6d006": {{ 'creator_dashboard_extended.design_details_edit_design_details_b6d006' | t | json }},
+  "creator_dashboard_extended.design_details_keep_editing_a3ede5": {{ 'creator_dashboard_extended.design_details_keep_editing_a3ede5' | t | json }},
+  "creator_dashboard_extended.design_details_save_changes_9aff1d": {{ 'creator_dashboard_extended.design_details_save_changes_9aff1d' | t | json }},
+  "creator_dashboard_extended.design_details_tags_cf6d77": {{ 'creator_dashboard_extended.design_details_tags_cf6d77' | t | json }},
+  "creator_dashboard_extended.design_details_update_how_your_design_appears_in_your_collection_58a12c": {{ 'creator_dashboard_extended.design_details_update_how_your_design_appears_in_your_collection_58a12c' | t | json }},
+  "creator_dashboard_extended.design_review_add_up_to_5_tags_that_describe_your_e52e40": {{ 'creator_dashboard_extended.design_review_add_up_to_5_tags_that_describe_your_e52e40' | t | json }},
+  "creator_dashboard_extended.design_review_changes_saved_7a4799": {{ 'creator_dashboard_extended.design_review_changes_saved_7a4799' | t | json }},
+  "creator_dashboard_extended.design_review_choose_one_color_and_confirm_copyright_5cd91f": {{ 'creator_dashboard_extended.design_review_choose_one_color_and_confirm_copyright_5cd91f' | t | json }},
+  "creator_dashboard_extended.design_review_client_constructor_error_pitchprint_client_constructor_is_unavailable_0a9abb": {{ 'creator_dashboard_extended.design_review_client_constructor_error_pitchprint_client_constructor_is_unavailable_0a9abb' | t | json }},
+  "creator_dashboard_extended.design_review_close_review_modal_6afdc0": {{ 'creator_dashboard_extended.design_review_close_review_modal_6afdc0' | t | json }},
+  "creator_dashboard_extended.design_review_continue_editing_1ca4ba": {{ 'creator_dashboard_extended.design_review_continue_editing_1ca4ba' | t | json }},
+  "creator_dashboard_extended.design_review_creator_content_c40b84": {{ 'creator_dashboard_extended.design_review_creator_content_c40b84' | t | json }},
+  "creator_dashboard_extended.design_review_creator_design_3a4932": {{ 'creator_dashboard_extended.design_review_creator_design_3a4932' | t | json }},
+  "creator_dashboard_extended.design_review_creator_product_e9b688": {{ 'creator_dashboard_extended.design_review_creator_product_e9b688' | t | json }},
+  "creator_dashboard_extended.design_review_creator_product_review_could_not_be_opened_5d5bbf": {{ 'creator_dashboard_extended.design_review_creator_product_review_could_not_be_opened_5d5bbf' | t | json }},
+  "creator_dashboard_extended.design_review_creator_setup_6a7dd4": {{ 'creator_dashboard_extended.design_review_creator_setup_6a7dd4' | t | json }},
+  "creator_dashboard_extended.design_review_design_and_creator_content_settings_saved_as_draft_6f0e22": {{ 'creator_dashboard_extended.design_review_design_and_creator_content_settings_saved_as_draft_6f0e22' | t | json }},
+  "creator_dashboard_extended.design_review_design_could_not_be_submitted_for_review_575ea1": {{ 'creator_dashboard_extended.design_review_design_could_not_be_submitted_for_review_575ea1' | t | json }},
+  "creator_dashboard_extended.design_review_design_draft_could_not_be_saved_712379": {{ 'creator_dashboard_extended.design_review_design_draft_could_not_be_saved_712379' | t | json }},
+  "creator_dashboard_extended.design_review_design_saved_57751b": {{ 'creator_dashboard_extended.design_review_design_saved_57751b' | t | json }},
+  "creator_dashboard_extended.design_review_design_saved_confirm_creator_content_settings_then_submit_9208d6": {{ 'creator_dashboard_extended.design_review_design_saved_confirm_creator_content_settings_then_submit_9208d6' | t | json }},
+  "creator_dashboard_extended.design_review_draft_could_not_be_saved_the_editor_remains_8eaefb": {{ 'creator_dashboard_extended.design_review_draft_could_not_be_saved_the_editor_remains_8eaefb' | t | json }},
+  "creator_dashboard_extended.design_review_draft_created_3807dd": {{ 'creator_dashboard_extended.design_review_draft_created_3807dd' | t | json }},
+  "creator_dashboard_extended.design_review_draft_saving_failed_6b54cf": {{ 'creator_dashboard_extended.design_review_draft_saving_failed_6b54cf' | t | json }},
+  "creator_dashboard_extended.design_review_just_now_647dcc": {{ 'creator_dashboard_extended.design_review_just_now_647dcc' | t | json }},
+  "creator_dashboard_extended.design_review_keep_as_draft_732a0e": {{ 'creator_dashboard_extended.design_review_keep_as_draft_732a0e' | t | json }},
+  "creator_dashboard_extended.design_review_last_saved_758ae8": {{ 'creator_dashboard_extended.design_review_last_saved_758ae8' | t | json }},
+  "creator_dashboard_extended.design_review_pitchprint_client_script_is_not_configured_bfcbf0": {{ 'creator_dashboard_extended.design_review_pitchprint_client_script_is_not_configured_bfcbf0' | t | json }},
+  "creator_dashboard_extended.design_review_pitchprint_could_not_be_loaded_1bbd9d": {{ 'creator_dashboard_extended.design_review_pitchprint_could_not_be_loaded_1bbd9d' | t | json }},
+  "creator_dashboard_extended.design_review_pitchprint_did_not_confirm_the_draft_save_025660": {{ 'creator_dashboard_extended.design_review_pitchprint_did_not_confirm_the_draft_save_025660' | t | json }},
+  "creator_dashboard_extended.design_review_pitchprint_draft_saving_is_unavailable_95bc93": {{ 'creator_dashboard_extended.design_review_pitchprint_draft_saving_is_unavailable_95bc93' | t | json }},
+  "creator_dashboard_extended.design_review_pitchprint_public_api_key_is_not_configured_6b08d9": {{ 'creator_dashboard_extended.design_review_pitchprint_public_api_key_is_not_configured_6b08d9' | t | json }},
+  "creator_dashboard_extended.design_review_preview_unavailable_a868ce": {{ 'creator_dashboard_extended.design_review_preview_unavailable_a868ce' | t | json }},
+  "creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0": {{ 'creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0' | t | json }},
+  "creator_dashboard_extended.design_review_printing_method_value_abb664": {{ 'creator_dashboard_extended.design_review_printing_method_value_abb664' | t | json }},
+  "creator_dashboard_extended.design_review_product_ede978": {{ 'creator_dashboard_extended.design_review_product_ede978' | t | json }},
+  "creator_dashboard_extended.design_review_resubmit_design_32d113": {{ 'creator_dashboard_extended.design_review_resubmit_design_32d113' | t | json }},
+  "creator_dashboard_extended.design_review_review_your_design_before_submitting_it_for_approval_441b09": {{ 'creator_dashboard_extended.design_review_review_your_design_before_submitting_it_for_approval_441b09' | t | json }},
+  "creator_dashboard_extended.design_review_saved_da6883": {{ 'creator_dashboard_extended.design_review_saved_da6883' | t | json }},
+  "creator_dashboard_extended.design_review_settings_could_not_be_saved_713896": {{ 'creator_dashboard_extended.design_review_settings_could_not_be_saved_713896' | t | json }},
+  "creator_dashboard_extended.design_review_show_this_product_in_creator_content_8919b6": {{ 'creator_dashboard_extended.design_review_show_this_product_in_creator_content_8919b6' | t | json }},
+  "creator_dashboard_extended.design_review_submit_design_b29929": {{ 'creator_dashboard_extended.design_review_submit_design_b29929' | t | json }},
+  "creator_dashboard_extended.design_review_this_creator_product_is_no_longer_editable_64ddf2": {{ 'creator_dashboard_extended.design_review_this_creator_product_is_no_longer_editable_64ddf2' | t | json }},
+  "creator_dashboard_extended.design_review_this_product_is_not_available_for_design_yet_660da0": {{ 'creator_dashboard_extended.design_review_this_product_is_not_available_for_design_yet_660da0' | t | json }},
+  "creator_dashboard_extended.design_review_this_product_will_appear_on_the_creator_content_81f76c": {{ 'creator_dashboard_extended.design_review_this_product_will_appear_on_the_creator_content_81f76c' | t | json }},
+  "creator_dashboard_extended.design_review_unable_to_load_the_saved_design_please_try_c8d70e": {{ 'creator_dashboard_extended.design_review_unable_to_load_the_saved_design_please_try_c8d70e' | t | json }},
+  "creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59": {{ 'creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59' | t | json }},
+  "creator_dashboard_extended.design_review_unsaved_changes_b299d9": {{ 'creator_dashboard_extended.design_review_unsaved_changes_b299d9' | t | json }},
+  "creator_dashboard_extended.design_review_updating_e4ca41": {{ 'creator_dashboard_extended.design_review_updating_e4ca41' | t | json }},
+  "creator_dashboard_extended.design_review_we_couldn_t_load_your_saved_design_please_be5661": {{ 'creator_dashboard_extended.design_review_we_couldn_t_load_your_saved_design_please_be5661' | t | json }},
+  "creator_dashboard_extended.design_review_we_couldn_t_save_your_draft_please_try_5bf793": {{ 'creator_dashboard_extended.design_review_we_couldn_t_save_your_draft_please_try_5bf793' | t | json }},
+  "creator_dashboard_extended.design_tool_creator_product_dd7e41": {{ 'creator_dashboard_extended.design_tool_creator_product_dd7e41' | t | json }},
+  "creator_dashboard_extended.design_tool_image_logo_33cf9f": {{ 'creator_dashboard_extended.design_tool_image_logo_33cf9f' | t | json }},
+  "creator_dashboard_extended.design_tool_pitchprint_is_not_configured_for_this_product_f8ddb6": {{ 'creator_dashboard_extended.design_tool_pitchprint_is_not_configured_for_this_product_f8ddb6' | t | json }},
+  "creator_dashboard_extended.design_tool_pitchprint_returned_a_design_for_a_different_creator_dd8334": {{ 'creator_dashboard_extended.design_tool_pitchprint_returned_a_design_for_a_different_creator_dd8334' | t | json }},
+  "creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_embroidery_artwork_types_55ea1d": {{ 'creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_embroidery_artwork_types_55ea1d' | t | json }},
+  "creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_saved_project_ids_please_save_fc1f23": {{ 'creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_saved_project_ids_please_save_fc1f23' | t | json }},
+  "creator_dashboard_extended.design_tool_product_color_c475bf": {{ 'creator_dashboard_extended.design_tool_product_color_c475bf' | t | json }},
+  "creator_dashboard_extended.design_tool_saved_view_value_726bb1": {{ 'creator_dashboard_extended.design_tool_saved_view_value_726bb1' | t | json }},
+  "creator_dashboard_extended.design_tool_size_0c2cb9": {{ 'creator_dashboard_extended.design_tool_size_0c2cb9' | t | json }},
+  "creator_dashboard_extended.design_tool_submit_design_6e4118": {{ 'creator_dashboard_extended.design_tool_submit_design_6e4118' | t | json }},
+  "creator_dashboard_extended.design_tool_text_only_e19927": {{ 'creator_dashboard_extended.design_tool_text_only_e19927' | t | json }},
+  "creator_dashboard_extended.design_tool_the_printing_method_returned_by_pitchprint_does_not_267cd1": {{ 'creator_dashboard_extended.design_tool_the_printing_method_returned_by_pitchprint_does_not_267cd1' | t | json }},
+  "creator_dashboard_extended.design_tool_this_is_how_your_design_will_look_submit_e0eaa5": {{ 'creator_dashboard_extended.design_tool_this_is_how_your_design_will_look_submit_e0eaa5' | t | json }},
+  "creator_dashboard_extended.design_tool_value_5bad92": {{ 'creator_dashboard_extended.design_tool_value_5bad92' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_home_099c01": {{ 'creator_dashboard_extended.mobile_navigation_home_099c01' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_mobile_creator_dashboard_navigation_46daed": {{ 'creator_dashboard_extended.mobile_navigation_mobile_creator_dashboard_navigation_46daed' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_no_sales_yet_348540": {{ 'creator_dashboard_extended.mobile_navigation_no_sales_yet_348540' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_products_d8c35f": {{ 'creator_dashboard_extended.mobile_navigation_products_d8c35f' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_sales_90484f": {{ 'creator_dashboard_extended.mobile_navigation_sales_90484f' | t | json }},
+  "creator_dashboard_extended.mobile_navigation_your_top_performing_products_will_appear_here_once_6229b5": {{ 'creator_dashboard_extended.mobile_navigation_your_top_performing_products_will_appear_here_once_6229b5' | t | json }},
+  "creator_dashboard_extended.navigation_and_access_add_product_715718": {{ 'creator_dashboard_extended.navigation_and_access_add_product_715718' | t | json }},
+  "creator_dashboard_extended.navigation_and_access_my_products_91b0bc": {{ 'creator_dashboard_extended.navigation_and_access_my_products_91b0bc' | t | json }},
+  "creator_dashboard_extended.navigation_and_access_referrals_53b1ed": {{ 'creator_dashboard_extended.navigation_and_access_referrals_53b1ed' | t | json }},
+  "creator_dashboard_extended.navigation_and_access_sales_earnings_5d62bd": {{ 'creator_dashboard_extended.navigation_and_access_sales_earnings_5d62bd' | t | json }},
+  "creator_dashboard_extended.navigation_and_access_withdraw_103b26": {{ 'creator_dashboard_extended.navigation_and_access_withdraw_103b26' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_approved_value_345af7": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_approved_value_345af7' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_archived_restore_it_if_you_want_to_continue_8f2630": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_archived_restore_it_if_you_want_to_continue_8f2630' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_change_image_fefd84": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_change_image_fefd84' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_removed_b932d8": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_removed_b932d8' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_updated_8639bc": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_updated_8639bc' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_copied_379490": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_copied_379490' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_65eaa2": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_copy_65eaa2' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_14b3c6": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_14b3c6' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_creator_account_approved_0272e3": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_creator_account_approved_0272e3' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_draft_saved_finish_the_design_and_submit_it_a13858": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_draft_saved_finish_the_design_and_submit_it_a13858' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_image_selected_save_changes_to_publish_it_0b28f7": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_image_selected_save_changes_to_publish_it_0b28f7' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_needs_changes_open_the_product_to_review_feedback_761ada": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_needs_changes_open_the_product_to_review_feedback_761ada' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_published_and_available_in_your_customhouse_collection_fa5415": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_published_and_available_in_your_customhouse_collection_fa5415' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_ready_now_2f9075": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_ready_now_2f9075' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_referral_link_copied_44c8ba": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_referral_link_copied_44c8ba' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_remove_banner_9a14c5": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_remove_banner_9a14c5' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_remove_collection_banner_f9b01d": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_remove_collection_banner_f9b01d' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_removing_00603e": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_removing_00603e' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_saving_collection_banner_fbd278": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_saving_collection_banner_fbd278' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_selected_value_da2e2d": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_selected_value_da2e2d' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_submitted_for_admin_review_we_ll_update_you_03f9fa": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_submitted_for_admin_review_we_ll_update_you_03f9fa' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_this_clears_the_banner_image_title_and_description_e2769b": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_this_clears_the_banner_image_title_and_description_e2769b' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177' | t | json }},
+  "creator_dashboard_extended.notifications_banner_and_sharing_you_can_create_products_publish_approved_designs_and_f69c4b": {{ 'creator_dashboard_extended.notifications_banner_and_sharing_you_can_create_products_publish_approved_designs_and_f69c4b' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_commission_earnings_line_chart_9d85a1": {{ 'creator_dashboard_extended.overview_and_referrals_commission_earnings_line_chart_9d85a1' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_design_5e8695": {{ 'creator_dashboard_extended.overview_and_referrals_design_5e8695' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_designs_you_submit_for_review_will_appear_here_a6d2ae": {{ 'creator_dashboard_extended.overview_and_referrals_designs_you_submit_for_review_will_appear_here_a6d2ae' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_edit_design_e3a8af": {{ 'creator_dashboard_extended.overview_and_referrals_edit_design_e3a8af' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_no_submissions_yet_f551f8": {{ 'creator_dashboard_extended.overview_and_referrals_no_submissions_yet_f551f8' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_referred_creator_3e56b0": {{ 'creator_dashboard_extended.overview_and_referrals_referred_creator_3e56b0' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_refund_adjustments_value_3b384c": {{ 'creator_dashboard_extended.overview_and_referrals_refund_adjustments_value_3b384c' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_unnamed_creator_ac3e70": {{ 'creator_dashboard_extended.overview_and_referrals_unnamed_creator_ac3e70' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77": {{ 'creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_value_sold_08c570": {{ 'creator_dashboard_extended.overview_and_referrals_value_sold_08c570' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_view_product_212185": {{ 'creator_dashboard_extended.overview_and_referrals_view_product_212185' | t | json }},
+  "creator_dashboard_extended.overview_and_referrals_view_status_cf2998": {{ 'creator_dashboard_extended.overview_and_referrals_view_status_cf2998' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_account_holder_name_9a4fba": {{ 'creator_dashboard_extended.payout_method_editor_account_holder_name_9a4fba' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_account_number_a74e2d": {{ 'creator_dashboard_extended.payout_method_editor_account_number_a74e2d' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_bank_name_b9ba21": {{ 'creator_dashboard_extended.payout_method_editor_bank_name_b9ba21' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_bank_name_fc966b": {{ 'creator_dashboard_extended.payout_method_editor_bank_name_fc966b' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_close_payout_method_editor_e11fde": {{ 'creator_dashboard_extended.payout_method_editor_close_payout_method_editor_e11fde' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_current_saved_details_032091": {{ 'creator_dashboard_extended.payout_method_editor_current_saved_details_032091' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_edit_payout_method_ce490d": {{ 'creator_dashboard_extended.payout_method_editor_edit_payout_method_ce490d' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_edit_payout_method_d189b7": {{ 'creator_dashboard_extended.payout_method_editor_edit_payout_method_d189b7' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_enter_new_details_for_this_saved_method_a99270": {{ 'creator_dashboard_extended.payout_method_editor_enter_new_details_for_this_saved_method_a99270' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_full_legal_name_071023": {{ 'creator_dashboard_extended.payout_method_editor_full_legal_name_071023' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_local_account_number_a4c202": {{ 'creator_dashboard_extended.payout_method_editor_local_account_number_a4c202' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_paypal_email_c70767": {{ 'creator_dashboard_extended.payout_method_editor_paypal_email_c70767' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_routing_clearing_number_479035": {{ 'creator_dashboard_extended.payout_method_editor_routing_clearing_number_479035' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_routing_number_6cd9a5": {{ 'creator_dashboard_extended.payout_method_editor_routing_number_6cd9a5' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b": {{ 'creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_set_as_default_cac46e": {{ 'creator_dashboard_extended.payout_method_editor_set_as_default_cac46e' | t | json }},
+  "creator_dashboard_extended.payout_method_editor_you_example_com_22ad5d": {{ 'creator_dashboard_extended.payout_method_editor_you_example_com_22ad5d' | t | json }},
+  "creator_dashboard_extended.products_active_57dc09": {{ 'creator_dashboard_extended.products_active_57dc09' | t | json }},
+  "creator_dashboard_extended.products_all_91219b": {{ 'creator_dashboard_extended.products_all_91219b' | t | json }},
+  "creator_dashboard_extended.products_base_product_value_e24bdc": {{ 'creator_dashboard_extended.products_base_product_value_e24bdc' | t | json }},
+  "creator_dashboard_extended.products_changes_requested_by_review_454779": {{ 'creator_dashboard_extended.products_changes_requested_by_review_454779' | t | json }},
+  "creator_dashboard_extended.products_choose_a_base_product_and_start_a_new_8a695d": {{ 'creator_dashboard_extended.products_choose_a_base_product_and_start_a_new_8a695d' | t | json }},
+  "creator_dashboard_extended.products_clear_search_84d269": {{ 'creator_dashboard_extended.products_clear_search_84d269' | t | json }},
+  "creator_dashboard_extended.products_create_product_a9f796": {{ 'creator_dashboard_extended.products_create_product_a9f796' | t | json }},
+  "creator_dashboard_extended.products_create_your_first_product_from_an_approved_customhouse_c1d70b": {{ 'creator_dashboard_extended.products_create_your_first_product_from_an_approved_customhouse_c1d70b' | t | json }},
+  "creator_dashboard_extended.products_creator_products_could_not_be_loaded_39d1fc": {{ 'creator_dashboard_extended.products_creator_products_could_not_be_loaded_39d1fc' | t | json }},
+  "creator_dashboard_extended.products_design_actions_fdeed5": {{ 'creator_dashboard_extended.products_design_actions_fdeed5' | t | json }},
+  "creator_dashboard_extended.products_drafts_d9205f": {{ 'creator_dashboard_extended.products_drafts_d9205f' | t | json }},
+  "creator_dashboard_extended.products_eligible_base_products_could_not_be_loaded_868a24": {{ 'creator_dashboard_extended.products_eligible_base_products_could_not_be_loaded_868a24' | t | json }},
+  "creator_dashboard_extended.products_filter_designs_d8c12e": {{ 'creator_dashboard_extended.products_filter_designs_d8c12e' | t | json }},
+  "creator_dashboard_extended.products_manage_your_designs_review_status_and_published_products_f679fe": {{ 'creator_dashboard_extended.products_manage_your_designs_review_status_and_published_products_f679fe' | t | json }},
+  "creator_dashboard_extended.products_my_designs_7d5c6c": {{ 'creator_dashboard_extended.products_my_designs_7d5c6c' | t | json }},
+  "creator_dashboard_extended.products_newest_9b4dbf": {{ 'creator_dashboard_extended.products_newest_9b4dbf' | t | json }},
+  "creator_dashboard_extended.products_no_description_yet_c30897": {{ 'creator_dashboard_extended.products_no_description_yet_c30897' | t | json }},
+  "creator_dashboard_extended.products_no_designs_match_value_cdb593": {{ 'creator_dashboard_extended.products_no_designs_match_value_cdb593' | t | json }},
+  "creator_dashboard_extended.products_no_products_yet_1696ab": {{ 'creator_dashboard_extended.products_no_products_yet_1696ab' | t | json }},
+  "creator_dashboard_extended.products_no_value_designs_yet_f97f5f": {{ 'creator_dashboard_extended.products_no_value_designs_yet_f97f5f' | t | json }},
+  "creator_dashboard_extended.products_oldest_5689a3": {{ 'creator_dashboard_extended.products_oldest_5689a3' | t | json }},
+  "creator_dashboard_extended.products_published_first_e5656c": {{ 'creator_dashboard_extended.products_published_first_e5656c' | t | json }},
+  "creator_dashboard_extended.products_recently_updated_fe10a5": {{ 'creator_dashboard_extended.products_recently_updated_fe10a5' | t | json }},
+  "creator_dashboard_extended.products_search_your_designs_d932b1": {{ 'creator_dashboard_extended.products_search_your_designs_d932b1' | t | json }},
+  "creator_dashboard_extended.products_show_all_521a02": {{ 'creator_dashboard_extended.products_show_all_521a02' | t | json }},
+  "creator_dashboard_extended.products_sort_designs_6aac2d": {{ 'creator_dashboard_extended.products_sort_designs_6aac2d' | t | json }},
+  "creator_dashboard_extended.products_start_a_new_design_eb83a6": {{ 'creator_dashboard_extended.products_start_a_new_design_eb83a6' | t | json }},
+  "creator_dashboard_extended.products_try_a_different_title_description_or_base_product_01fd04": {{ 'creator_dashboard_extended.products_try_a_different_title_description_or_base_product_01fd04' | t | json }},
+  "creator_dashboard_extended.products_updated_just_now_5416c4": {{ 'creator_dashboard_extended.products_updated_just_now_5416c4' | t | json }},
+  "creator_dashboard_extended.products_updated_value_60732f": {{ 'creator_dashboard_extended.products_updated_value_60732f' | t | json }},
+  "creator_dashboard_extended.products_updated_value_hr_ago_484170": {{ 'creator_dashboard_extended.products_updated_value_hr_ago_484170' | t | json }},
+  "creator_dashboard_extended.products_updated_value_min_ago_94afd4": {{ 'creator_dashboard_extended.products_updated_value_min_ago_94afd4' | t | json }},
+  "creator_dashboard_extended.products_your_designs_will_appear_here_when_they_reach_ccc898": {{ 'creator_dashboard_extended.products_your_designs_will_appear_here_when_they_reach_ccc898' | t | json }},
+  "creator_dashboard_extended.profile_editor_add_a_clear_profile_photo_07b3d8": {{ 'creator_dashboard_extended.profile_editor_add_a_clear_profile_photo_07b3d8' | t | json }},
+  "creator_dashboard_extended.profile_editor_additional_social_profile_urls_700e98": {{ 'creator_dashboard_extended.profile_editor_additional_social_profile_urls_700e98' | t | json }},
+  "creator_dashboard_extended.profile_editor_back_to_account_71eddd": {{ 'creator_dashboard_extended.profile_editor_back_to_account_71eddd' | t | json }},
+  "creator_dashboard_extended.profile_editor_close_profile_update_form_427396": {{ 'creator_dashboard_extended.profile_editor_close_profile_update_form_427396' | t | json }},
+  "creator_dashboard_extended.profile_editor_country_d48d0a": {{ 'creator_dashboard_extended.profile_editor_country_d48d0a' | t | json }},
+  "creator_dashboard_extended.profile_editor_creator_profile_picture_29189e": {{ 'creator_dashboard_extended.profile_editor_creator_profile_picture_29189e' | t | json }},
+  "creator_dashboard_extended.profile_editor_great_job_add_portfolio_and_categories_to_complete_aa39a4": {{ 'creator_dashboard_extended.profile_editor_great_job_add_portfolio_and_categories_to_complete_aa39a4' | t | json }},
+  "creator_dashboard_extended.profile_editor_i_agree_to_the_creator_terms_e7cd42": {{ 'creator_dashboard_extended.profile_editor_i_agree_to_the_creator_terms_e7cd42' | t | json }},
+  "creator_dashboard_extended.profile_editor_jpg_png_or_webp_use_a_clear_square_0a135f": {{ 'creator_dashboard_extended.profile_editor_jpg_png_or_webp_use_a_clear_square_0a135f' | t | json }},
+  "creator_dashboard_extended.profile_editor_keep_your_information_up_to_date_4fd0e7": {{ 'creator_dashboard_extended.profile_editor_keep_your_information_up_to_date_4fd0e7' | t | json }},
+  "creator_dashboard_extended.profile_editor_keep_your_profile_and_creator_presence_up_to_a40568": {{ 'creator_dashboard_extended.profile_editor_keep_your_profile_and_creator_presence_up_to_a40568' | t | json }},
+  "creator_dashboard_extended.profile_editor_one_https_url_per_line_c48706": {{ 'creator_dashboard_extended.profile_editor_one_https_url_per_line_c48706' | t | json }},
+  "creator_dashboard_extended.profile_editor_other_dc43f7": {{ 'creator_dashboard_extended.profile_editor_other_dc43f7' | t | json }},
+  "creator_dashboard_extended.profile_editor_portfolio_url_49dbde": {{ 'creator_dashboard_extended.profile_editor_portfolio_url_49dbde' | t | json }},
+  "creator_dashboard_extended.profile_editor_primary_platform_c530e9": {{ 'creator_dashboard_extended.profile_editor_primary_platform_c530e9' | t | json }},
+  "creator_dashboard_extended.profile_editor_primary_profile_url_c9081b": {{ 'creator_dashboard_extended.profile_editor_primary_profile_url_c9081b' | t | json }},
+  "creator_dashboard_extended.profile_editor_profile_completeness_080f19": {{ 'creator_dashboard_extended.profile_editor_profile_completeness_080f19' | t | json }},
+  "creator_dashboard_extended.profile_editor_profile_photo_44bf32": {{ 'creator_dashboard_extended.profile_editor_profile_photo_44bf32' | t | json }},
+  "creator_dashboard_extended.profile_editor_profile_tips_155d25": {{ 'creator_dashboard_extended.profile_editor_profile_tips_155d25' | t | json }},
+  "creator_dashboard_extended.profile_editor_share_your_portfolio_or_social_link_9af8a1": {{ 'creator_dashboard_extended.profile_editor_share_your_portfolio_or_social_link_9af8a1' | t | json }},
+  "creator_dashboard_extended.profile_editor_short_creator_bio_90245a": {{ 'creator_dashboard_extended.profile_editor_short_creator_bio_90245a' | t | json }},
+  "creator_dashboard_extended.profile_editor_view_my_collection_855a00": {{ 'creator_dashboard_extended.profile_editor_view_my_collection_855a00' | t | json }},
+  "creator_dashboard_extended.profile_editor_write_a_short_and_engaging_bio_5bec62": {{ 'creator_dashboard_extended.profile_editor_write_a_short_and_engaging_bio_5bec62' | t | json }},
+  "creator_dashboard_extended.profile_editor_your_information_is_visible_on_your_creator_profile_73b12a": {{ 'creator_dashboard_extended.profile_editor_your_information_is_visible_on_your_creator_profile_73b12a' | t | json }},
+  "creator_dashboard_extended.referrals_all_statuses_086aac": {{ 'creator_dashboard_extended.referrals_all_statuses_086aac' | t | json }},
+  "creator_dashboard_extended.referrals_before_refunds_ce9b7d": {{ 'creator_dashboard_extended.referrals_before_refunds_ce9b7d' | t | json }},
+  "creator_dashboard_extended.referrals_earning_history_7a538d": {{ 'creator_dashboard_extended.referrals_earning_history_7a538d' | t | json }},
+  "creator_dashboard_extended.referrals_final_entitlement_b2ec66": {{ 'creator_dashboard_extended.referrals_final_entitlement_b2ec66' | t | json }},
+  "creator_dashboard_extended.referrals_no_referral_earnings_yet_9ed7b8": {{ 'creator_dashboard_extended.referrals_no_referral_earnings_yet_9ed7b8' | t | json }},
+  "creator_dashboard_extended.referrals_no_referred_creators_have_generated_referral_earnings_yet_015f6a": {{ 'creator_dashboard_extended.referrals_no_referred_creators_have_generated_referral_earnings_yet_015f6a' | t | json }},
+  "creator_dashboard_extended.referrals_original_2_4ef583": {{ 'creator_dashboard_extended.referrals_original_2_4ef583' | t | json }},
+  "creator_dashboard_extended.referrals_original_plus_adjustments_4a1171": {{ 'creator_dashboard_extended.referrals_original_plus_adjustments_4a1171' | t | json }},
+  "creator_dashboard_extended.referrals_referral_financial_overview_0aac76": {{ 'creator_dashboard_extended.referrals_referral_financial_overview_0aac76' | t | json }},
+  "creator_dashboard_extended.referrals_referred_creator_statuses_407846": {{ 'creator_dashboard_extended.referrals_referred_creator_statuses_407846' | t | json }},
+  "creator_dashboard_extended.referrals_referred_creators_1f662b": {{ 'creator_dashboard_extended.referrals_referred_creators_1f662b' | t | json }},
+  "creator_dashboard_extended.referrals_refund_adjustments_5384db": {{ 'creator_dashboard_extended.referrals_refund_adjustments_5384db' | t | json }},
+  "creator_dashboard_extended.referrals_returns_and_reversals_510991": {{ 'creator_dashboard_extended.referrals_returns_and_reversals_510991' | t | json }},
+  "creator_dashboard_extended.referrals_suspended_a3df40": {{ 'creator_dashboard_extended.referrals_suspended_a3df40' | t | json }},
+  "creator_dashboard_extended.sales_and_earnings_final_entitlement_9cc443": {{ 'creator_dashboard_extended.sales_and_earnings_final_entitlement_9cc443' | t | json }},
+  "creator_dashboard_extended.sales_and_earnings_referral_earnings_4532c8": {{ 'creator_dashboard_extended.sales_and_earnings_referral_earnings_4532c8' | t | json }},
+  "creator_dashboard_extended.sales_and_earnings_sales_and_earnings_f2543e": {{ 'creator_dashboard_extended.sales_and_earnings_sales_and_earnings_f2543e' | t | json }},
+  "creator_dashboard_extended.sales_and_earnings_sales_overview_8e015e": {{ 'creator_dashboard_extended.sales_and_earnings_sales_overview_8e015e' | t | json }},
+  "creator_dashboard_extended.sales_and_earnings_track_your_all_time_sales_earnings_orders_and_6f51df": {{ 'creator_dashboard_extended.sales_and_earnings_track_your_all_time_sales_earnings_orders_and_6f51df' | t | json }},
+  "creator_dashboard_extended.submission_feedback_close_submission_message_eeac00": {{ 'creator_dashboard_extended.submission_feedback_close_submission_message_eeac00' | t | json }},
+  "creator_dashboard_extended.submission_feedback_design_submission_c0280e": {{ 'creator_dashboard_extended.submission_feedback_design_submission_c0280e' | t | json }},
+  "creator_dashboard_extended.submission_feedback_we_will_show_the_latest_status_in_your_a7e770": {{ 'creator_dashboard_extended.submission_feedback_we_will_show_the_latest_status_in_your_a7e770' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_active_payout_methods_can_be_selected_for_withdrawals_e52006": {{ 'creator_dashboard_extended.withdrawals_and_payouts_active_payout_methods_can_be_selected_for_withdrawals_e52006' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47": {{ 'creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_first_770c60": {{ 'creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_first_770c60' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc": {{ 'creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_all_payout_methods_saved_707d53": {{ 'creator_dashboard_extended.withdrawals_and_payouts_all_payout_methods_saved_707d53' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_already_paid_179a1d": {{ 'creator_dashboard_extended.withdrawals_and_payouts_already_paid_179a1d' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_amount_c00227": {{ 'creator_dashboard_extended.withdrawals_and_payouts_amount_c00227' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_available_balance_fa8d91": {{ 'creator_dashboard_extended.withdrawals_and_payouts_available_balance_fa8d91' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_available_to_withdraw_8e64a3": {{ 'creator_dashboard_extended.withdrawals_and_payouts_available_to_withdraw_8e64a3' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_balance_d1cb04": {{ 'creator_dashboard_extended.withdrawals_and_payouts_balance_d1cb04' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_bank_transfer_a5579a": {{ 'creator_dashboard_extended.withdrawals_and_payouts_bank_transfer_a5579a' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_cancel_edit_db7729": {{ 'creator_dashboard_extended.withdrawals_and_payouts_cancel_edit_db7729' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_current_total_earnings_920cb3": {{ 'creator_dashboard_extended.withdrawals_and_payouts_current_total_earnings_920cb3' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_date_d517a0": {{ 'creator_dashboard_extended.withdrawals_and_payouts_date_d517a0' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_default_d5a0ed": {{ 'creator_dashboard_extended.withdrawals_and_payouts_default_d5a0ed' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_disabled_methods_cannot_be_used_for_withdrawals_99ce07": {{ 'creator_dashboard_extended.withdrawals_and_payouts_disabled_methods_cannot_be_used_for_withdrawals_99ce07' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_edit_value_method_afda67": {{ 'creator_dashboard_extended.withdrawals_and_payouts_edit_value_method_afda67' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_edit_value_payout_method_a8393a": {{ 'creator_dashboard_extended.withdrawals_and_payouts_edit_value_payout_method_a8393a' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_enter_iban_or_use_local_account_details_9500a8": {{ 'creator_dashboard_extended.withdrawals_and_payouts_enter_iban_or_use_local_account_details_9500a8' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_enter_paypal_email_5aca03": {{ 'creator_dashboard_extended.withdrawals_and_payouts_enter_paypal_email_5aca03' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_manage_your_saved_payout_methods_or_add_a_9f9ca8": {{ 'creator_dashboard_extended.withdrawals_and_payouts_manage_your_saved_payout_methods_or_add_a_9f9ca8' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_manual_payouts_b6308f": {{ 'creator_dashboard_extended.withdrawals_and_payouts_manual_payouts_b6308f' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_method_a9945b": {{ 'creator_dashboard_extended.withdrawals_and_payouts_method_a9945b' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_available_b09b4e": {{ 'creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_available_b09b4e' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_is_available_edit_or_bb1f9c": {{ 'creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_is_available_edit_or_bb1f9c' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_no_payout_requests_yet_539397": {{ 'creator_dashboard_extended.withdrawals_and_payouts_no_payout_requests_yet_539397' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_no_saved_payout_methods_yet_173823": {{ 'creator_dashboard_extended.withdrawals_and_payouts_no_saved_payout_methods_yet_173823' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_note_628063": {{ 'creator_dashboard_extended.withdrawals_and_payouts_note_628063' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_optional_note_for_admin_37447e": {{ 'creator_dashboard_extended.withdrawals_and_payouts_optional_note_for_admin_37447e' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_balance_fb2b44": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_balance_fb2b44' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_history_910a17": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_history_910a17' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_66b5a0": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_method_66b5a0' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_978587": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_method_978587' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_saved_successfully_1a69db": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_method_saved_successfully_1a69db' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_methods_abb7d5": {{ 'creator_dashboard_extended.withdrawals_and_payouts_payout_methods_abb7d5' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_pending_withdrawal_99ebbd": {{ 'creator_dashboard_extended.withdrawals_and_payouts_pending_withdrawal_99ebbd' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_product_referral_83b096": {{ 'creator_dashboard_extended.withdrawals_and_payouts_product_referral_83b096' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_reference_b22a29": {{ 'creator_dashboard_extended.withdrawals_and_payouts_reference_b22a29' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_reference_value_30ec83": {{ 'creator_dashboard_extended.withdrawals_and_payouts_reference_value_30ec83' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_request_manual_payouts_from_your_available_creator_balance_b2d851": {{ 'creator_dashboard_extended.withdrawals_and_payouts_request_manual_payouts_from_your_available_creator_balance_b2d851' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_request_withdrawal_2b2aa1": {{ 'creator_dashboard_extended.withdrawals_and_payouts_request_withdrawal_2b2aa1' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_reserved_86c1a2": {{ 'creator_dashboard_extended.withdrawals_and_payouts_reserved_86c1a2' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_review_the_saved_details_below_and_update_only_98c76a": {{ 'creator_dashboard_extended.withdrawals_and_payouts_review_the_saved_details_below_and_update_only_98c76a' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_save_method_90b7a2": {{ 'creator_dashboard_extended.withdrawals_and_payouts_save_method_90b7a2' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_saved_methods_4cb0fe": {{ 'creator_dashboard_extended.withdrawals_and_payouts_saved_methods_4cb0fe' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_saving_changes_3cd421": {{ 'creator_dashboard_extended.withdrawals_and_payouts_saving_changes_3cd421' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_saving_payout_method_862428": {{ 'creator_dashboard_extended.withdrawals_and_payouts_saving_payout_method_862428' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_submit_a_withdrawal_request_using_your_saved_method_c9636a": {{ 'creator_dashboard_extended.withdrawals_and_payouts_submit_a_withdrawal_request_using_your_saved_method_c9636a' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_type_da14ae": {{ 'creator_dashboard_extended.withdrawals_and_payouts_type_da14ae' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_unable_to_request_withdrawal_a4a9e8": {{ 'creator_dashboard_extended.withdrawals_and_payouts_unable_to_request_withdrawal_a4a9e8' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_unable_to_update_payout_method_6bbafa": {{ 'creator_dashboard_extended.withdrawals_and_payouts_unable_to_update_payout_method_6bbafa' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_use_the_3_dot_button_on_a_saved_831b96": {{ 'creator_dashboard_extended.withdrawals_and_payouts_use_the_3_dot_button_on_a_saved_831b96' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_value_is_active_5ebdd7": {{ 'creator_dashboard_extended.withdrawals_and_payouts_value_is_active_5ebdd7' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_value_is_not_active_yet_19f0c7": {{ 'creator_dashboard_extended.withdrawals_and_payouts_value_is_not_active_yet_19f0c7' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_we_could_not_open_this_payout_method_refresh_d9a7dd": {{ 'creator_dashboard_extended.withdrawals_and_payouts_we_could_not_open_this_payout_method_refresh_d9a7dd' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_withdraw_earnings_f34276": {{ 'creator_dashboard_extended.withdrawals_and_payouts_withdraw_earnings_f34276' | t | json }},
+  "creator_dashboard_extended.withdrawals_and_payouts_withdrawal_request_submitted_successfully_375379": {{ 'creator_dashboard_extended.withdrawals_and_payouts_withdrawal_request_submitted_successfully_375379' | t | json }},
+  "creator_dashboard.updated_day_ago": {{ 'creator_dashboard.updated_day_ago' | t | json }},
+  "creator_dashboard.updated_days_ago": {{ 'creator_dashboard.updated_days_ago' | t | json }},
+  "creator_dashboard.share_collection": {{ 'creator_dashboard.share_collection' | t | json }},
+  "creator_dashboard.base_product": {{ 'creator_dashboard.base_product' | t | json }},
+  "creator_dashboard.status_pending": {{ 'creator_dashboard.status_pending' | t | json }},
+  "creator_dashboard.status_rejected": {{ 'creator_dashboard.status_rejected' | t | json }},
+  "creator_dashboard.status_published": {{ 'creator_dashboard.status_published' | t | json }},
+  "creator_dashboard.status_archived": {{ 'creator_dashboard.status_archived' | t | json }},
+  "creator_dashboard.status_submitted": {{ 'creator_dashboard.status_submitted' | t | json }},
+  "creator_dashboard.view_details": {{ 'creator_dashboard.view_details' | t | json }},
+  "creator_dashboard.edit_details": {{ 'creator_dashboard.edit_details' | t | json }},
+  "creator_dashboard.submit_for_review": {{ 'creator_dashboard.submit_for_review' | t | json }},
+  "creator_dashboard.resubmit_for_review": {{ 'creator_dashboard.resubmit_for_review' | t | json }},
+  "creator_dashboard.continue_design": {{ 'creator_dashboard.continue_design' | t | json }},
+  "creator_dashboard.view_collection": {{ 'creator_dashboard.view_collection' | t | json }},
+  "creator_dashboard.product_status_updated": {{ 'creator_dashboard.product_status_updated' | t | json }},
+  "creator_dashboard.share_creator_collection": {{ 'creator_dashboard.share_creator_collection' | t | json }},
+  "creator_dashboard.status_disabled": {{ 'creator_dashboard.status_disabled' | t | json }},
+  "creator_dashboard.deactivate_confirmation": {{ 'creator_dashboard.deactivate_confirmation' | t | json }},
+  "creator_dashboard.deactivating": {{ 'creator_dashboard.deactivating' | t | json }}
+}
+</script>
+<!-- customhouse-dashboard-translations:end -->
 {% assign creator_dashboard_script_url = 'customhouse-dashboard.js' | asset_url | append: '?v=' | append: creator_dashboard_asset_release %}
 <script type="module" src="{{ creator_dashboard_script_url }}"></script>
 {% schema %}

@@ -491,9 +491,12 @@ test("admin products page exposes pricing only for public customizable products"
   assert.match(matrix, /navigation\.state !== "idle"/);
   assert.match(matrix, /disabled=\{frozen\}/);
   assert.match(matrix, /disabled=\{frozen \|\| !enabled\}/);
-  assert.match(matrix, /Save Changes/);
-  assert.equal(matrix.match(/Save Changes/g)?.length, 1);
-  assert.match(matrix, /Add Method \+/);
+  assert.match(matrix, /admin\.generated\.production_pricing_matrix\.save_changes_fa2984b/);
+  assert.equal(
+    matrix.match(/admin\.generated\.production_pricing_matrix\.save_changes_fa2984b/g)?.length,
+    1,
+  );
+  assert.match(matrix, /admin\.generated\.production_pricing_matrix\.add_method_0eed5f9/);
   assert.match(matrix, /role="dialog"/);
   assert.match(matrix, /name="methodName"/);
   assert.match(matrix, /name="methodCode"/);
@@ -506,7 +509,7 @@ test("admin products page exposes pricing only for public customizable products"
   assert.match(source, /global_customizable/);
   assert.match(source, /pitchprint-options/);
   assert.match(source, /isLegacyGlobalCustomizable/);
-  assert.match(source, /Production Pricing/);
+  assert.match(source, /admin\.generated\.products\.production_pricing_450d071/);
   assert.match(source, /listProductionMethodDefinitions/);
   assert.match(source, /productProductionConfiguration/);
   assert.match(source, /saveProductProductionConfiguration/);
@@ -542,7 +545,7 @@ test("admin keeps excluded internal products in a collapsed diagnostic", () => {
     source,
     /<details className="settings-card production-pricing-diagnostics">/,
   );
-  assert.match(source, /Excluded products \(\{excludedProducts\.length\}\)/);
+  assert.match(source, /admin\.generated\.products\.excluded_products_79547b7/);
   assert.match(source, /<summary className="production-pricing-diagnostics-summary">/);
   assert.match(styles, /\.production-pricing-diagnostics-summary\s*\{/);
 });

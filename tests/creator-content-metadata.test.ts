@@ -201,9 +201,9 @@ test("Creator final review UI persists metadata and submits the latest values", 
 
 test("Admin review exposes tags and an independent discovery-only hide control", () => {
   const route = readFileSync("app/routes/app.creator-products.tsx", "utf8");
-  assert.match(route, /Creator Content:/);
+  assert.match(route, /admin\.generated\.creator_products\.creator_content_fb16e77/);
   assert.match(route, /creatorContentTags\.join/);
-  assert.match(route, /Hide from Creator Content only/);
+  assert.match(route, /admin\.generated\.creator_products\.hide_from_creator_content_only_98c879b/);
   assert.match(route, /UPDATE_CREATOR_CONTENT/);
   assert.match(route, /moderateCreatorContentAsAdmin/);
 });

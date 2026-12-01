@@ -8,6 +8,7 @@ import {
 } from "../components/admin-ui";
 import { authenticate } from "../shopify.server";
 import { AdminGraphqlClient } from "../services/shopify-graphql.server";
+import { useLocalization } from "../localization";
 import {
   listCreatorProductsForAdmin,
   cleanupCreatorProductAsAdmin,
@@ -19,7 +20,14 @@ import {
   publishCreatorProductToShopify,
 } from "../services/creator-product-publishing.server";
 
-const FILTERS = ["PENDING", "PUBLISHED", "REJECTED", "DRAFT", "ARCHIVED", "ALL"] as const;
+const FILTERS = [
+  "PENDING",
+  "PUBLISHED",
+  "REJECTED",
+  "DRAFT",
+  "ARCHIVED",
+  "ALL",
+] as const;
 
 function formatDate(value: string | Date | null | undefined) {
   if (!value) return "-";
@@ -32,7 +40,9 @@ function formatDate(value: string | Date | null | undefined) {
 
 function projectLabel(value: string | null) {
   if (!value) return "-";
-  return value.length > 14 ? `${value.slice(0, 8)}...${value.slice(-4)}` : value;
+  return value.length > 14
+    ? `${value.slice(0, 8)}...${value.slice(-4)}`
+    : value;
 }
 
 function creatorPricingPreview(value: string) {
@@ -164,43 +174,58 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function CreatorProductsAdmin() {
+  const { t, text } = useLocalization();
   const { products, selected } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
 
   return (
-    <s-page heading="Creator Products">
+    <s-page
+      heading={t("admin.generated.creator_products.creator_products_79084b1")}
+    >
       <AdminStyles />
       <div className="creator-admin-page">
         <header className="creator-admin-header">
           <div>
-            <span className="creator-admin-eyebrow">Creator Operations</span>
-            <h1>Creator Products</h1>
+            <span className="creator-admin-eyebrow">
+              {t("admin.generated.creator_products.creator_operations_fea4e34")}
+            </span>
+            <h1>
+              {t("admin.generated.creator_products.creator_products_79084b1")}
+            </h1>
             <p>
-              Review submitted PitchPrint creator drafts and publish them to
-              the app-managed Custom House creator marketplace.
+              {t(
+                "admin.generated.creator_products.review_submitted_pitchprint_creator_drafts_and_publish_f746637",
+              )}
             </p>
           </div>
           <Link
             to="/app/creator-products/compatibility"
             className="creator-action-link"
           >
-            Compatibility / Legacy Repair
+            {t(
+              "admin.generated.creator_products.compatibility_legacy_repair_7d43013",
+            )}
           </Link>
         </header>
         {actionData && !actionData.ok ? (
-          <s-banner tone="critical">{actionData.message}</s-banner>
+          <s-banner tone="critical">{text(actionData.message)}</s-banner>
         ) : null}
         {actionData?.ok && actionData.message && (
-          <div className="creator-admin-message">{actionData.message}</div>
+          <div className="creator-admin-message">
+            {text(actionData.message)}
+          </div>
         )}
         <section className="creator-admin-panel">
           <div className="creator-section-heading">
             <div>
-              <h2>{selected === "ALL" ? "All" : selected} Creator Products</h2>
+              <h2>
+                {selected === "ALL" ? "All" : selected}
+                {t("admin.generated.creator_products.creator_products_79084b1")}
+              </h2>
               <p>
-                Approval makes the Creator Product visible in the creator&apos;s
-                Custom House collection. Publishing recalculates every Shopify
-                variant from the base price plus its configured production cost.
+                {t(
+                  "admin.generated.creator_products.approval_makes_the_creator_product_visible_in_the_crea_b373aea",
+                )}
               </p>
             </div>
             <div className="creator-link-row">
@@ -222,166 +247,304 @@ export default function CreatorProductsAdmin() {
                   product.creatorPricingPreviewJson || "{}",
                 );
                 return (
-                <article className="creator-application-card" key={product.id}>
-                  <div className="creator-application-main">
-                    {product.previewUrl?.startsWith("https://") ? (
-                      <img src={product.previewUrl} alt="" />
-                    ) : (
-                      <span>CP</span>
-                    )}
-                    <div>
-                      <h3>{product.title}</h3>
-                      <p>{product.baseProductTitle}</p>
-                      <small>ID: {product.id}</small>
+                  <article
+                    className="creator-application-card"
+                    key={product.id}
+                  >
+                    <div className="creator-application-main">
+                      {product.previewUrl?.startsWith("https://") ? (
+                        <img src={product.previewUrl} alt="" />
+                      ) : (
+                        <span>CP</span>
+                      )}
+                      <div>
+                        <h3>{product.title}</h3>
+                        <p>{product.baseProductTitle}</p>
+                        <small>
+                          {t("admin.generated.creator_products.id_d789a1e")}
+                          {product.id}
+                        </small>
+                      </div>
                     </div>
-                  </div>
-                  <div className="creator-application-details">
-                    <StatusBadge status={product.status} />
-                    <p>
-                      Creator: <strong>{product.creator.displayName}</strong>{" "}
-                      @{product.creator.handle}
-                    </p>
-                    <p>Customer: {product.creator.customerId}</p>
-                    <p>Base product: {product.shopifyProductId}</p>
-                    <p>PitchPrint project: {projectLabel(product.pitchprintProjectId)}</p>
-                    {product.publishedShopifyProductId ? (
-                      <p>Shopify product: {product.publishedShopifyProductId}</p>
-                    ) : null}
-                    {product.publishedShopifyProductUrl ? (
+                    <div className="creator-application-details">
+                      <StatusBadge status={product.status} />
                       <p>
-                        Product URL:{" "}
-                        <a href={product.publishedShopifyProductUrl}>
-                          {product.publishedShopifyProductUrl}
-                        </a>
+                        {t("admin.generated.creator_products.creator_cb07f36")}
+                        <strong>{product.creator.displayName}</strong> @
+                        {product.creator.handle}
                       </p>
-                    ) : null}
-                    <p>Submitted: {formatDate(product.submittedAt)}</p>
-                    <p>Published: {formatDate(product.publishedAt)}</p>
-                    {product.creatorPricingMode ? (
-                      <p>Pricing mode: <strong>{product.creatorPricingMode}</strong></p>
-                    ) : null}
-                    {pricing ? (
+                      <p>
+                        {t("admin.generated.creator_products.customer_5e0d736")}
+                        {product.creator.customerId}
+                      </p>
+                      <p>
+                        {t(
+                          "admin.generated.creator_products.base_product_06d1196",
+                        )}
+                        {product.shopifyProductId}
+                      </p>
+                      <p>
+                        {t(
+                          "admin.generated.creator_products.pitchprint_project_51393d3",
+                        )}
+                        {projectLabel(product.pitchprintProjectId)}
+                      </p>
+                      {product.publishedShopifyProductId ? (
+                        <p>
+                          {t(
+                            "admin.generated.creator_products.shopify_product_5a236bd",
+                          )}
+                          {product.publishedShopifyProductId}
+                        </p>
+                      ) : null}
+                      {product.publishedShopifyProductUrl ? (
+                        <p>
+                          {t(
+                            "admin.generated.creator_products.product_url_cab4797",
+                          )}{" "}
+                          <a href={product.publishedShopifyProductUrl}>
+                            {product.publishedShopifyProductUrl}
+                          </a>
+                        </p>
+                      ) : null}
+                      <p>
+                        {t(
+                          "admin.generated.creator_products.submitted_100a588",
+                        )}
+                        {formatDate(product.submittedAt)}
+                      </p>
+                      <p>
+                        {t(
+                          "admin.generated.creator_products.published_8906adc",
+                        )}
+                        {formatDate(product.publishedAt)}
+                      </p>
+                      {product.creatorPricingMode ? (
+                        <p>
+                          {t(
+                            "admin.generated.creator_products.pricing_mode_fb2ed78",
+                          )}
+                          <strong>{product.creatorPricingMode}</strong>
+                        </p>
+                      ) : null}
+                      {pricing ? (
+                        <div className="creator-pricing-preview">
+                          <p>
+                            {t(
+                              "admin.generated.creator_products.expected_pricing_aa13ce0",
+                            )}
+                            <strong>{pricing.productionMethod}</strong>
+                            {pricing.embroiderySubtype
+                              ? ` / ${pricing.embroiderySubtype}`
+                              : ""}
+                            {` / ${pricing.placementCount || 0} placement(s)`}
+                          </p>
+                          <p>
+                            {t(
+                              "admin.generated.creator_products.surcharge_4f09ec5",
+                            )}
+                            {minorAmount(pricing.surchargeMinor)}{" "}
+                            {pricing.currencyCode || ""}
+                            {t(
+                              "admin.generated.creator_products.per_placement_production_total_42d08ec",
+                            )}
+                            {minorAmount(pricing.productionCostMinor)}{" "}
+                            {pricing.currencyCode || ""}
+                          </p>
+                          <ul>
+                            {(pricing.variants || []).map((variant) => (
+                              <li key={variant.baseVariantId || variant.size}>
+                                {variant.size || "Variant"}: {variant.basePrice}{" "}
+                                → {variant.finalPrice}{" "}
+                                {pricing.currencyCode || ""}
+                              </li>
+                            ))}
+                          </ul>
+                          <small>
+                            {t(
+                              "admin.generated.creator_products.publishing_recalculates_these_prices_from_fresh_shopif_6b7a3e2",
+                            )}
+                          </small>
+                        </div>
+                      ) : null}
                       <div className="creator-pricing-preview">
                         <p>
-                          Expected pricing: <strong>{pricing.productionMethod}</strong>
-                          {pricing.embroiderySubtype
-                            ? ` / ${pricing.embroiderySubtype}`
+                          {t(
+                            "admin.generated.creator_products.creator_content_fb16e77",
+                          )}
+                          <strong>
+                            {product.creatorContentOptIn ? "Yes" : "No"}
+                          </strong>
+                          {product.creatorContentHiddenByAdmin
+                            ? " · Hidden by admin"
                             : ""}
-                          {` / ${pricing.placementCount || 0} placement(s)`}
                         </p>
                         <p>
-                          Surcharge: {minorAmount(pricing.surchargeMinor)} {pricing.currencyCode || ""}
-                          {" per placement; production total: "}
-                          {minorAmount(pricing.productionCostMinor)} {pricing.currencyCode || ""}
+                          {t("admin.generated.creator_products.tags_b5ddd4e")}
+                          {product.creatorContentTags.length
+                            ? product.creatorContentTags.join(" · ")
+                            : "No tags"}
                         </p>
-                        <ul>
-                          {(pricing.variants || []).map((variant) => (
-                            <li key={variant.baseVariantId || variant.size}>
-                              {variant.size || "Variant"}: {variant.basePrice} → {variant.finalPrice} {pricing.currencyCode || ""}
-                            </li>
-                          ))}
-                        </ul>
-                        <small>Publishing recalculates these prices from fresh Shopify and Admin data.</small>
+                        <Form method="post" className="creator-decision-form">
+                          <input
+                            type="hidden"
+                            name="creatorProductId"
+                            value={product.id}
+                          />
+                          <label>
+                            <span>
+                              {t(
+                                "admin.generated.creator_products.creator_content_tags_maximum_5_comma_separated_7f54fc1",
+                              )}
+                            </span>
+                            <input
+                              name="creatorContentTags"
+                              defaultValue={product.creatorContentTags.join(
+                                ", ",
+                              )}
+                              maxLength={164}
+                            />
+                          </label>
+                          <label>
+                            <input
+                              type="hidden"
+                              name="creatorContentHiddenByAdmin"
+                              value="false"
+                            />
+                            <input
+                              type="checkbox"
+                              name="creatorContentHiddenByAdmin"
+                              value="true"
+                              defaultChecked={
+                                product.creatorContentHiddenByAdmin
+                              }
+                            />{" "}
+                            {t(
+                              "admin.generated.creator_products.hide_from_creator_content_only_98c879b",
+                            )}
+                          </label>
+                          <SubmitButton
+                            name="decision"
+                            value="UPDATE_CREATOR_CONTENT"
+                          >
+                            {t(
+                              "admin.generated.creator_products.save_creator_content_settings_304a7ef",
+                            )}
+                          </SubmitButton>
+                        </Form>
+                      </div>
+                      {product.rejectionReason ? (
+                        <p>
+                          {t(
+                            "admin.generated.creator_products.rejection_reason_0b74751",
+                          )}
+                          {product.rejectionReason}
+                        </p>
+                      ) : null}
+                    </div>
+                    {product.status === "PENDING" ? (
+                      <div className="creator-review-actions">
+                        <Form method="post" className="creator-decision-form">
+                          <input
+                            type="hidden"
+                            name="creatorProductId"
+                            value={product.id}
+                          />
+                          <label>
+                            <span>
+                              {t(
+                                "admin.generated.creator_products.rejection_reason_ee59042",
+                              )}
+                            </span>
+                            <input
+                              name="rejectionReason"
+                              placeholder={t(
+                                "admin.generated.creator_products.required_only_when_rejecting_0ffe6d3",
+                              )}
+                            />
+                          </label>
+                          <div>
+                            <SubmitButton
+                              name="decision"
+                              value="PUBLISHED"
+                              confirmMessage="Approve and publish this Creator Product with the displayed production cost baked into every Shopify variant price?"
+                            >
+                              {t(
+                                "admin.generated.creator_products.approve_7b2c7f1",
+                              )}
+                            </SubmitButton>
+                            <SubmitButton
+                              name="decision"
+                              value="REJECTED"
+                              confirmMessage="Reject this Creator Product? The reason will be shown to the creator."
+                            >
+                              {t(
+                                "admin.generated.creator_products.reject_2b03b59",
+                              )}
+                            </SubmitButton>
+                          </div>
+                        </Form>
                       </div>
                     ) : null}
-                    <div className="creator-pricing-preview">
-                      <p>
-                        Creator Content: <strong>{product.creatorContentOptIn ? "Yes" : "No"}</strong>
-                        {product.creatorContentHiddenByAdmin ? " · Hidden by admin" : ""}
-                      </p>
-                      <p>
-                        Tags: {product.creatorContentTags.length
-                          ? product.creatorContentTags.join(" · ")
-                          : "No tags"}
-                      </p>
-                      <Form method="post" className="creator-decision-form">
-                        <input type="hidden" name="creatorProductId" value={product.id} />
-                        <label>
-                          <span>Creator Content tags (maximum 5, comma separated)</span>
+                    {["PUBLISHED", "DRAFT", "REJECTED", "ARCHIVED"].includes(
+                      product.status,
+                    ) ? (
+                      <div className="creator-review-actions">
+                        <Form method="post" className="creator-decision-form">
                           <input
-                            name="creatorContentTags"
-                            defaultValue={product.creatorContentTags.join(", ")}
-                            maxLength={164}
+                            type="hidden"
+                            name="creatorProductId"
+                            value={product.id}
                           />
-                        </label>
-                        <label>
-                          <input type="hidden" name="creatorContentHiddenByAdmin" value="false" />
-                          <input
-                            type="checkbox"
-                            name="creatorContentHiddenByAdmin"
-                            value="true"
-                            defaultChecked={product.creatorContentHiddenByAdmin}
-                          />{" "}
-                          Hide from Creator Content only
-                        </label>
-                        <SubmitButton name="decision" value="UPDATE_CREATOR_CONTENT">
-                          Save Creator Content settings
-                        </SubmitButton>
-                      </Form>
-                    </div>
-                    {product.rejectionReason ? (
-                      <p>Rejection reason: {product.rejectionReason}</p>
+                          <p>
+                            {t(
+                              "admin.generated.creator_products.cleanup_checks_linked_orders_and_financial_history_bef_6341e39",
+                            )}
+                          </p>
+                          <div>
+                            {product.status !== "ARCHIVED" ? (
+                              <SubmitButton
+                                name="decision"
+                                value="ARCHIVE"
+                                confirmMessage="Archive this Creator Product? It will leave normal active views and public purchase flow while history is preserved."
+                              >
+                                {t(
+                                  "admin.generated.creator_products.archive_2621c6f",
+                                )}
+                              </SubmitButton>
+                            ) : null}
+                            {["DRAFT", "REJECTED", "ARCHIVED"].includes(
+                              product.status,
+                            ) ? (
+                              <SubmitButton
+                                name="decision"
+                                value="DELETE"
+                                confirmMessage="Permanently delete this Creator Product only if it has no order or financial dependencies?"
+                              >
+                                {t(
+                                  "admin.generated.creator_products.delete_if_safe_bbbc6d4",
+                                )}
+                              </SubmitButton>
+                            ) : null}
+                          </div>
+                        </Form>
+                      </div>
                     ) : null}
-                  </div>
-                  {product.status === "PENDING" ? (
-                    <div className="creator-review-actions">
-                      <Form method="post" className="creator-decision-form">
-                        <input
-                          type="hidden"
-                          name="creatorProductId"
-                          value={product.id}
-                        />
-                        <label>
-                          <span>Rejection reason</span>
-                          <input
-                            name="rejectionReason"
-                            placeholder="Required only when rejecting"
-                          />
-                        </label>
-                        <div>
-                          <SubmitButton
-                            name="decision"
-                            value="PUBLISHED"
-                            confirmMessage="Approve and publish this Creator Product with the displayed production cost baked into every Shopify variant price?"
-                          >
-                            Approve
-                          </SubmitButton>
-                          <SubmitButton
-                            name="decision"
-                            value="REJECTED"
-                            confirmMessage="Reject this Creator Product? The reason will be shown to the creator."
-                          >
-                            Reject
-                          </SubmitButton>
-                        </div>
-                      </Form>
-                    </div>
-                  ) : null}
-                  {["PUBLISHED", "DRAFT", "REJECTED", "ARCHIVED"].includes(product.status) ? (
-                    <div className="creator-review-actions">
-                      <Form method="post" className="creator-decision-form">
-                        <input type="hidden" name="creatorProductId" value={product.id} />
-                        <p>Cleanup checks linked orders and financial history before any hard deletion.</p>
-                        <div>
-                          {product.status !== "ARCHIVED" ? (
-                            <SubmitButton name="decision" value="ARCHIVE" confirmMessage="Archive this Creator Product? It will leave normal active views and public purchase flow while history is preserved.">Archive</SubmitButton>
-                          ) : null}
-                          {["DRAFT", "REJECTED", "ARCHIVED"].includes(product.status) ? (
-                            <SubmitButton name="decision" value="DELETE" confirmMessage="Permanently delete this Creator Product only if it has no order or financial dependencies?">Delete if safe</SubmitButton>
-                          ) : null}
-                        </div>
-                      </Form>
-                    </div>
-                  ) : null}
-                </article>
+                  </article>
                 );
               })}
             </div>
           ) : (
             <div className="dashboard-empty">
-              <strong>No Creator Products found.</strong>
+              <strong>
+                {t(
+                  "admin.generated.creator_products.no_creator_products_found_9900df4",
+                )}
+              </strong>
               <span className="dashboard-muted">
-                Submitted creator products will appear here for review.
+                {t(
+                  "admin.generated.creator_products.submitted_creator_products_will_appear_here_for_review_4fc9380",
+                )}
               </span>
             </div>
           )}
@@ -392,5 +555,10 @@ export default function CreatorProductsAdmin() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Creator Products" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t("admin.generated.creator_products.creator_products_79084b1")}
+    />
+  );
 }

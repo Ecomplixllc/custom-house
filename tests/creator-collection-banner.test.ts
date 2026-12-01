@@ -747,10 +747,10 @@ test("admin creator list and detail expose read-only collection banner status", 
   assert.match(route, /bannerTitle: true/);
   assert.match(route, /bannerSubtitle: true/);
   assert.match(route, /bannerUpdatedAt: true/);
-  assert.match(route, /Collection Banner/);
+  assert.match(route, /admin\.generated\.creators\.collection_banner_a2454e6/);
   assert.match(route, /creator-banner-preview/);
-  assert.match(route, /Banner configured/);
-  assert.match(route, /No banner/);
+  assert.match(route, /admin\.generated\.creators\.banner_configured_b06a7c5/);
+  assert.match(route, /admin\.generated\.creators\.no_banner_24a84dd/);
   assert.doesNotMatch(route, /name="bannerImage"/);
   assert.match(styles, /\.creator-banner-preview/);
 });

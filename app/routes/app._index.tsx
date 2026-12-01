@@ -1,4 +1,8 @@
-import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  ActionFunctionArgs,
+  HeadersFunction,
+  LoaderFunctionArgs,
+} from "react-router";
 import { Form, Link, useLoaderData } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AdminStyles, SafeAdminError } from "../components/admin-ui";
@@ -115,43 +119,49 @@ function readableAction(action: string, entityType: string, locale: AppLocale) {
       "privacy.data_request": "Dataskyddsbegäran registrerad",
     },
     en: {
-    "application.approved": "Creator application approved",
-    "application.rejected": "Creator application rejected",
-    "application.submitted": "New creator application submitted",
-    "creator.application.submitted": "New creator application submitted",
-    "creator.application.resubmitted": "Creator application resubmitted",
-    "creator.application.rejected": "Creator application rejected",
-    "creator.approved": "Creator approved",
-    "creator.reactivated": "Creator reactivated",
-    "creator.suspended": "Creator suspended",
-    "submission.approved": "Design submission approved",
-    "submission.published": "Product published",
-    "submission.rejected": "Design submission rejected",
-    "submission.failed": "Publishing job failed",
-    "privacy.data_request": "Privacy data request recorded",
+      "application.approved": "Creator application approved",
+      "application.rejected": "Creator application rejected",
+      "application.submitted": "New creator application submitted",
+      "creator.application.submitted": "New creator application submitted",
+      "creator.application.resubmitted": "Creator application resubmitted",
+      "creator.application.rejected": "Creator application rejected",
+      "creator.approved": "Creator approved",
+      "creator.reactivated": "Creator reactivated",
+      "creator.suspended": "Creator suspended",
+      "submission.approved": "Design submission approved",
+      "submission.published": "Product published",
+      "submission.rejected": "Design submission rejected",
+      "submission.failed": "Publishing job failed",
+      "privacy.data_request": "Privacy data request recorded",
     },
   };
-  return labels[locale][action] ??
+  return (
+    labels[locale][action] ??
     (locale === "en"
       ? `${action.replaceAll(".", " ")} on ${entityType}`
-      : `${action.replaceAll(".", " ")} för ${entityType}`);
+      : `${action.replaceAll(".", " ")} för ${entityType}`)
+  );
 }
 
 function timeAgo(date: Date, locale: AppLocale) {
   const seconds = Math.max(1, Math.floor((Date.now() - date.getTime()) / 1000));
   if (seconds < 60) return translate(locale, "admin.dashboard.justNow");
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return translate(
-    locale,
-    minutes === 1 ? "admin.dashboard.minuteAgo" : "admin.dashboard.minutesAgo",
-    { count: minutes },
-  );
+  if (minutes < 60)
+    return translate(
+      locale,
+      minutes === 1
+        ? "admin.dashboard.minuteAgo"
+        : "admin.dashboard.minutesAgo",
+      { count: minutes },
+    );
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return translate(
-    locale,
-    hours === 1 ? "admin.dashboard.hourAgo" : "admin.dashboard.hoursAgo",
-    { count: hours },
-  );
+  if (hours < 24)
+    return translate(
+      locale,
+      hours === 1 ? "admin.dashboard.hourAgo" : "admin.dashboard.hoursAgo",
+      { count: hours },
+    );
   const days = Math.floor(hours / 24);
   return translate(
     locale,
@@ -170,7 +180,10 @@ export async function action({ request }: ActionFunctionArgs) {
   const form = await request.formData();
   const intent = String(form.get("intent") || "");
   if (intent === "MARK_NOTIFICATION_READ") {
-    await markAdminNotificationRead(session.shop, String(form.get("notificationId") || ""));
+    await markAdminNotificationRead(
+      session.shop,
+      String(form.get("notificationId") || ""),
+    );
     return { ok: true };
   }
   if (intent === "MARK_ALL_NOTIFICATIONS_READ") {
@@ -393,7 +406,11 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const orderValues = days.map(
     (date) => ordersByDay.get(dayKey(date))?.size ?? 0,
   );
-  const chartMax = Math.max(...salesValues, ...orderValues.map((v) => v * 100), 1);
+  const chartMax = Math.max(
+    ...salesValues,
+    ...orderValues.map((v) => v * 100),
+    1,
+  );
   const statusTotal = Math.max(totalCreators, 1);
   const statusCounts = new Map(
     creatorStatus.map((status) => [status.status, status._count._all]),
@@ -501,9 +518,15 @@ export async function loader({ request }: LoaderFunctionArgs) {
       },
     ],
     chart: {
-      labels: [days[0], days[5], days[10], days[15], days[20], days[25], days[29]].map(
-        (date) => monthDay(date, locale),
-      ),
+      labels: [
+        days[0],
+        days[5],
+        days[10],
+        days[15],
+        days[20],
+        days[25],
+        days[29],
+      ].map((date) => monthDay(date, locale)),
       salesPoints: makeLinePoints(salesValues, chartMax),
       orderPoints: makeLinePoints(
         orderValues.map((value) => value * 100),
@@ -549,7 +572,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
         ? "danger"
         : item.action.includes("rejected")
           ? "danger"
-          : item.action.includes("approved") || item.action.includes("published") || item.action.includes("reactivated")
+          : item.action.includes("approved") ||
+              item.action.includes("published") ||
+              item.action.includes("reactivated")
             ? "success"
             : item.action.includes("submitted")
               ? "warning"
@@ -561,8 +586,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       inProduction: creatorOrderStatusCounts.get("IN_PRODUCTION") || 0,
       recent: recentCreatorOrders,
     },
-    notificationCount:
-      unreadNotifications,
+    notificationCount: unreadNotifications,
     notificationBadge: compactCount(unreadNotifications),
     notifications: notifications.map((item) => ({
       id: item.id,
@@ -577,7 +601,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
 export default function Dashboard() {
   const data = useLoaderData<typeof loader>();
-  const { t } = useLocalization();
+  const { t, text } = useLocalization();
   const localizedPath = (path: string) =>
     `${path}${path.includes("?") ? "&" : "?"}locale=${data.locale}`;
   const conicStops = data.status
@@ -587,10 +611,7 @@ export default function Dashboard() {
         const to = from + item.percent;
         return {
           offset: to,
-          stops: [
-            ...parts.stops,
-            `${item.color} ${from}% ${to}%`,
-          ],
+          stops: [...parts.stops, `${item.color} ${from}% ${to}%`],
         };
       },
       { offset: 0, stops: [] as string[] },
@@ -612,16 +633,25 @@ export default function Dashboard() {
               {data.dateRange}
             </button>
             <details className="admin-notification-menu">
-              <summary className="admin-bell-button" aria-label={t("admin.dashboard.notificationsAria")}>
+              <summary
+                className="admin-bell-button"
+                aria-label={t("admin.dashboard.notificationsAria")}
+              >
                 <span className="admin-bell-icon" aria-hidden="true" />
-                {data.notificationBadge ? <strong>{data.notificationBadge}</strong> : null}
+                {data.notificationBadge ? (
+                  <strong>{data.notificationBadge}</strong>
+                ) : null}
               </summary>
               <div className="admin-notification-panel">
                 <header>
                   <h2>{t("admin.dashboard.notifications")}</h2>
                   {data.notificationCount > 0 ? (
                     <Form method="post">
-                      <button type="submit" name="intent" value="MARK_ALL_NOTIFICATIONS_READ">
+                      <button
+                        type="submit"
+                        name="intent"
+                        value="MARK_ALL_NOTIFICATIONS_READ"
+                      >
                         {t("admin.dashboard.markAllRead")}
                       </button>
                     </Form>
@@ -637,28 +667,43 @@ export default function Dashboard() {
                         <span aria-hidden="true" />
                         <div>
                           <strong>{item.title}</strong>
-                          <p>{item.message}</p>
+                          <p>{text(item.message)}</p>
                           <small>{item.time}</small>
                         </div>
                         <Form method="post">
-                          <input type="hidden" name="notificationId" value={item.id} />
-                          <button type="submit" name="intent" value="MARK_NOTIFICATION_READ">
+                          <input
+                            type="hidden"
+                            name="notificationId"
+                            value={item.id}
+                          />
+                          <button
+                            type="submit"
+                            name="intent"
+                            value="MARK_NOTIFICATION_READ"
+                          >
                             {t("admin.dashboard.read")}
                           </button>
                         </Form>
-                        <Link to={localizedPath(item.actionUrl)}>{t("admin.dashboard.open")}</Link>
+                        <Link to={localizedPath(item.actionUrl)}>
+                          {t("admin.dashboard.open")}
+                        </Link>
                       </article>
                     ))}
                   </div>
                 ) : (
-                  <p className="admin-notification-empty">{t("admin.dashboard.noNotifications")}</p>
+                  <p className="admin-notification-empty">
+                    {t("admin.dashboard.noNotifications")}
+                  </p>
                 )}
               </div>
             </details>
           </div>
         </header>
 
-        <section className="admin-kpi-grid" aria-label={t("admin.dashboard.metricsAria")}>
+        <section
+          className="admin-kpi-grid"
+          aria-label={t("admin.dashboard.metricsAria")}
+        >
           {data.metrics.map((metric) => (
             <article className="admin-kpi-card" key={metric.label}>
               <span
@@ -693,10 +738,20 @@ export default function Dashboard() {
                 <span>{data.chart.midLabel}</span>
                 <span>$0</span>
               </div>
-              <svg viewBox="0 0 560 190" role="img" aria-label={t("admin.dashboard.salesOrdersChart")}>
+              <svg
+                viewBox="0 0 560 190"
+                role="img"
+                aria-label={t("admin.dashboard.salesOrdersChart")}
+              >
                 <path d="M0 40H560M0 95H560M0 150H560" />
-                <polyline className="admin-chart-orders" points={data.chart.orderPoints} />
-                <polyline className="admin-chart-sales" points={data.chart.salesPoints} />
+                <polyline
+                  className="admin-chart-orders"
+                  points={data.chart.orderPoints}
+                />
+                <polyline
+                  className="admin-chart-sales"
+                  points={data.chart.salesPoints}
+                />
               </svg>
             </div>
             <div className="admin-chart-labels">
@@ -736,7 +791,9 @@ export default function Dashboard() {
         <section className="admin-panel admin-activity-panel">
           <div className="admin-panel-heading">
             <h2>{t("admin.dashboard.recentCreatorOrders")}</h2>
-            <Link to={localizedPath("/app/creator-orders")}>{t("admin.dashboard.viewAll")}</Link>
+            <Link to={localizedPath("/app/creator-orders")}>
+              {t("admin.dashboard.viewAll")}
+            </Link>
           </div>
           <div className="dashboard-metric-grid">
             <div className="dashboard-metric-card">
@@ -763,7 +820,9 @@ export default function Dashboard() {
                   <p>
                     {item.orderName} - {item.design}
                   </p>
-                  <Link to={localizedPath(`/app/creator-orders/${item.id}`)}>{item.creator}</Link>
+                  <Link to={localizedPath(`/app/creator-orders/${item.id}`)}>
+                    {item.creator}
+                  </Link>
                   <time>
                     {item.status} | {item.commission}
                   </time>
@@ -783,7 +842,9 @@ export default function Dashboard() {
         <section className="admin-panel admin-activity-panel">
           <div className="admin-panel-heading">
             <h2>{t("admin.dashboard.recentActivity")}</h2>
-            <Link to={localizedPath("/app/creators")}>{t("admin.dashboard.viewAllActivity")}</Link>
+            <Link to={localizedPath("/app/creators")}>
+              {t("admin.dashboard.viewAllActivity")}
+            </Link>
           </div>
           {data.activity.length ? (
             <div className="admin-activity-list">
@@ -793,7 +854,7 @@ export default function Dashboard() {
                     className={`admin-activity-icon admin-activity-icon--${item.tone}`}
                     aria-hidden="true"
                   />
-                  <p>{item.message}</p>
+                  <p>{text(item.message)}</p>
                   <Link to={localizedPath("/app/creators")}>{item.actor}</Link>
                   <time>{item.time}</time>
                 </article>
@@ -807,7 +868,10 @@ export default function Dashboard() {
               </span>
             </div>
           )}
-          <Link className="admin-activity-more" to={localizedPath("/app/creators")}>
+          <Link
+            className="admin-activity-more"
+            to={localizedPath("/app/creators")}
+          >
             {t("admin.dashboard.viewAllActivity")}
           </Link>
         </section>
@@ -817,7 +881,10 @@ export default function Dashboard() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Custom House" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError heading={t("admin.generated.index.custom_house_75825dd")} />
+  );
 }
 
 export const headers: HeadersFunction = (args) => boundary.headers(args);

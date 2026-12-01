@@ -18,6 +18,7 @@ import {
 } from "../services/creator-orders.server";
 import { creatorEarning } from "../services/creator-sales";
 import { creatorProductionMetadataFromAttributes } from "../services/creator-production-metadata";
+import { useLocalization } from "../localization";
 
 function statusLabel(status: string) {
   return status
@@ -28,12 +29,17 @@ function statusLabel(status: string) {
 
 function shortId(value: string | null | undefined) {
   if (!value) return "-";
-  return value.length > 18 ? `${value.slice(0, 10)}...${value.slice(-6)}` : value;
+  return value.length > 18
+    ? `${value.slice(0, 10)}...${value.slice(-6)}`
+    : value;
 }
 
-function dateLabel(value: string | Date | null | undefined) {
+function dateLabel(
+  value: string | Date | null | undefined,
+  languageTag: string,
+) {
   if (!value) return "-";
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat(languageTag, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -64,10 +70,17 @@ function parseFilenameFromContentDisposition(value: string | null) {
       return encoded.replace(/^"|"$/g, "");
     }
   }
-  return value.match(/filename="([^"]+)"/i)?.[1] || value.match(/filename=([^;]+)/i)?.[1]?.trim() || null;
+  return (
+    value.match(/filename="([^"]+)"/i)?.[1] ||
+    value.match(/filename=([^;]+)/i)?.[1]?.trim() ||
+    null
+  );
 }
 
-function fallbackProductionFilename(format: ProductionFileFormat, contentType: string) {
+function fallbackProductionFilename(
+  format: ProductionFileFormat,
+  contentType: string,
+) {
   if (format === "pdf") return "creator-design.pdf";
   return contentType.includes("application/zip")
     ? "creator-design-png.zip"
@@ -80,7 +93,10 @@ function productionFileAcceptHeader(format: ProductionFileFormat) {
     : "image/png, application/zip, application/octet-stream";
 }
 
-function productionFileSuccessMessage(format: ProductionFileFormat, contentType: string) {
+function productionFileSuccessMessage(
+  format: ProductionFileFormat,
+  contentType: string,
+) {
   if (format === "pdf") return "PDF downloaded";
   return contentType.includes("application/zip")
     ? "PNG package downloaded"
@@ -88,7 +104,10 @@ function productionFileSuccessMessage(format: ProductionFileFormat, contentType:
 }
 
 function productionFileErrorMessage(code: string) {
-  if (code === "AUTH_OR_HTML_RESPONSE" || code === "PRODUCTION_FILE_AUTH_HTML_RESPONSE") {
+  if (
+    code === "AUTH_OR_HTML_RESPONSE" ||
+    code === "PRODUCTION_FILE_AUTH_HTML_RESPONSE"
+  ) {
     return "Your Shopify Admin session needs to be refreshed.";
   }
   if (code === "PITCHPRINT_PROJECT_MISSING") {
@@ -154,8 +173,9 @@ async function downloadCreatorProductionFile({
 
   const blob = await response.blob();
   const filename =
-    parseFilenameFromContentDisposition(response.headers.get("content-disposition")) ||
-    fallbackProductionFilename(format, contentType);
+    parseFilenameFromContentDisposition(
+      response.headers.get("content-disposition"),
+    ) || fallbackProductionFilename(format, contentType);
   const blobUrl = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = blobUrl;
@@ -172,7 +192,9 @@ async function downloadCreatorProductionFile({
 
 function legalStatusActions(status: string) {
   if (status === "NEW") {
-    return [{ value: "READY_FOR_PRODUCTION", label: "Mark Ready for Production" }];
+    return [
+      { value: "READY_FOR_PRODUCTION", label: "Mark Ready for Production" },
+    ];
   }
   if (status === "READY_FOR_PRODUCTION") {
     return [{ value: "IN_PRODUCTION", label: "Mark In Production" }];
@@ -227,7 +249,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
   );
   return {
     shop: session.shop,
-    shopifyOrderUrl: shopifyAdminOrderUrl(session.shop, result.item.shopifyOrderId),
+    shopifyOrderUrl: shopifyAdminOrderUrl(
+      session.shop,
+      result.item.shopifyOrderId,
+    ),
     shopifyOrder: shopify.order,
     shopifyLineItem: shopify.lineItem,
     shopifyDiagnostics: shopify.diagnostics,
@@ -247,7 +272,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
         result.item.customerDisplayNameSnapshot || "Managed in Shopify",
       variantTitle: creatorOrderVariantLabel(result.item),
       quantity: result.item.quantity,
-      unitPrice: formatDecimalMoney(result.item.unitPrice, result.item.currencyCode),
+      unitPrice: formatDecimalMoney(
+        result.item.unitPrice,
+        result.item.currencyCode,
+      ),
       lineSubtotal: formatDecimalMoney(
         result.item.lineSubtotal,
         result.item.currencyCode,
@@ -302,7 +330,10 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
             commission: formatDecimalMoney(commission!, sale.currencyCode),
             adjustments: sale.adjustments.map((adjustment) => ({
               id: adjustment.id,
-              amount: formatDecimalMoney(adjustment.salesAmount, sale.currencyCode),
+              amount: formatDecimalMoney(
+                adjustment.salesAmount,
+                sale.currencyCode,
+              ),
               quantity: adjustment.quantity,
               createdAt: adjustment.createdAt,
             })),
@@ -328,8 +359,16 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function CreatorOrderDetail() {
-  const { order, shopifyOrder, shopifyLineItem, shopifyDiagnostics, shopifyOrderUrl, publicCollectionUrl, publicProductUrl } =
-    useLoaderData<typeof loader>();
+  const { languageTag, t, text } = useLocalization();
+  const {
+    order,
+    shopifyOrder,
+    shopifyLineItem,
+    shopifyDiagnostics,
+    shopifyOrderUrl,
+    publicCollectionUrl,
+    publicProductUrl,
+  } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const [downloading, setDownloading] = useState<DownloadState>(null);
   const [downloadMessage, setDownloadMessage] = useState<string | null>(null);
@@ -338,7 +377,8 @@ export default function CreatorOrderDetail() {
     shopifyOrder?.customer?.displayName ||
     shopifyOrder?.shippingAddress?.name ||
     order.customerSnapshot;
-  const customerEmail = shopifyOrder?.customer?.email || shopifyOrder?.email || null;
+  const customerEmail =
+    shopifyOrder?.customer?.email || shopifyOrder?.email || null;
   const customerPhone =
     shopifyOrder?.customer?.phone ||
     shopifyOrder?.phone ||
@@ -382,26 +422,61 @@ export default function CreatorOrderDetail() {
   }
 
   return (
-    <s-page heading="Creator Order">
+    <s-page
+      heading={t("admin.generated.creator_orders_id.creator_order_99cc08d")}
+    >
       <AdminStyles />
-      <div className="creator-admin-page creator-order-detail-page" data-page="creator-order-detail">
+      <div
+        className="creator-admin-page creator-order-detail-page"
+        data-page="creator-order-detail"
+      >
         <header className="creator-order-detail-header">
           <div>
-            <nav className="creator-orders-breadcrumb" aria-label="Breadcrumb">
-              <Link to="/app" aria-label="Dashboard">Home</Link>
+            <nav
+              className="creator-orders-breadcrumb"
+              aria-label={t(
+                "admin.generated.creator_orders_id.breadcrumb_c766e66",
+              )}
+            >
+              <Link
+                to="/app"
+                aria-label={t(
+                  "admin.generated.creator_orders_id.dashboard_d87f47b",
+                )}
+              >
+                {t("admin.generated.creator_orders_id.home_70f8bb9")}
+              </Link>
               <span aria-hidden="true">&gt;</span>
-              <Link to="/app/creator-orders">Orders</Link>
+              <Link to="/app/creator-orders">
+                {t("admin.generated.creator_orders_id.orders_cded093")}
+              </Link>
               <span aria-hidden="true">&gt;</span>
-              <strong>Creator Order</strong>
+              <strong>
+                {t("admin.generated.creator_orders_id.creator_order_99cc08d")}
+              </strong>
             </nav>
-            <h1>Creator Order</h1>
+            <h1>
+              {t("admin.generated.creator_orders_id.creator_order_99cc08d")}
+            </h1>
           </div>
-          <Link className="creator-order-detail-menu" to="/app/creator-orders" aria-label="Back to Creator Orders">
-            <span>Back to Creator Orders</span>
+          <Link
+            className="creator-order-detail-menu"
+            to="/app/creator-orders"
+            aria-label={t(
+              "admin.generated.creator_orders_id.back_to_creator_orders_e04f939",
+            )}
+          >
+            <span>
+              {t(
+                "admin.generated.creator_orders_id.back_to_creator_orders_e04f939",
+              )}
+            </span>
           </Link>
         </header>
         {actionData?.message ? (
-          <div className="creator-admin-message">{actionData.message}</div>
+          <div className="creator-admin-message">
+            {text(actionData.message)}
+          </div>
         ) : null}
         {downloadMessage ? (
           <div className="creator-admin-message">{downloadMessage}</div>
@@ -415,43 +490,76 @@ export default function CreatorOrderDetail() {
         <section className="creator-order-detail-layout">
           <div className="creator-order-main-column">
             <article className="creator-admin-panel">
-              <h2>Customer & Shipping</h2>
+              <h2>
+                {t(
+                  "admin.generated.creator_orders_id.customer_shipping_cc85263",
+                )}
+              </h2>
               {shopifyOrder?.customer || shopifyOrder?.shippingAddress ? (
                 <div className="creator-order-customer-grid">
                   <div>
-                    <span className="creator-card-label">Customer</span>
+                    <span className="creator-card-label">
+                      {t("admin.generated.creator_orders_id.customer_0e85749")}
+                    </span>
                     <strong>{customerName}</strong>
                     <p>{customerEmail || "Email managed in Shopify"}</p>
                     <p>{customerPhone || "Phone managed in Shopify"}</p>
                   </div>
                   <div>
-                    <span className="creator-card-label">Shipping Address</span>
+                    <span className="creator-card-label">
+                      {t(
+                        "admin.generated.creator_orders_id.shipping_address_dbd7c38",
+                      )}
+                    </span>
                     {shippingLines.length ? (
                       shippingLines.map((line) => <p key={line}>{line}</p>)
                     ) : (
-                      <p>Shipping details are managed in Shopify.</p>
+                      <p>
+                        {t(
+                          "admin.generated.creator_orders_id.shipping_details_are_managed_in_shopify_22b39c0",
+                        )}
+                      </p>
                     )}
                   </div>
                 </div>
               ) : (
                 <div className="dashboard-empty">
-                  <strong>Customer details are managed in Shopify.</strong>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.customer_details_are_managed_in_shopify_7d80384",
+                    )}
+                  </strong>
                   <span className="dashboard-muted">
-                    Open the Shopify order for customer and shipping details, or configure protected customer data access.
+                    {t(
+                      "admin.generated.creator_orders_id.open_the_shopify_order_for_customer_and_shipping_detai_8a9ac16",
+                    )}
                   </span>
                 </div>
               )}
-              <a className="creator-action-link" href={shopifyOrderUrl} target="_blank" rel="noreferrer">
-                Open Shopify Order
+              <a
+                className="creator-action-link"
+                href={shopifyOrderUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t(
+                  "admin.generated.creator_orders_id.open_shopify_order_29fbb82",
+                )}
               </a>
             </article>
 
             <article className="creator-admin-panel creator-order-design-panel">
               <div>
-                <span className="creator-card-label">Creator Design</span>
+                <span className="creator-card-label">
+                  {t(
+                    "admin.generated.creator_orders_id.creator_design_1a45618",
+                  )}
+                </span>
                 <h2>{order.creatorProductTitle}</h2>
                 <p>
-                  Artwork identity is locked to the purchased PitchPrint project.
+                  {t(
+                    "admin.generated.creator_orders_id.artwork_identity_is_locked_to_the_purchased_pitchprint_116a46b",
+                  )}
                 </p>
               </div>
               {order.creatorPreviewUrl ? (
@@ -462,40 +570,97 @@ export default function CreatorOrderDetail() {
                 />
               ) : (
                 <div className="dashboard-empty">
-                  <strong>Design preview unavailable.</strong>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.design_preview_unavailable_4bba3cf",
+                    )}
+                  </strong>
                 </div>
               )}
               <div className="creator-order-info-grid">
-                <span><strong>Creator</strong>{order.creatorName}</span>
-                <span><strong>Variant</strong>{order.variantTitle}</span>
-                <span><strong>Quantity</strong>{order.quantity}</span>
-                <span><strong>Order Line</strong>{shopifyLineItem?.name || order.lineSubtotal}</span>
+                <span>
+                  <strong>
+                    {t("admin.generated.creator_orders_id.creator_817b79b")}
+                  </strong>
+                  {order.creatorName}
+                </span>
+                <span>
+                  <strong>
+                    {t("admin.generated.creator_orders_id.variant_cc91b1e")}
+                  </strong>
+                  {order.variantTitle}
+                </span>
+                <span>
+                  <strong>
+                    {t("admin.generated.creator_orders_id.quantity_44f6af6")}
+                  </strong>
+                  {order.quantity}
+                </span>
+                <span>
+                  <strong>
+                    {t("admin.generated.creator_orders_id.order_line_06b7d71")}
+                  </strong>
+                  {shopifyLineItem?.name || order.lineSubtotal}
+                </span>
                 {order.productionMetadata ? (
                   <>
-                    <span><strong>Color</strong>{order.productionMetadata.fixedColor || "-"}</span>
-                    <span><strong>Printing Method</strong>{order.productionMetadata.productionMethod || "-"}</span>
                     <span>
-                      <strong>Embroidery Artwork</strong>
-                      {order.productionMetadata.embroiderySubtype === "TEXT_ONLY"
+                      <strong>
+                        {t("admin.generated.creator_orders_id.color_1d0c830")}
+                      </strong>
+                      {order.productionMetadata.fixedColor || "-"}
+                    </span>
+                    <span>
+                      <strong>
+                        {t(
+                          "admin.generated.creator_orders_id.printing_method_212d080",
+                        )}
+                      </strong>
+                      {order.productionMetadata.productionMethod || "-"}
+                    </span>
+                    <span>
+                      <strong>
+                        {t(
+                          "admin.generated.creator_orders_id.embroidery_artwork_17f5bc4",
+                        )}
+                      </strong>
+                      {order.productionMetadata.embroiderySubtype ===
+                      "TEXT_ONLY"
                         ? "Text only"
-                        : order.productionMetadata.embroiderySubtype === "IMAGE_OR_LOGO"
+                        : order.productionMetadata.embroiderySubtype ===
+                            "IMAGE_OR_LOGO"
                           ? "Image / Logo"
                           : "-"}
                     </span>
-                    <span><strong>Designed Placements</strong>{order.productionMetadata.placementCount || "-"}</span>
+                    <span>
+                      <strong>
+                        {t(
+                          "admin.generated.creator_orders_id.designed_placements_f9bff92",
+                        )}
+                      </strong>
+                      {order.productionMetadata.placementCount || "-"}
+                    </span>
                   </>
                 ) : null}
               </div>
               <div className="creator-order-files">
                 <div>
-                  <span className="creator-card-label">Design Files</span>
+                  <span className="creator-card-label">
+                    {t(
+                      "admin.generated.creator_orders_id.design_files_a75749a",
+                    )}
+                  </span>
                   <strong>
                     {order.productionFiles.status === "Ready"
                       ? "PitchPrint project found"
                       : "Design file unavailable"}
                   </strong>
                   {order.productionFiles.status !== "Ready" ? (
-                    <p>No PitchPrint project was stored for this historical order.</p>
+                    <p>
+                      {t(
+                        "admin.generated.creator_orders_id.no_pitchprint_project_was_stored_for_this_historical_o_cc37119",
+                      )}
+                    </p>
                   ) : null}
                 </div>
                 <div className="creator-link-row">
@@ -505,7 +670,9 @@ export default function CreatorOrderDetail() {
                       type="button"
                       onClick={() => setPreviewOpen(true)}
                     >
-                      Preview Design
+                      {t(
+                        "admin.generated.creator_orders_id.preview_design_e29da94",
+                      )}
                     </button>
                   ) : null}
                   {order.productionFiles.pdfUrl ? (
@@ -515,7 +682,9 @@ export default function CreatorOrderDetail() {
                       disabled={downloading === "pdf"}
                       onClick={() => handleProductionFileDownload("pdf")}
                     >
-                      {downloading === "pdf" ? "Generating PDF..." : "Download PDF"}
+                      {downloading === "pdf"
+                        ? "Generating PDF..."
+                        : "Download PDF"}
                     </button>
                   ) : null}
                   {order.productionFiles.pngUrl ? (
@@ -535,25 +704,50 @@ export default function CreatorOrderDetail() {
             </article>
 
             <article className="creator-admin-panel">
-              <h2>Order Information</h2>
+              <h2>
+                {t(
+                  "admin.generated.creator_orders_id.order_information_0aacab8",
+                )}
+              </h2>
               <dl className="creator-detail-list">
-                <dt>Payment</dt>
-                <dd>{shopifyOrder?.displayFinancialStatus || "Managed in Shopify"}</dd>
-                <dt>Fulfillment</dt>
-                <dd>{shopifyOrder?.displayFulfillmentStatus || "Managed in Shopify"}</dd>
-                <dt>Unit Price</dt>
+                <dt>
+                  {t("admin.generated.creator_orders_id.payment_b41a92b")}
+                </dt>
+                <dd>
+                  {shopifyOrder?.displayFinancialStatus || "Managed in Shopify"}
+                </dd>
+                <dt>
+                  {t("admin.generated.creator_orders_id.fulfillment_3ce37f1")}
+                </dt>
+                <dd>
+                  {shopifyOrder?.displayFulfillmentStatus ||
+                    "Managed in Shopify"}
+                </dd>
+                <dt>
+                  {t("admin.generated.creator_orders_id.unit_price_1eea68d")}
+                </dt>
                 <dd>{order.unitPrice}</dd>
-                <dt>Line Subtotal</dt>
+                <dt>
+                  {t("admin.generated.creator_orders_id.line_subtotal_a6a6dc6")}
+                </dt>
                 <dd>{order.lineSubtotal}</dd>
-                <dt>Shopify Created</dt>
-                <dd>{dateLabel(shopifyOrder?.createdAt)}</dd>
+                <dt>
+                  {t(
+                    "admin.generated.creator_orders_id.shopify_created_82d1a35",
+                  )}
+                </dt>
+                <dd>{dateLabel(shopifyOrder?.createdAt, languageTag)}</dd>
               </dl>
             </article>
           </div>
 
           <aside className="creator-order-side-column">
             <article className="creator-admin-panel creator-order-sticky">
-              <h2>Production Status</h2>
+              <h2>
+                {t(
+                  "admin.generated.creator_orders_id.production_status_d5847a4",
+                )}
+              </h2>
               <span
                 className={`creator-order-badge creator-order-badge--${order.productionStatus.toLowerCase()}`}
               >
@@ -561,7 +755,11 @@ export default function CreatorOrderDetail() {
               </span>
               <Form method="post" className="creator-decision-form">
                 <label>
-                  <span>Internal Production Notes</span>
+                  <span>
+                    {t(
+                      "admin.generated.creator_orders_id.internal_production_notes_81702e4",
+                    )}
+                  </span>
                   <textarea
                     name="productionNotes"
                     defaultValue={order.productionNotes}
@@ -570,8 +768,12 @@ export default function CreatorOrderDetail() {
                 </label>
                 <div className="creator-link-row">
                   {order.legalActions.map((action) => (
-                    <SubmitButton key={action.value} name="status" value={action.value}>
-                      {action.label}
+                    <SubmitButton
+                      key={action.value}
+                      name="status"
+                      value={action.value}
+                    >
+                      {text(action.label)}
                     </SubmitButton>
                   ))}
                   {order.productionStatus !== "FULFILLED" &&
@@ -579,40 +781,66 @@ export default function CreatorOrderDetail() {
                     <SubmitButton
                       name="status"
                       value="CANCELLED"
-                      confirmMessage="Cancel this creator order production item?"
+                      confirmMessage={t("admin.orders.cancelProductionConfirm")}
                     >
-                      Cancel
+                      {t("admin.generated.creator_orders_id.cancel_77dfd21")}
                     </SubmitButton>
                   ) : null}
-                  <SubmitButton>Save Note</SubmitButton>
+                  <SubmitButton>
+                    {t("admin.generated.creator_orders_id.save_note_8d554b2")}
+                  </SubmitButton>
                 </div>
               </Form>
             </article>
 
             <article className="creator-admin-panel">
-              <h2>Commission</h2>
+              <h2>
+                {t("admin.generated.creator_orders_id.commission_4bfc46b")}
+              </h2>
               {order.sale ? (
                 <dl className="creator-detail-list">
-                  <dt>Sale Value</dt>
+                  <dt>
+                    {t("admin.generated.creator_orders_id.sale_value_f9a6c53")}
+                  </dt>
                   <dd>{order.sale.gross}</dd>
-                  <dt>Adjustment</dt>
+                  <dt>
+                    {t("admin.generated.creator_orders_id.adjustment_7f0496a")}
+                  </dt>
                   <dd>{order.sale.refunded}</dd>
-                  <dt>Net Sale</dt>
+                  <dt>
+                    {t("admin.generated.creator_orders_id.net_sale_8cc18b0")}
+                  </dt>
                   <dd>{order.sale.net}</dd>
-                  <dt>Commission Rate</dt>
+                  <dt>
+                    {t(
+                      "admin.generated.creator_orders_id.commission_rate_90b3856",
+                    )}
+                  </dt>
                   <dd>{order.sale.commissionRatePercent}%</dd>
-                  <dt>Creator Earning</dt>
+                  <dt>
+                    {t(
+                      "admin.generated.creator_orders_id.creator_earning_3ed1092",
+                    )}
+                  </dt>
                   <dd>{order.sale.commission}</dd>
-                  <dt>Payout</dt>
-                  <dd>Pending</dd>
+                  <dt>
+                    {t("admin.generated.creator_orders_id.payout_9bb3969")}
+                  </dt>
+                  <dd>
+                    {t("admin.generated.creator_orders_id.pending_96f608c")}
+                  </dd>
                 </dl>
               ) : (
-                <div className="dashboard-empty">CreatorSale missing.</div>
+                <div className="dashboard-empty">
+                  {t(
+                    "admin.generated.creator_orders_id.creatorsale_missing_3bd849d",
+                  )}
+                </div>
               )}
             </article>
 
             <article className="creator-admin-panel">
-              <h2>Creator</h2>
+              <h2>{t("admin.generated.creator_orders_id.creator_817b79b")}</h2>
               <div className="creator-application-main">
                 {order.creator.profileImageUrl ? (
                   <img src={order.creator.profileImageUrl} alt="" />
@@ -626,66 +854,156 @@ export default function CreatorOrderDetail() {
               </div>
               <div className="creator-link-row">
                 <Link className="creator-action-link" to="/app/creators">
-                  View Creator
+                  {t("admin.generated.creator_orders_id.view_creator_5c25f0b")}
                 </Link>
-                <Link className="creator-action-link" to="/app/creator-products?status=ALL">
-                  View CreatorProduct
+                <Link
+                  className="creator-action-link"
+                  to="/app/creator-products?status=ALL"
+                >
+                  {t(
+                    "admin.generated.creator_orders_id.view_creatorproduct_2d1642e",
+                  )}
                 </Link>
                 {publicProductUrl ? (
                   <a className="creator-action-link" href={publicProductUrl}>
-                    View Public Product
+                    {t(
+                      "admin.generated.creator_orders_id.view_public_product_0d457fa",
+                    )}
                   </a>
                 ) : null}
                 {publicCollectionUrl ? (
                   <a className="creator-action-link" href={publicCollectionUrl}>
-                    View Creator Collection
+                    {t(
+                      "admin.generated.creator_orders_id.view_creator_collection_c80f591",
+                    )}
                   </a>
                 ) : null}
               </div>
             </article>
 
             <article className="creator-admin-panel">
-              <h2>Timeline</h2>
+              <h2>{t("admin.generated.creator_orders_id.timeline_018514a")}</h2>
               <ol className="creator-order-timeline">
-                <li><strong>Order received</strong><span>{dateLabel(shopifyOrder?.createdAt)}</span></li>
-                <li><strong>Creator sale recorded</strong><span>{order.sale ? "Recorded" : "Missing"}</span></li>
-                <li><strong>Ready for production</strong><span>{dateLabel(order.readyAt)}</span></li>
-                <li><strong>Production started</strong><span>{dateLabel(order.productionStartedAt)}</span></li>
-                <li><strong>Fulfilled</strong><span>{dateLabel(order.fulfilledAt)}</span></li>
+                <li>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.order_received_4c8a5e5",
+                    )}
+                  </strong>
+                  <span>{dateLabel(shopifyOrder?.createdAt, languageTag)}</span>
+                </li>
+                <li>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.creator_sale_recorded_020ff63",
+                    )}
+                  </strong>
+                  <span>{order.sale ? "Recorded" : "Missing"}</span>
+                </li>
+                <li>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.ready_for_production_abb85d1",
+                    )}
+                  </strong>
+                  <span>{dateLabel(order.readyAt, languageTag)}</span>
+                </li>
+                <li>
+                  <strong>
+                    {t(
+                      "admin.generated.creator_orders_id.production_started_090d145",
+                    )}
+                  </strong>
+                  <span>{dateLabel(order.productionStartedAt, languageTag)}</span>
+                </li>
+                <li>
+                  <strong>
+                    {t("admin.generated.creator_orders_id.fulfilled_263ea20")}
+                  </strong>
+                  <span>{dateLabel(order.fulfilledAt, languageTag)}</span>
+                </li>
               </ol>
             </article>
           </aside>
         </section>
 
         <details className="creator-admin-details creator-admin-panel">
-          <summary>Diagnostics</summary>
+          <summary>
+            {t("admin.generated.creator_orders_id.diagnostics_3af2279")}
+          </summary>
           <dl className="creator-detail-list">
-            <dt>CreatorOrderItem ID</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.creatororderitem_id_3afd569",
+              )}
+            </dt>
             <dd>{order.id}</dd>
-            <dt>CreatorProduct ID</dt>
+            <dt>
+              {t("admin.generated.creator_orders_id.creatorproduct_id_a9f2c9b")}
+            </dt>
             <dd>{order.creatorProduct.id}</dd>
-            <dt>Creator ID</dt>
+            <dt>{t("admin.generated.creator_orders_id.creator_id_bba532d")}</dt>
             <dd>{order.creator.id}</dd>
-            <dt>Shopify order GID</dt>
+            <dt>
+              {t("admin.generated.creator_orders_id.shopify_order_gid_72219c4")}
+            </dt>
             <dd>{shopifyDiagnostics.normalizedOrderId}</dd>
-            <dt>Stored Shopify order ID</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.stored_shopify_order_id_3050e55",
+              )}
+            </dt>
             <dd>{order.shopifyOrderId}</dd>
-            <dt>Shopify line item ID</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.shopify_line_item_id_16527cb",
+              )}
+            </dt>
             <dd>{order.shopifyLineItemId}</dd>
-            <dt>PitchPrint project ID</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.pitchprint_project_id_f1c5273",
+              )}
+            </dt>
             <dd>{order.pitchprintProjectId || "-"}</dd>
-            <dt>PitchPrint design ID</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.pitchprint_design_id_6690752",
+              )}
+            </dt>
             <dd>{order.productionMetadata?.pitchprintDesignId || "-"}</dd>
-            <dt>PitchPrint master project ID</dt>
-            <dd>{order.productionMetadata?.pitchprintMasterProjectId || "-"}</dd>
-            <dt>Customer access</dt>
+            <dt>
+              {t(
+                "admin.generated.creator_orders_id.pitchprint_master_project_id_4239402",
+              )}
+            </dt>
             <dd>
-              Name: {shopifyDiagnostics.customerAvailable ? "Available" : "Not Available"}; Email:{" "}
-              {shopifyDiagnostics.customerEmailAvailable ? "Available" : "Not Available"}; Phone:{" "}
-              {shopifyDiagnostics.phoneAvailable ? "Available" : "Not Available"}; Shipping:{" "}
-              {shopifyDiagnostics.shippingAvailable ? "Available" : "Not Available"}
+              {order.productionMetadata?.pitchprintMasterProjectId || "-"}
             </dd>
-            <dt>Base Variant ID</dt>
+            <dt>
+              {t("admin.generated.creator_orders_id.customer_access_aaae346")}
+            </dt>
+            <dd>
+              {t("admin.generated.creator_orders_id.name_71dd2ef")}
+              {shopifyDiagnostics.customerAvailable
+                ? "Available"
+                : "Not Available"}
+              {t("admin.generated.creator_orders_id.email_abce86b")}{" "}
+              {shopifyDiagnostics.customerEmailAvailable
+                ? "Available"
+                : "Not Available"}
+              {t("admin.generated.creator_orders_id.phone_d6eb7a4")}{" "}
+              {shopifyDiagnostics.phoneAvailable
+                ? "Available"
+                : "Not Available"}
+              {t("admin.generated.creator_orders_id.shipping_ee23bd6")}{" "}
+              {shopifyDiagnostics.shippingAvailable
+                ? "Available"
+                : "Not Available"}
+            </dd>
+            <dt>
+              {t("admin.generated.creator_orders_id.base_variant_id_4f5b1cd")}
+            </dt>
             <dd>{shortId(order.baseShopifyVariantId)}</dd>
           </dl>
         </details>
@@ -694,12 +1012,16 @@ export default function CreatorOrderDetail() {
             className="creator-preview-modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Creator design preview"
+            aria-label={t(
+              "admin.generated.creator_orders_id.creator_design_preview_3cc1aac",
+            )}
           >
             <button
               className="creator-preview-modal-backdrop"
               type="button"
-              aria-label="Close preview"
+              aria-label={t(
+                "admin.generated.creator_orders_id.close_preview_baa5503",
+              )}
               onClick={() => setPreviewOpen(false)}
             />
             <div className="creator-preview-modal-content">
@@ -708,9 +1030,12 @@ export default function CreatorOrderDetail() {
                 type="button"
                 onClick={() => setPreviewOpen(false)}
               >
-                Close
+                {t("admin.generated.creator_orders_id.close_bbfa773")}
               </button>
-              <img src={order.creatorPreviewUrl} alt={order.creatorProductTitle} />
+              <img
+                src={order.creatorPreviewUrl}
+                alt={order.creatorProductTitle}
+              />
             </div>
           </div>
         ) : null}
@@ -720,5 +1045,10 @@ export default function CreatorOrderDetail() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Creator Order" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t("admin.generated.creator_orders_id.creator_order_99cc08d")}
+    />
+  );
 }

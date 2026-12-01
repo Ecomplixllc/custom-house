@@ -9,6 +9,7 @@ import {
   type FeaturedCreatorSummary,
 } from "../services/creator-content.server";
 import { DomainError } from "../services/domain";
+import { useLocalization } from "../localization";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
@@ -79,7 +80,12 @@ function CreatorIdentity({ creator }: { creator: FeaturedCreatorSummary }) {
 }
 
 export default function CreatorContentAdmin() {
-  const { candidates, selected: initialSelected, query } = useLoaderData<typeof loader>();
+  const { t, text } = useLocalization();
+  const {
+    candidates,
+    selected: initialSelected,
+    query,
+  } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const [selected, setSelected] = useState(initialSelected);
   const selectedIds = new Set(selected.map((creator) => creator.id));
@@ -102,7 +108,9 @@ export default function CreatorContentAdmin() {
   };
 
   return (
-    <s-page heading="Creator Content">
+    <s-page
+      heading={t("admin.generated.creator_content.creator_content_d7aba37")}
+    >
       <AdminStyles />
       <style>{`
         .featured-creator-admin{--fc-ink:#17151d;--fc-muted:#65636b;--fc-line:#e3e0e8;--fc-purple:#6f2cff;--fc-purple-dark:#4b19a8;--fc-lime:#c8ff00;display:grid;gap:20px;max-width:1120px;margin:0 auto;padding:12px 0 40px;color:var(--fc-ink)}
@@ -137,22 +145,39 @@ export default function CreatorContentAdmin() {
           <header className="featured-creator-admin__hero">
             <div className="featured-creator-admin__hero-grid">
               <div>
-                <span className="featured-creator-eyebrow">Storefront curation</span>
-                <h1>Build the Featured Creators lineup</h1>
+                <span className="featured-creator-eyebrow">
+                  {t(
+                    "admin.generated.creator_content.storefront_curation_7832a8c",
+                  )}
+                </span>
+                <h1>
+                  {t(
+                    "admin.generated.creator_content.build_the_featured_creators_lineup_2627298",
+                  )}
+                </h1>
                 <p>
-                  Choose and order the approved Creators promoted at the top of the public
-                  Creator Content page. The product grid continues to include every eligible
-                  published Creator product automatically.
+                  {t(
+                    "admin.generated.creator_content.choose_and_order_the_approved_creators_promoted_at_the_5e9736b",
+                  )}
                 </p>
               </div>
-              <div className="featured-creator-stats" aria-label="Creator Content summary">
+              <div
+                className="featured-creator-stats"
+                aria-label={t(
+                  "admin.generated.creator_content.creator_content_summary_97d65bc",
+                )}
+              >
                 <div className="featured-creator-stat">
                   <strong>{selected.length}</strong>
-                  <span>Featured</span>
+                  <span>
+                    {t("admin.generated.creator_content.featured_ae31ad5")}
+                  </span>
                 </div>
                 <div className="featured-creator-stat">
                   <strong>{candidates.length}</strong>
-                  <span>Eligible</span>
+                  <span>
+                    {t("admin.generated.creator_content.eligible_3e7a6e9")}
+                  </span>
                 </div>
               </div>
             </div>
@@ -160,21 +185,43 @@ export default function CreatorContentAdmin() {
               <input
                 name="q"
                 defaultValue={query}
-                aria-label="Search approved Creators"
-                placeholder="Search approved Creators"
+                aria-label={t(
+                  "admin.generated.creator_content.search_approved_creators_ac97d81",
+                )}
+                placeholder={t(
+                  "admin.generated.creator_content.search_approved_creators_ac97d81",
+                )}
               />
-              <button type="submit">Search</button>
+              <button type="submit">
+                {t("admin.generated.creator_content.search_bce0641")}
+              </button>
             </Form>
           </header>
 
           <section className="featured-creator-card">
             <div className="featured-creator-card__header">
               <div>
-                <span className="featured-creator-card__label">Storefront lineup</span>
-                <h2>Featured Creators</h2>
-                <p>Arrange the exact order customers see in the featured row.</p>
+                <span className="featured-creator-card__label">
+                  {t(
+                    "admin.generated.creator_content.storefront_lineup_f224655",
+                  )}
+                </span>
+                <h2>
+                  {t(
+                    "admin.generated.creator_content.featured_creators_fa8abaa",
+                  )}
+                </h2>
+                <p>
+                  {t(
+                    "admin.generated.creator_content.arrange_the_exact_order_customers_see_in_the_featured__4eb7e67",
+                  )}
+                </p>
               </div>
-              <span className="featured-creator-count">{selected.length} / 24 selected</span>
+              <span className="featured-creator-count">
+                {t("admin.creatorContent.selectedCount", {
+                  count: selected.length,
+                })}
+              </span>
             </div>
             <Form method="post">
               <input
@@ -186,33 +233,48 @@ export default function CreatorContentAdmin() {
                 <ol className="featured-creator-list">
                   {selected.map((creator, index) => (
                     <li key={creator.id}>
-                      <span className="featured-creator-order" aria-label={`Position ${index + 1}`}>
+                      <span
+                        className="featured-creator-order"
+                        aria-label={t("admin.creatorContent.position", {
+                          position: index + 1,
+                        })}
+                      >
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <CreatorIdentity creator={creator} />
                       <span className="featured-creator-actions">
                         <button
                           type="button"
-                          aria-label={`Move up ${creator.displayName}`}
+                          aria-label={t("admin.creatorContent.moveUp", {
+                            name: creator.displayName,
+                          })}
                           disabled={index === 0}
                           onClick={() => moveCreator(index, -1)}
                         >
-                          ↑ Up
+                          {t("admin.generated.creator_content.up_6d58160")}
                         </button>
                         <button
                           type="button"
-                          aria-label={`Move down ${creator.displayName}`}
+                          aria-label={t("admin.creatorContent.moveDown", {
+                            name: creator.displayName,
+                          })}
                           disabled={index === selected.length - 1}
                           onClick={() => moveCreator(index, 1)}
                         >
-                          ↓ Down
+                          {t("admin.generated.creator_content.down_ea46fb7")}
                         </button>
                         <button
                           type="button"
-                          aria-label={`Remove ${creator.displayName}`}
-                          onClick={() => setSelected((current) => current.filter((item) => item.id !== creator.id))}
+                          aria-label={t("admin.creatorContent.remove", {
+                            name: creator.displayName,
+                          })}
+                          onClick={() =>
+                            setSelected((current) =>
+                              current.filter((item) => item.id !== creator.id),
+                            )
+                          }
                         >
-                          Remove
+                          {t("admin.generated.creator_content.remove_e963907")}
                         </button>
                       </span>
                     </li>
@@ -220,18 +282,29 @@ export default function CreatorContentAdmin() {
                 </ol>
               ) : (
                 <p className="featured-creator-empty">
-                  No Featured Creators selected. Add approved Creators from the list below.
+                  {t(
+                    "admin.generated.creator_content.no_featured_creators_selected_add_approved_creators_fr_232ff0b",
+                  )}
                 </p>
               )}
               {actionData ? (
-                <p className={`featured-creator-notice featured-creator-notice--${actionData.ok ? "success" : "error"}`} role="status">
-                  {actionData.message}
+                <p
+                  className={`featured-creator-notice featured-creator-notice--${actionData.ok ? "success" : "error"}`}
+                  role="status"
+                >
+                  {text(actionData.message)}
                 </p>
               ) : null}
               <div className="featured-creator-savebar">
-                <span>Changes appear on the storefront after you save.</span>
+                <span>
+                  {t(
+                    "admin.generated.creator_content.changes_appear_on_the_storefront_after_you_save_9b4b1a0",
+                  )}
+                </span>
                 <button className="featured-creator-save" type="submit">
-                  Save featured lineup
+                  {t(
+                    "admin.generated.creator_content.save_featured_lineup_e7dde7a",
+                  )}
                 </button>
               </div>
             </Form>
@@ -240,9 +313,21 @@ export default function CreatorContentAdmin() {
           <section className="featured-creator-card">
             <div className="featured-creator-card__header">
               <div>
-                <span className="featured-creator-card__label">Creator directory</span>
-                <h2>Approved Creators</h2>
-                <p>Add eligible Creators with an active collection and published work.</p>
+                <span className="featured-creator-card__label">
+                  {t(
+                    "admin.generated.creator_content.creator_directory_482e2e2",
+                  )}
+                </span>
+                <h2>
+                  {t(
+                    "admin.generated.creator_content.approved_creators_8892464",
+                  )}
+                </h2>
+                <p>
+                  {t(
+                    "admin.generated.creator_content.add_eligible_creators_with_an_active_collection_and_pu_67e0b1f",
+                  )}
+                </p>
               </div>
             </div>
             {candidates.length ? (
@@ -264,7 +349,11 @@ export default function CreatorContentAdmin() {
                 ))}
               </div>
             ) : (
-              <p className="featured-creator-empty">No eligible Creators match this search.</p>
+              <p className="featured-creator-empty">
+                {t(
+                  "admin.generated.creator_content.no_eligible_creators_match_this_search_58e27fc",
+                )}
+              </p>
             )}
           </section>
         </div>
@@ -274,5 +363,12 @@ export default function CreatorContentAdmin() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Creator Content settings unavailable" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t(
+        "admin.generated.creator_content.creator_content_settings_unavailable_36bae22",
+      )}
+    />
+  );
 }

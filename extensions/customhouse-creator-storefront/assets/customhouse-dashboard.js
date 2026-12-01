@@ -1,4 +1,489 @@
 /* global PitchPrintClient */
+
+/* customhouse-dashboard-english-fallback:start */
+const DASHBOARD_ENGLISH_FALLBACK = {
+  "creator_dashboard_extended.account_accepted_ba330e": "Accepted",
+  "creator_dashboard_extended.account_account_5bd500": "Account",
+  "creator_dashboard_extended.account_account_actions_54b451": "Account actions",
+  "creator_dashboard_extended.account_approved_creator_30d25f": "Approved Creator",
+  "creator_dashboard_extended.account_change_photo_eadcc5": "Change photo",
+  "creator_dashboard_extended.account_city_5cdee3": "City",
+  "creator_dashboard_extended.account_collection_banner_63d2f2": "Collection Banner",
+  "creator_dashboard_extended.account_collection_banner_preview_4bfe93": "Collection banner preview",
+  "creator_dashboard_extended.account_country_0e209b": "Country",
+  "creator_dashboard_extended.account_creator_account_could_not_be_deactivated_df061e": "Creator account could not be deactivated.",
+  "creator_dashboard_extended.account_creator_account_danger_zone_2537c6": "Creator account danger zone",
+  "creator_dashboard_extended.account_creator_c48ab2": "Creator",
+  "creator_dashboard_extended.account_creator_collection_8de655": "Creator collection",
+  "creator_dashboard_extended.account_deactivate_creator_profile_ed08c8": "Deactivate creator profile",
+  "creator_dashboard_extended.account_deactivate_profile_04ee41": "Deactivate profile",
+  "creator_dashboard_extended.account_description_fc2113": "Description",
+  "creator_dashboard_extended.account_edit_creator_profile_9ee4f2": "Edit creator profile",
+  "creator_dashboard_extended.account_edit_profile_125226": "Edit profile",
+  "creator_dashboard_extended.account_email_d0fd46": "Email",
+  "creator_dashboard_extended.account_explore_your_creator_collection_104e72": "Explore your creator collection",
+  "creator_dashboard_extended.account_hide_your_public_creator_presence_and_pause_creator_bb02ea": "Hide your public Creator presence and pause Creator participation. Your Shopify customer account, orders, earnings, payouts, and audit history are preserved.",
+  "creator_dashboard_extended.account_learn_more_about_your_profile_0aaf51": "Learn more about your profile",
+  "creator_dashboard_extended.account_legal_name_3ffdc9": "Legal Name",
+  "creator_dashboard_extended.account_manage_your_profile_and_collection_e5429e": "Manage your profile and collection",
+  "creator_dashboard_extended.account_needs_changes_9a95fc": "Needs Changes",
+  "creator_dashboard_extended.account_not_accepted_e745ef": "Not accepted",
+  "creator_dashboard_extended.account_not_provided_0f9d44": "Not provided",
+  "creator_dashboard_extended.account_pending_review_887099": "Pending Review",
+  "creator_dashboard_extended.account_profile_details_could_not_be_updated_please_check_aa474d": "Profile details could not be updated. Please check the fields and try again.",
+  "creator_dashboard_extended.account_profile_details_updated_77a507": "Profile details updated.",
+  "creator_dashboard_extended.account_remove_photo_d2fd57": "Remove photo",
+  "creator_dashboard_extended.account_sensitive_account_action_3c2c17": "Sensitive account action",
+  "creator_dashboard_extended.account_toggle_account_actions_267668": "Toggle account actions",
+  "creator_dashboard_extended.account_toggle_account_details_fa942b": "Toggle account details",
+  "creator_dashboard_extended.account_update_account_2a4f48": "Update account",
+  "creator_dashboard_extended.account_update_your_account_details_0da434": "Update your account details",
+  "creator_dashboard_extended.account_updating_140a14": "Updating...",
+  "creator_dashboard_extended.account_upload_banner_7befee": "Upload banner",
+  "creator_dashboard_extended.account_upload_or_change_profile_picture_b2d0ae": "Upload or change profile picture",
+  "creator_dashboard_extended.account_upload_selected_photo_38e487": "Upload selected photo",
+  "creator_dashboard_extended.account_use_the_standard_initials_placeholder_b1649b": "Use the standard initials placeholder",
+  "creator_dashboard_extended.account_value_designs_e9f3ff": "{dynamic} Designs",
+  "creator_dashboard_extended.account_value_profile_picture_d71564": "{dynamic} profile picture",
+  "creator_dashboard_extended.account_view_collection_f8dc14": "View collection",
+  "creator_dashboard_extended.account_we_make_sure_all_information_is_accurate_and_1498e5": "We make sure all information is accurate and up to date.",
+  "creator_dashboard_extended.account_your_information_is_visible_on_your_creator_profile_ff036e": "Your information is visible on your creator profile and collection.",
+  "creator_dashboard_extended.base_products_and_submission_base_product_ba0721": "Base product",
+  "creator_dashboard_extended.base_products_and_submission_choose_one_method_2b42bc": "Choose one method",
+  "creator_dashboard_extended.base_products_and_submission_creator_product_could_not_be_submitted_4d9746": "Creator Product could not be submitted.",
+  "creator_dashboard_extended.base_products_and_submission_design_submitted_for_review_5fb815": "Design submitted for review",
+  "creator_dashboard_extended.base_products_and_submission_no_eligible_base_products_are_configured_yet_75c864": "No eligible base products are configured yet.",
+  "creator_dashboard_extended.base_products_and_submission_no_printing_methods_are_currently_available_for_this_04e61f": "No printing methods are currently available for this product.",
+  "creator_dashboard_extended.base_products_and_submission_please_check_your_design_details_and_try_again_68cf58": "Please check your design details and try again.",
+  "creator_dashboard_extended.base_products_and_submission_please_select_a_printing_method_before_you_start_456ea7": "Please select a printing method before you start.",
+  "creator_dashboard_extended.base_products_and_submission_printing_method_fa601d": "Printing Method",
+  "creator_dashboard_extended.base_products_and_submission_product_image_127aef": "Product image",
+  "creator_dashboard_extended.base_products_and_submission_start_design_d1dfc8": "Start Design",
+  "creator_dashboard_extended.base_products_and_submission_submission_could_not_be_completed_b54195": "Submission could not be completed",
+  "creator_dashboard_extended.base_products_and_submission_submitted_for_review_5a61d4": "Submitted for review.",
+  "creator_dashboard_extended.base_products_and_submission_try_again_4cb3c9": "Try Again",
+  "creator_dashboard_extended.base_products_and_submission_view_my_products_bdbdc9": "View My Products",
+  "creator_dashboard_extended.base_products_and_submission_your_design_is_now_in_my_products_with_364539": "Your design is now in My Products with a pending review status.",
+  "creator_dashboard_extended.dashboard_overview_action_42f217": "Action",
+  "creator_dashboard_extended.dashboard_overview_all_time_c35bbf": "All time",
+  "creator_dashboard_extended.dashboard_overview_commission_earnings_2d412c": "Commission earnings",
+  "creator_dashboard_extended.dashboard_overview_commission_earnings_by_date_79ac8a": "Commission earnings by date",
+  "creator_dashboard_extended.dashboard_overview_copy_link_34bb1c": "Copy Link",
+  "creator_dashboard_extended.dashboard_overview_earnings_overview_fa334b": "Earnings Overview",
+  "creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0": "Invite creators and earn a 2% referral bonus",
+  "creator_dashboard_extended.dashboard_overview_live_3ff959": "Live",
+  "creator_dashboard_extended.dashboard_overview_not_configured_a0e419": "Not configured",
+  "creator_dashboard_extended.dashboard_overview_paid_creator_product_sales_after_line_discounts_and_958891": "Paid creator-product sales after line discounts and refunds.",
+  "creator_dashboard_extended.dashboard_overview_product_design_57bf7c": "Product / Design",
+  "creator_dashboard_extended.dashboard_overview_published_products_69177f": "Published Products",
+  "creator_dashboard_extended.dashboard_overview_recent_activity_34f0c1": "Recent Activity",
+  "creator_dashboard_extended.dashboard_overview_recent_activity_43c931": "Recent activity",
+  "creator_dashboard_extended.dashboard_overview_referral_code_1c6bcb": "Referral Code:",
+  "creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c": "Share your referral link and earn 2% of eligible referred creator earnings.",
+  "creator_dashboard_extended.dashboard_overview_status_482654": "Status",
+  "creator_dashboard_extended.dashboard_overview_this_is_the_number_of_approved_creator_products_f2ba2c": "This is the number of approved creator products currently recorded as published.",
+  "creator_dashboard_extended.dashboard_overview_this_month_ae3be3": "This Month",
+  "creator_dashboard_extended.dashboard_overview_total_earnings_aa74e2": "Total Earnings",
+  "creator_dashboard_extended.dashboard_overview_total_orders_d82212": "Total Orders",
+  "creator_dashboard_extended.dashboard_overview_total_sales_02dc42": "Total Sales",
+  "creator_dashboard_extended.dashboard_overview_unique_paid_orders_containing_creator_attributed_products_a3e653": "Unique paid orders containing creator-attributed products.",
+  "creator_dashboard_extended.dashboard_overview_view_all_53d06c": "View All",
+  "creator_dashboard_extended.dashboard_overview_vs_last_month_eb7df8": "vs last month",
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_photo_could_not_be_removed_please_try_eb4166": "Profile photo could not be removed. Please try again.",
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_could_not_be_uploaded_use_a_4d282a": "Profile picture could not be uploaded. Use a JPG, PNG, or WebP under 5 MB.",
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_it_may_take_a_moment_942013": "Profile picture uploaded. It may take a moment to finish processing in Shopify.",
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_successfully_7e721b": "Profile picture uploaded successfully.",
+  "creator_dashboard_extended.dashboard_rendering_and_uploads_value_creator_dashboard_overview_fef17c": "{dynamic} creator dashboard overview",
+  "creator_dashboard_extended.dashboard_states_and_errors_base_products_request_failed_c04397": "Base products request failed",
+  "creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_removed_1b7eba": "Collection banner could not be removed.",
+  "creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_saved_5e7027": "Collection banner could not be saved.",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_content_settings_could_not_be_saved_eeb17b": "Creator Content settings could not be saved.",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_identity_could_not_be_loaded_40165c": "Creator identity could not be loaded",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_loaded_3cd35e": "Creator Product could not be loaded.",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_submitted_2e247d": "Creator Product could not be submitted",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_draft_could_not_be_created_16f4d3": "Creator Product draft could not be created",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_is_missing_from_the_final_submission_7770c0": "Creator Product is missing from the final submission.",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_product_submission_did_not_reach_pending_review_043e05": "Creator Product submission did not reach pending review.",
+  "creator_dashboard_extended.dashboard_states_and_errors_creator_products_request_failed_1cf28e": "Creator products request failed",
+  "creator_dashboard_extended.dashboard_states_and_errors_dashboard_request_failed_244e28": "Dashboard request failed",
+  "creator_dashboard_extended.dashboard_states_and_errors_design_action_could_not_be_completed_81ebd7": "Design action could not be completed.",
+  "creator_dashboard_extended.dashboard_states_and_errors_design_details_could_not_be_updated_b15464": "Design details could not be updated.",
+  "creator_dashboard_extended.dashboard_states_and_errors_design_draft_could_not_be_saved_357ba6": "Design draft could not be saved",
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_did_not_return_a_saved_project_for_f1468b": "PitchPrint did not return a saved project for submission.",
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_project_could_not_be_saved_9a2770": "PitchPrint project could not be saved",
+  "creator_dashboard_extended.dashboard_states_and_errors_pitchprint_saved_a_different_creator_product_6a236c": "PitchPrint saved a different Creator Product.",
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_photo_removed_7b3031": "Profile photo removed.",
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_update_failed_f75072": "Profile update failed",
+  "creator_dashboard_extended.dashboard_states_and_errors_profile_upload_failed_5c6ab7": "Profile upload failed",
+  "creator_dashboard_extended.dashboard_states_and_errors_removing_photo_8e5b8a": "Removing photo...",
+  "creator_dashboard_extended.dashboard_states_and_errors_secure_1c93cc": "; Secure",
+  "creator_dashboard_extended.dashboard_states_and_errors_the_latest_pitchprint_project_was_not_persisted_for_d78fb7": "The latest PitchPrint project was not persisted for this Creator Product.",
+  "creator_dashboard_extended.dashboard_states_and_errors_unable_to_request_payout_653960": "Unable to request payout.",
+  "creator_dashboard_extended.dashboard_states_and_errors_unable_to_save_payout_method_745deb": "Unable to save payout method.",
+  "creator_dashboard_extended.design_actions_cancel_2493f8": "Cancel",
+  "creator_dashboard_extended.design_actions_close_confirmation_ba880d": "Close confirmation",
+  "creator_dashboard_extended.design_actions_delete_design_6420fd": "Delete Design",
+  "creator_dashboard_extended.design_actions_delete_design_83b58b": "Delete design?",
+  "creator_dashboard_extended.design_actions_design_action_464aad": "Design Action",
+  "creator_dashboard_extended.design_actions_design_will_be_permanently_deleted_8501c3": "Design will be permanently deleted",
+  "creator_dashboard_extended.design_actions_pending_review_will_be_canceled_b7550c": "Pending review will be canceled",
+  "creator_dashboard_extended.design_actions_the_design_will_be_moved_back_to_draft_f6a1eb": "The design will be moved back to Draft, and you can edit it anytime.",
+  "creator_dashboard_extended.design_actions_this_action_cannot_be_undone_680bcd": "This action cannot be undone.",
+  "creator_dashboard_extended.design_actions_this_action_cannot_be_undone_and_the_design_c86e40": "This action cannot be undone, and the design cannot be recovered.",
+  "creator_dashboard_extended.design_details_add_a_tag_092928": "Add a tag",
+  "creator_dashboard_extended.design_details_add_tag_c25edf": "Add tag",
+  "creator_dashboard_extended.design_details_add_up_to_5_tags_that_help_customers_b9d107": "Add up to 5 tags that help customers discover this design.",
+  "creator_dashboard_extended.design_details_and_actions_action_could_not_be_completed_4d3c31": "Action could not be completed.",
+  "creator_dashboard_extended.design_details_and_actions_archive_design_e7f274": "Archive Design",
+  "creator_dashboard_extended.design_details_and_actions_archive_value_3bdda0": "Archive \"{dynamic}\"?",
+  "creator_dashboard_extended.design_details_and_actions_archiving_3ce711": "Archiving...",
+  "creator_dashboard_extended.design_details_and_actions_confirm_5dfa9d": "Confirm",
+  "creator_dashboard_extended.design_details_and_actions_continue_58c12b": "Continue?",
+  "creator_dashboard_extended.design_details_and_actions_deleting_083727": "Deleting...",
+  "creator_dashboard_extended.design_details_and_actions_design_archived_c74db4": "Design archived.",
+  "creator_dashboard_extended.design_details_and_actions_design_deleted_ad74da": "Design deleted.",
+  "creator_dashboard_extended.design_details_and_actions_design_details_updated_210e91": "Design details updated.",
+  "creator_dashboard_extended.design_details_and_actions_design_restored_to_draft_897476": "Design restored to draft.",
+  "creator_dashboard_extended.design_details_and_actions_design_returned_to_draft_87d092": "Design returned to draft.",
+  "creator_dashboard_extended.design_details_and_actions_design_updated_3b6ba4": "Design updated.",
+  "creator_dashboard_extended.design_details_and_actions_enter_a_tag_first_64da8c": "Enter a tag first.",
+  "creator_dashboard_extended.design_details_and_actions_it_will_be_removed_from_your_public_collection_817552": "It will be removed from your public collection and unavailable for new purchases. Existing orders and earnings are preserved.",
+  "creator_dashboard_extended.design_details_and_actions_please_confirm_this_action_e83805": "Please confirm this action.",
+  "creator_dashboard_extended.design_details_and_actions_remove_value_a1d41c": "Remove {dynamic}",
+  "creator_dashboard_extended.design_details_and_actions_restore_design_1cd070": "Restore Design",
+  "creator_dashboard_extended.design_details_and_actions_restore_to_draft_f2eddc": "Restore to Draft",
+  "creator_dashboard_extended.design_details_and_actions_restore_value_2a95a5": "Restore \"{dynamic}\"?",
+  "creator_dashboard_extended.design_details_and_actions_that_tag_is_already_added_eae2df": "That tag is already added.",
+  "creator_dashboard_extended.design_details_and_actions_this_will_cancel_the_pending_review_and_return_fd3cca": "This will cancel the pending review and return the design to Draft.",
+  "creator_dashboard_extended.design_details_and_actions_this_will_return_the_archived_design_to_draft_eec14d": "This will return the archived design to Draft. It will not be republished automatically.",
+  "creator_dashboard_extended.design_details_and_actions_updated_50769a": "Updated",
+  "creator_dashboard_extended.design_details_and_actions_use_a_safe_tag_with_30_characters_or_1e5e5a": "Use a safe tag with 30 characters or fewer.",
+  "creator_dashboard_extended.design_details_and_actions_use_at_least_2_characters_a347ee": "Use at least 2 characters.",
+  "creator_dashboard_extended.design_details_and_actions_value_5_tags_a1409c": "{dynamic} / 5 tags",
+  "creator_dashboard_extended.design_details_and_actions_value_will_be_permanently_deleted_this_cannot_be_a9098d": "\"{dynamic}\" will be permanently deleted. This cannot be undone.",
+  "creator_dashboard_extended.design_details_and_actions_withdraw_design_6849c6": "Withdraw Design",
+  "creator_dashboard_extended.design_details_and_actions_withdraw_to_draft_ef711c": "Withdraw to Draft",
+  "creator_dashboard_extended.design_details_and_actions_withdraw_value_07748e": "Withdraw \"{dynamic}\"?",
+  "creator_dashboard_extended.design_details_and_actions_withdrawing_f8dc2d": "Withdrawing...",
+  "creator_dashboard_extended.design_details_and_actions_you_can_add_up_to_5_tags_db7e83": "You can add up to 5 tags.",
+  "creator_dashboard_extended.design_details_close_design_details_fd7db6": "Close design details",
+  "creator_dashboard_extended.design_details_design_title_8264f3": "Design title",
+  "creator_dashboard_extended.design_details_details_are_locked_while_this_design_is_under_cc361e": "Details are locked while this design is under review.",
+  "creator_dashboard_extended.design_details_discard_f727e2": "Discard",
+  "creator_dashboard_extended.design_details_discard_unsaved_changes_d09392": "Discard unsaved changes?",
+  "creator_dashboard_extended.design_details_edit_design_details_ac678a": "Edit Design Details",
+  "creator_dashboard_extended.design_details_edit_design_details_b6d006": "Edit design details",
+  "creator_dashboard_extended.design_details_keep_editing_a3ede5": "Keep Editing",
+  "creator_dashboard_extended.design_details_save_changes_9aff1d": "Save Changes",
+  "creator_dashboard_extended.design_details_tags_cf6d77": "Tags",
+  "creator_dashboard_extended.design_details_update_how_your_design_appears_in_your_collection_58a12c": "Update how your design appears in your collection.",
+  "creator_dashboard_extended.design_review_add_up_to_5_tags_that_describe_your_e52e40": "Add up to 5 tags that describe your design.",
+  "creator_dashboard_extended.design_review_changes_saved_7a4799": "Changes saved",
+  "creator_dashboard_extended.design_review_choose_one_color_and_confirm_copyright_5cd91f": "Choose one color and confirm copyright.",
+  "creator_dashboard_extended.design_review_client_constructor_error_pitchprint_client_constructor_is_unavailable_0a9abb": "CLIENT_CONSTRUCTOR_ERROR: PitchPrint client constructor is unavailable.",
+  "creator_dashboard_extended.design_review_close_review_modal_6afdc0": "Close review modal",
+  "creator_dashboard_extended.design_review_continue_editing_1ca4ba": "Continue Editing",
+  "creator_dashboard_extended.design_review_creator_content_c40b84": "Creator Content",
+  "creator_dashboard_extended.design_review_creator_design_3a4932": "Creator Design",
+  "creator_dashboard_extended.design_review_creator_product_e9b688": "Creator product",
+  "creator_dashboard_extended.design_review_creator_product_review_could_not_be_opened_5d5bbf": "Creator Product review could not be opened.",
+  "creator_dashboard_extended.design_review_creator_setup_6a7dd4": "Creator setup",
+  "creator_dashboard_extended.design_review_design_and_creator_content_settings_saved_as_draft_6f0e22": "Design and Creator Content settings saved as draft.",
+  "creator_dashboard_extended.design_review_design_could_not_be_submitted_for_review_575ea1": "Design could not be submitted for review.",
+  "creator_dashboard_extended.design_review_design_draft_could_not_be_saved_712379": "Design draft could not be saved.",
+  "creator_dashboard_extended.design_review_design_saved_57751b": "Design saved",
+  "creator_dashboard_extended.design_review_design_saved_confirm_creator_content_settings_then_submit_9208d6": "Design saved. Confirm Creator Content settings, then submit your design.",
+  "creator_dashboard_extended.design_review_draft_could_not_be_saved_the_editor_remains_8eaefb": "Draft could not be saved. The editor remains open.",
+  "creator_dashboard_extended.design_review_draft_created_3807dd": "Draft created.",
+  "creator_dashboard_extended.design_review_draft_saving_failed_6b54cf": "Draft saving failed.",
+  "creator_dashboard_extended.design_review_just_now_647dcc": "Just now",
+  "creator_dashboard_extended.design_review_keep_as_draft_732a0e": "Keep as Draft",
+  "creator_dashboard_extended.design_review_last_saved_758ae8": "Last saved",
+  "creator_dashboard_extended.design_review_pitchprint_client_script_is_not_configured_bfcbf0": "PitchPrint client script is not configured.",
+  "creator_dashboard_extended.design_review_pitchprint_could_not_be_loaded_1bbd9d": "PitchPrint could not be loaded.",
+  "creator_dashboard_extended.design_review_pitchprint_did_not_confirm_the_draft_save_025660": "PitchPrint did not confirm the draft save.",
+  "creator_dashboard_extended.design_review_pitchprint_draft_saving_is_unavailable_95bc93": "PitchPrint draft saving is unavailable.",
+  "creator_dashboard_extended.design_review_pitchprint_public_api_key_is_not_configured_6b08d9": "PitchPrint public API key is not configured.",
+  "creator_dashboard_extended.design_review_preview_unavailable_a868ce": "Preview unavailable",
+  "creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0": "Printing method is missing. Please return to Add Product and start a new design.",
+  "creator_dashboard_extended.design_review_printing_method_value_abb664": "Printing Method: {dynamic}",
+  "creator_dashboard_extended.design_review_product_ede978": "Product",
+  "creator_dashboard_extended.design_review_resubmit_design_32d113": "Resubmit Design",
+  "creator_dashboard_extended.design_review_review_your_design_before_submitting_it_for_approval_441b09": "Review your design before submitting it for approval.",
+  "creator_dashboard_extended.design_review_saved_da6883": "Saved",
+  "creator_dashboard_extended.design_review_settings_could_not_be_saved_713896": "Settings could not be saved.",
+  "creator_dashboard_extended.design_review_show_this_product_in_creator_content_8919b6": "Show this product in Creator Content",
+  "creator_dashboard_extended.design_review_submit_design_b29929": "Submit Design",
+  "creator_dashboard_extended.design_review_this_creator_product_is_no_longer_editable_64ddf2": "This Creator Product is no longer editable.",
+  "creator_dashboard_extended.design_review_this_product_is_not_available_for_design_yet_660da0": "This product is not available for design yet.",
+  "creator_dashboard_extended.design_review_this_product_will_appear_on_the_creator_content_81f76c": "This product will appear on the Creator Content page after it is approved and published. Turn this off if you do not want it shown there.",
+  "creator_dashboard_extended.design_review_unable_to_load_the_saved_design_please_try_c8d70e": "Unable to load the saved design. Please try again.",
+  "creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59": "Unable to open the designer. Please try again.",
+  "creator_dashboard_extended.design_review_unsaved_changes_b299d9": "Unsaved changes",
+  "creator_dashboard_extended.design_review_updating_e4ca41": "Updating…",
+  "creator_dashboard_extended.design_review_we_couldn_t_load_your_saved_design_please_be5661": "We couldn't load your saved design. Please return to the editor and save the design again.",
+  "creator_dashboard_extended.design_review_we_couldn_t_save_your_draft_please_try_5bf793": "We couldn't save your draft. Please try again.",
+  "creator_dashboard_extended.design_tool_creator_product_dd7e41": "Creator Product",
+  "creator_dashboard_extended.design_tool_image_logo_33cf9f": "Image / Logo",
+  "creator_dashboard_extended.design_tool_pitchprint_is_not_configured_for_this_product_f8ddb6": "PitchPrint is not configured for this product.",
+  "creator_dashboard_extended.design_tool_pitchprint_returned_a_design_for_a_different_creator_dd8334": "PitchPrint returned a design for a different Creator Product.",
+  "creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_embroidery_artwork_types_55ea1d": "PitchPrint returned conflicting embroidery artwork types.",
+  "creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_saved_project_ids_please_save_fc1f23": "PitchPrint returned conflicting saved project IDs. Please save the design again.",
+  "creator_dashboard_extended.design_tool_product_color_c475bf": "Product color",
+  "creator_dashboard_extended.design_tool_saved_view_value_726bb1": "Saved view {dynamic}",
+  "creator_dashboard_extended.design_tool_size_0c2cb9": "Size",
+  "creator_dashboard_extended.design_tool_submit_design_6e4118": "SUBMIT DESIGN",
+  "creator_dashboard_extended.design_tool_text_only_e19927": "Text only",
+  "creator_dashboard_extended.design_tool_the_printing_method_returned_by_pitchprint_does_not_267cd1": "The printing method returned by PitchPrint does not match this Creator Product.",
+  "creator_dashboard_extended.design_tool_this_is_how_your_design_will_look_submit_e0eaa5": "This is how your design will look. Submit it for admin review now?",
+  "creator_dashboard_extended.design_tool_value_5bad92": "{dynamic}...",
+  "creator_dashboard_extended.mobile_navigation_home_099c01": "Home",
+  "creator_dashboard_extended.mobile_navigation_mobile_creator_dashboard_navigation_46daed": "Mobile creator dashboard navigation",
+  "creator_dashboard_extended.mobile_navigation_no_sales_yet_348540": "No sales yet",
+  "creator_dashboard_extended.mobile_navigation_products_d8c35f": "Products",
+  "creator_dashboard_extended.mobile_navigation_sales_90484f": "Sales",
+  "creator_dashboard_extended.mobile_navigation_your_top_performing_products_will_appear_here_once_6229b5": "Your top performing products will appear here once you start getting sales.",
+  "creator_dashboard_extended.navigation_and_access_add_product_715718": "Add Product",
+  "creator_dashboard_extended.navigation_and_access_my_products_91b0bc": "My Products",
+  "creator_dashboard_extended.navigation_and_access_referrals_53b1ed": "Referrals",
+  "creator_dashboard_extended.navigation_and_access_sales_earnings_5d62bd": "Sales & Earnings",
+  "creator_dashboard_extended.navigation_and_access_withdraw_103b26": "Withdraw",
+  "creator_dashboard_extended.notifications_banner_and_sharing_approved_value_345af7": "Approved {dynamic}",
+  "creator_dashboard_extended.notifications_banner_and_sharing_archived_restore_it_if_you_want_to_continue_8f2630": "Archived. Restore it if you want to continue this product.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_change_image_fefd84": "Change image",
+  "creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_removed_b932d8": "Collection banner removed.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_updated_8639bc": "Collection banner updated.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_copied_379490": "Copied",
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_65eaa2": "Copy",
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_14b3c6": "Copy failed",
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489": "Copy failed.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2": "Copy the referral link manually.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_creator_account_approved_0272e3": "Creator account approved",
+  "creator_dashboard_extended.notifications_banner_and_sharing_draft_saved_finish_the_design_and_submit_it_a13858": "Draft saved. Finish the design and submit it for review when ready.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_image_selected_save_changes_to_publish_it_0b28f7": "Image selected. Save changes to publish it.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_needs_changes_open_the_product_to_review_feedback_761ada": "Needs changes. Open the product to review feedback and resubmit.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_published_and_available_in_your_customhouse_collection_fa5415": "Published and available in your CustomHouse collection.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_ready_now_2f9075": "Ready now",
+  "creator_dashboard_extended.notifications_banner_and_sharing_referral_link_copied_44c8ba": "Referral link copied.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_remove_banner_9a14c5": "Remove Banner",
+  "creator_dashboard_extended.notifications_banner_and_sharing_remove_collection_banner_f9b01d": "Remove collection banner?",
+  "creator_dashboard_extended.notifications_banner_and_sharing_removing_00603e": "Removing...",
+  "creator_dashboard_extended.notifications_banner_and_sharing_saving_collection_banner_fbd278": "Saving collection banner...",
+  "creator_dashboard_extended.notifications_banner_and_sharing_selected_value_da2e2d": "Selected: {dynamic}",
+  "creator_dashboard_extended.notifications_banner_and_sharing_submitted_for_admin_review_we_ll_update_you_03f9fa": "Submitted for admin review. We’ll update you when a decision is made.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_this_clears_the_banner_image_title_and_description_e2769b": "This clears the banner image, title, and description from your public collection.",
+  "creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177": "Updated recently",
+  "creator_dashboard_extended.notifications_banner_and_sharing_you_can_create_products_publish_approved_designs_and_f69c4b": "You can create products, publish approved designs, and track earnings from your dashboard.",
+  "creator_dashboard_extended.overview_and_referrals_commission_earnings_line_chart_9d85a1": "Commission earnings line chart",
+  "creator_dashboard_extended.overview_and_referrals_design_5e8695": "Design",
+  "creator_dashboard_extended.overview_and_referrals_designs_you_submit_for_review_will_appear_here_a6d2ae": "Designs you submit for review will appear here.",
+  "creator_dashboard_extended.overview_and_referrals_edit_design_e3a8af": "Edit Design",
+  "creator_dashboard_extended.overview_and_referrals_no_submissions_yet_f551f8": "No submissions yet.",
+  "creator_dashboard_extended.overview_and_referrals_referred_creator_3e56b0": "Referred creator",
+  "creator_dashboard_extended.overview_and_referrals_refund_adjustments_value_3b384c": "Refund adjustments: {dynamic}",
+  "creator_dashboard_extended.overview_and_referrals_unnamed_creator_ac3e70": "Unnamed creator",
+  "creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77": "Untitled design",
+  "creator_dashboard_extended.overview_and_referrals_value_sold_08c570": "{dynamic} sold",
+  "creator_dashboard_extended.overview_and_referrals_view_product_212185": "View Product",
+  "creator_dashboard_extended.overview_and_referrals_view_status_cf2998": "View status",
+  "creator_dashboard_extended.payout_method_editor_account_holder_name_9a4fba": "Account Holder Name",
+  "creator_dashboard_extended.payout_method_editor_account_number_a74e2d": "Account number",
+  "creator_dashboard_extended.payout_method_editor_bank_name_b9ba21": "Bank Name",
+  "creator_dashboard_extended.payout_method_editor_bank_name_fc966b": "Bank name",
+  "creator_dashboard_extended.payout_method_editor_close_payout_method_editor_e11fde": "Close payout method editor",
+  "creator_dashboard_extended.payout_method_editor_current_saved_details_032091": "Current saved details",
+  "creator_dashboard_extended.payout_method_editor_edit_payout_method_ce490d": "Edit payout method",
+  "creator_dashboard_extended.payout_method_editor_edit_payout_method_d189b7": "Edit Payout Method",
+  "creator_dashboard_extended.payout_method_editor_enter_new_details_for_this_saved_method_a99270": "Enter new details for this saved method.",
+  "creator_dashboard_extended.payout_method_editor_full_legal_name_071023": "Full legal name",
+  "creator_dashboard_extended.payout_method_editor_local_account_number_a4c202": "Local Account Number",
+  "creator_dashboard_extended.payout_method_editor_paypal_email_c70767": "PayPal Email",
+  "creator_dashboard_extended.payout_method_editor_routing_clearing_number_479035": "Routing / Clearing Number",
+  "creator_dashboard_extended.payout_method_editor_routing_number_6cd9a5": "Routing number",
+  "creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b": "Saved destination",
+  "creator_dashboard_extended.payout_method_editor_set_as_default_cac46e": "Set as default",
+  "creator_dashboard_extended.payout_method_editor_you_example_com_22ad5d": "you@example.com",
+  "creator_dashboard_extended.products_active_57dc09": "Active",
+  "creator_dashboard_extended.products_all_91219b": "All",
+  "creator_dashboard_extended.products_base_product_value_e24bdc": "Base product: {dynamic}",
+  "creator_dashboard_extended.products_changes_requested_by_review_454779": "Changes requested by review.",
+  "creator_dashboard_extended.products_choose_a_base_product_and_start_a_new_8a695d": "Choose a base product and start a new creator design.",
+  "creator_dashboard_extended.products_clear_search_84d269": "Clear Search",
+  "creator_dashboard_extended.products_create_product_a9f796": "Create Product",
+  "creator_dashboard_extended.products_create_your_first_product_from_an_approved_customhouse_c1d70b": "Create your first product from an approved CustomHouse base product.",
+  "creator_dashboard_extended.products_creator_products_could_not_be_loaded_39d1fc": "Creator Products could not be loaded.",
+  "creator_dashboard_extended.products_design_actions_fdeed5": "Design actions",
+  "creator_dashboard_extended.products_drafts_d9205f": "Drafts",
+  "creator_dashboard_extended.products_eligible_base_products_could_not_be_loaded_868a24": "Eligible base products could not be loaded.",
+  "creator_dashboard_extended.products_filter_designs_d8c12e": "Filter designs",
+  "creator_dashboard_extended.products_manage_your_designs_review_status_and_published_products_f679fe": "Manage your designs, review status, and published products.",
+  "creator_dashboard_extended.products_my_designs_7d5c6c": "My Designs",
+  "creator_dashboard_extended.products_newest_9b4dbf": "Newest",
+  "creator_dashboard_extended.products_no_description_yet_c30897": "No description yet.",
+  "creator_dashboard_extended.products_no_designs_match_value_cdb593": "No designs match \"{dynamic}\".",
+  "creator_dashboard_extended.products_no_products_yet_1696ab": "No products yet",
+  "creator_dashboard_extended.products_no_value_designs_yet_f97f5f": "No {dynamic} designs yet.",
+  "creator_dashboard_extended.products_oldest_5689a3": "Oldest",
+  "creator_dashboard_extended.products_published_first_e5656c": "Published First",
+  "creator_dashboard_extended.products_recently_updated_fe10a5": "Recently Updated",
+  "creator_dashboard_extended.products_search_your_designs_d932b1": "Search your designs",
+  "creator_dashboard_extended.products_show_all_521a02": "Show All",
+  "creator_dashboard_extended.products_sort_designs_6aac2d": "Sort designs",
+  "creator_dashboard_extended.products_start_a_new_design_eb83a6": "Start a New Design",
+  "creator_dashboard_extended.products_try_a_different_title_description_or_base_product_01fd04": "Try a different title, description, or base product.",
+  "creator_dashboard_extended.products_updated_just_now_5416c4": "Updated just now",
+  "creator_dashboard_extended.products_updated_value_60732f": "Updated {dynamic}",
+  "creator_dashboard_extended.products_updated_value_hr_ago_484170": "Updated {dynamic} hr ago",
+  "creator_dashboard_extended.products_updated_value_min_ago_94afd4": "Updated {dynamic} min ago",
+  "creator_dashboard_extended.products_your_designs_will_appear_here_when_they_reach_ccc898": "Your designs will appear here when they reach this status.",
+  "creator_dashboard_extended.profile_editor_add_a_clear_profile_photo_07b3d8": "Add a clear profile photo",
+  "creator_dashboard_extended.profile_editor_additional_social_profile_urls_700e98": "Additional Social/Profile URLs",
+  "creator_dashboard_extended.profile_editor_back_to_account_71eddd": "← Back to Account",
+  "creator_dashboard_extended.profile_editor_close_profile_update_form_427396": "Close profile update form",
+  "creator_dashboard_extended.profile_editor_country_d48d0a": "Country *",
+  "creator_dashboard_extended.profile_editor_creator_profile_picture_29189e": "Creator profile picture",
+  "creator_dashboard_extended.profile_editor_great_job_add_portfolio_and_categories_to_complete_aa39a4": "Great job! Add portfolio and categories to complete your profile.",
+  "creator_dashboard_extended.profile_editor_i_agree_to_the_creator_terms_e7cd42": "I agree to the Creator Terms.",
+  "creator_dashboard_extended.profile_editor_jpg_png_or_webp_use_a_clear_square_0a135f": "JPG, PNG or WebP. Use a clear square image for best results.",
+  "creator_dashboard_extended.profile_editor_keep_your_information_up_to_date_4fd0e7": "Keep your information up to date",
+  "creator_dashboard_extended.profile_editor_keep_your_profile_and_creator_presence_up_to_a40568": "Keep your profile and creator presence up to date.",
+  "creator_dashboard_extended.profile_editor_one_https_url_per_line_c48706": "One HTTPS URL per line",
+  "creator_dashboard_extended.profile_editor_other_dc43f7": "Other",
+  "creator_dashboard_extended.profile_editor_portfolio_url_49dbde": "Portfolio URL",
+  "creator_dashboard_extended.profile_editor_primary_platform_c530e9": "Primary Platform",
+  "creator_dashboard_extended.profile_editor_primary_profile_url_c9081b": "Primary Profile URL",
+  "creator_dashboard_extended.profile_editor_profile_completeness_080f19": "Profile completeness",
+  "creator_dashboard_extended.profile_editor_profile_photo_44bf32": "Profile photo",
+  "creator_dashboard_extended.profile_editor_profile_tips_155d25": "Profile tips",
+  "creator_dashboard_extended.profile_editor_share_your_portfolio_or_social_link_9af8a1": "Share your portfolio or social link",
+  "creator_dashboard_extended.profile_editor_short_creator_bio_90245a": "Short Creator Bio",
+  "creator_dashboard_extended.profile_editor_view_my_collection_855a00": "View my collection",
+  "creator_dashboard_extended.profile_editor_write_a_short_and_engaging_bio_5bec62": "Write a short and engaging bio",
+  "creator_dashboard_extended.profile_editor_your_information_is_visible_on_your_creator_profile_73b12a": "Your information is visible on your creator profile and collection. Make sure all information is accurate and up to date.",
+  "creator_dashboard_extended.referrals_all_statuses_086aac": "All statuses",
+  "creator_dashboard_extended.referrals_before_refunds_ce9b7d": "Before refunds",
+  "creator_dashboard_extended.referrals_earning_history_7a538d": "Earning History",
+  "creator_dashboard_extended.referrals_final_entitlement_b2ec66": "Final Entitlement",
+  "creator_dashboard_extended.referrals_no_referral_earnings_yet_9ed7b8": "No referral earnings yet.",
+  "creator_dashboard_extended.referrals_no_referred_creators_have_generated_referral_earnings_yet_015f6a": "No referred creators have generated referral earnings yet.",
+  "creator_dashboard_extended.referrals_original_2_4ef583": "Original 2%",
+  "creator_dashboard_extended.referrals_original_plus_adjustments_4a1171": "Original plus adjustments",
+  "creator_dashboard_extended.referrals_referral_financial_overview_0aac76": "Referral financial overview",
+  "creator_dashboard_extended.referrals_referred_creator_statuses_407846": "Referred creator statuses",
+  "creator_dashboard_extended.referrals_referred_creators_1f662b": "Referred Creators",
+  "creator_dashboard_extended.referrals_refund_adjustments_5384db": "Refund Adjustments",
+  "creator_dashboard_extended.referrals_returns_and_reversals_510991": "Returns and reversals",
+  "creator_dashboard_extended.referrals_suspended_a3df40": "Suspended",
+  "creator_dashboard_extended.sales_and_earnings_final_entitlement_9cc443": "Final entitlement",
+  "creator_dashboard_extended.sales_and_earnings_referral_earnings_4532c8": "Referral Earnings",
+  "creator_dashboard_extended.sales_and_earnings_sales_and_earnings_f2543e": "Sales and Earnings",
+  "creator_dashboard_extended.sales_and_earnings_sales_overview_8e015e": "Sales overview",
+  "creator_dashboard_extended.sales_and_earnings_track_your_all_time_sales_earnings_orders_and_6f51df": "Track your all-time sales, earnings, orders, and recent activity.",
+  "creator_dashboard_extended.submission_feedback_close_submission_message_eeac00": "Close submission message",
+  "creator_dashboard_extended.submission_feedback_design_submission_c0280e": "Design Submission",
+  "creator_dashboard_extended.submission_feedback_we_will_show_the_latest_status_in_your_a7e770": "We will show the latest status in your product list.",
+  "creator_dashboard_extended.withdrawals_and_payouts_active_payout_methods_can_be_selected_for_withdrawals_e52006": "Active payout methods can be selected for withdrawals.",
+  "creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47": "Add a payout method before requesting a withdrawal.",
+  "creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_first_770c60": "Add a payout method first",
+  "creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc": "Add Payout Method",
+  "creator_dashboard_extended.withdrawals_and_payouts_all_payout_methods_saved_707d53": "All payout methods saved",
+  "creator_dashboard_extended.withdrawals_and_payouts_already_paid_179a1d": "Already Paid",
+  "creator_dashboard_extended.withdrawals_and_payouts_amount_c00227": "Amount",
+  "creator_dashboard_extended.withdrawals_and_payouts_available_balance_fa8d91": "Available balance",
+  "creator_dashboard_extended.withdrawals_and_payouts_available_to_withdraw_8e64a3": "Available to Withdraw",
+  "creator_dashboard_extended.withdrawals_and_payouts_balance_d1cb04": "Balance",
+  "creator_dashboard_extended.withdrawals_and_payouts_bank_transfer_a5579a": "Bank Transfer",
+  "creator_dashboard_extended.withdrawals_and_payouts_cancel_edit_db7729": "Cancel Edit",
+  "creator_dashboard_extended.withdrawals_and_payouts_current_total_earnings_920cb3": "Current Total Earnings",
+  "creator_dashboard_extended.withdrawals_and_payouts_date_d517a0": "Date",
+  "creator_dashboard_extended.withdrawals_and_payouts_default_d5a0ed": "Default",
+  "creator_dashboard_extended.withdrawals_and_payouts_disabled_methods_cannot_be_used_for_withdrawals_99ce07": "Disabled methods cannot be used for withdrawals.",
+  "creator_dashboard_extended.withdrawals_and_payouts_edit_value_method_afda67": "Edit {dynamic} Method",
+  "creator_dashboard_extended.withdrawals_and_payouts_edit_value_payout_method_a8393a": "Edit {dynamic} payout method",
+  "creator_dashboard_extended.withdrawals_and_payouts_enter_iban_or_use_local_account_details_9500a8": "Enter IBAN or use local account details",
+  "creator_dashboard_extended.withdrawals_and_payouts_enter_paypal_email_5aca03": "Enter PayPal email",
+  "creator_dashboard_extended.withdrawals_and_payouts_manage_your_saved_payout_methods_or_add_a_9f9ca8": "Manage your saved payout methods or add a new one.",
+  "creator_dashboard_extended.withdrawals_and_payouts_manual_payouts_b6308f": "Manual payouts",
+  "creator_dashboard_extended.withdrawals_and_payouts_method_a9945b": "Method",
+  "creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_available_b09b4e": "No active payout method available",
+  "creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_is_available_edit_or_bb1f9c": "No active payout method is available. Edit or add a valid payout method before requesting a withdrawal.",
+  "creator_dashboard_extended.withdrawals_and_payouts_no_payout_requests_yet_539397": "No payout requests yet.",
+  "creator_dashboard_extended.withdrawals_and_payouts_no_saved_payout_methods_yet_173823": "No saved payout methods yet.",
+  "creator_dashboard_extended.withdrawals_and_payouts_note_628063": "Note",
+  "creator_dashboard_extended.withdrawals_and_payouts_optional_note_for_admin_37447e": "Optional note for admin",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_balance_fb2b44": "Payout balance",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_history_910a17": "Payout History",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_66b5a0": "Payout Method",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_978587": "Payout method",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_saved_successfully_1a69db": "Payout method saved successfully.",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7": "Payout method updated successfully.",
+  "creator_dashboard_extended.withdrawals_and_payouts_payout_methods_abb7d5": "Payout Methods",
+  "creator_dashboard_extended.withdrawals_and_payouts_pending_withdrawal_99ebbd": "Pending Withdrawal",
+  "creator_dashboard_extended.withdrawals_and_payouts_product_referral_83b096": "Product + referral",
+  "creator_dashboard_extended.withdrawals_and_payouts_reference_b22a29": "Reference",
+  "creator_dashboard_extended.withdrawals_and_payouts_reference_value_30ec83": "Reference: {dynamic}",
+  "creator_dashboard_extended.withdrawals_and_payouts_request_manual_payouts_from_your_available_creator_balance_b2d851": "Request manual payouts from your available creator balance.",
+  "creator_dashboard_extended.withdrawals_and_payouts_request_withdrawal_2b2aa1": "Request Withdrawal",
+  "creator_dashboard_extended.withdrawals_and_payouts_reserved_86c1a2": "Reserved",
+  "creator_dashboard_extended.withdrawals_and_payouts_review_the_saved_details_below_and_update_only_98c76a": "Review the saved details below and update only what needs to change.",
+  "creator_dashboard_extended.withdrawals_and_payouts_save_method_90b7a2": "Save Method",
+  "creator_dashboard_extended.withdrawals_and_payouts_saved_methods_4cb0fe": "Saved Methods",
+  "creator_dashboard_extended.withdrawals_and_payouts_saving_changes_3cd421": "Saving changes...",
+  "creator_dashboard_extended.withdrawals_and_payouts_saving_payout_method_862428": "Saving payout method...",
+  "creator_dashboard_extended.withdrawals_and_payouts_submit_a_withdrawal_request_using_your_saved_method_c9636a": "Submit a withdrawal request using your saved method.",
+  "creator_dashboard_extended.withdrawals_and_payouts_type_da14ae": "Type",
+  "creator_dashboard_extended.withdrawals_and_payouts_unable_to_request_withdrawal_a4a9e8": "Unable to request withdrawal.",
+  "creator_dashboard_extended.withdrawals_and_payouts_unable_to_update_payout_method_6bbafa": "Unable to update payout method.",
+  "creator_dashboard_extended.withdrawals_and_payouts_use_the_3_dot_button_on_a_saved_831b96": "Use the 3-dot button on a saved method to edit its details.",
+  "creator_dashboard_extended.withdrawals_and_payouts_value_is_active_5ebdd7": "{dynamic} is active.",
+  "creator_dashboard_extended.withdrawals_and_payouts_value_is_not_active_yet_19f0c7": "{dynamic} is not active yet.",
+  "creator_dashboard_extended.withdrawals_and_payouts_we_could_not_open_this_payout_method_refresh_d9a7dd": "We could not open this payout method. Refresh and try again.",
+  "creator_dashboard_extended.withdrawals_and_payouts_withdraw_earnings_f34276": "Withdraw earnings",
+  "creator_dashboard_extended.withdrawals_and_payouts_withdrawal_request_submitted_successfully_375379": "Withdrawal request submitted successfully.",
+  "creator_dashboard.updated_day_ago": "Updated 1 day ago",
+  "creator_dashboard.updated_days_ago": "Updated {count} days ago",
+  "creator_dashboard.share_collection": "{name}'s Custom House collection",
+  "creator_dashboard.base_product": "Base product",
+  "creator_dashboard.status_pending": "Pending",
+  "creator_dashboard.status_rejected": "Rejected",
+  "creator_dashboard.status_published": "Published",
+  "creator_dashboard.status_archived": "Archived",
+  "creator_dashboard.status_submitted": "Submitted",
+  "creator_dashboard.view_details": "View Details",
+  "creator_dashboard.edit_details": "Edit Details",
+  "creator_dashboard.submit_for_review": "Submit for Review",
+  "creator_dashboard.resubmit_for_review": "Resubmit for Review",
+  "creator_dashboard.continue_design": "Continue Design",
+  "creator_dashboard.view_collection": "View Collection",
+  "creator_dashboard.product_status_updated": "Product status updated.",
+  "creator_dashboard.share_creator_collection": "Custom House creator collection",
+  "creator_dashboard.status_disabled": "Disabled",
+  "creator_dashboard.deactivate_confirmation": "This will deactivate your public Creator profile and pause Creator participation. Your Shopify customer account, orders, earnings, payouts, and audit history stay preserved. Type DEACTIVATE to continue.",
+  "creator_dashboard.deactivating": "Deactivating..."
+};
+/* customhouse-dashboard-english-fallback:end */
+
+let dashboardTranslationCache = null;
+
+function interpolateDashboardText(template, values) {
+  return template.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name) =>
+    Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match,
+  );
+}
+
+function dashboardTranslate(key, values = {}) {
+  if (!dashboardTranslationCache) {
+    if (typeof document === "undefined") return interpolateDashboardText(DASHBOARD_ENGLISH_FALLBACK[key] || key, values);
+    const node = document.querySelector("[data-dashboard-translations]");
+    try {
+      dashboardTranslationCache = node ? JSON.parse(node.textContent || "{}") : {};
+    } catch (_error) {
+      dashboardTranslationCache = {};
+    }
+  }
+  const template = dashboardTranslationCache[key] || DASHBOARD_ENGLISH_FALLBACK[key] || key;
+  return interpolateDashboardText(template, values);
+}
 const DASHBOARD_ENDPOINT = "/apps/customhouse/api/creator-dashboard";
 const PROFILE_IMAGE_ENDPOINT = "/apps/customhouse/api/creator-profile-upload";
 const PROFILE_UPDATE_ENDPOINT = "/apps/customhouse/api/creator-profile";
@@ -200,7 +685,7 @@ export async function requestDashboard(options = {}, fetcher = fetch) {
         });
         const body = await response.json().catch(() => null);
         if (response.ok && body?.ok) return body.data;
-        const error = new Error("Dashboard request failed");
+        const error = new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_dashboard_request_failed_244e28"));
         error.status = response.status;
         throw error;
       } catch (error) {
@@ -210,7 +695,7 @@ export async function requestDashboard(options = {}, fetcher = fetch) {
         await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
       }
     }
-    throw new Error("Dashboard request failed");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_dashboard_request_failed_244e28"));
   })();
   if (!options.sync) creatorDashboardLoadPromise = request;
   try {
@@ -231,7 +716,7 @@ function readCookie(name) {
 }
 
 function clearCookie(name) {
-  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  const secure = window.location.protocol === "https:" ? dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_secure_1c93cc") : "";
   document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
 }
 
@@ -279,7 +764,7 @@ async function uploadProfileImage(form) {
     headers: { Accept: "application/json" },
   });
   const body = await response.json();
-  if (!response.ok || !body?.ok) throw new Error("Profile upload failed");
+  if (!response.ok || !body?.ok) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_profile_upload_failed_5c6ab7"));
   return body.data;
 }
 
@@ -292,7 +777,7 @@ async function saveCollectionBanner(form) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "Collection banner could not be saved.");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_saved_5e7027"));
   }
   return body.data?.collection;
 }
@@ -306,7 +791,7 @@ async function removeCollectionBanner() {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "Collection banner could not be removed.");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_removed_1b7eba"));
   }
   return body.data?.collection;
 }
@@ -323,7 +808,7 @@ async function saveProfileUpdate(payload) {
     body: JSON.stringify(payload),
   });
   const body = await response.json().catch(() => null);
-  if (!response.ok || !body?.ok) throw new Error("Profile update failed");
+  if (!response.ok || !body?.ok) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_profile_update_failed_f75072"));
   return body.data;
 }
 
@@ -336,7 +821,7 @@ async function deactivateCreatorAccount() {
   });
   const body = await response.json();
   if (!response.ok || !body.ok) {
-    throw new Error(body?.error?.message || "Creator account could not be deactivated.");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.account_creator_account_could_not_be_deactivated_df061e"));
   }
   return body.data;
 }
@@ -351,14 +836,14 @@ async function removeProfilePhoto(root, message) {
   });
   if (message) {
     message.hidden = false;
-    message.textContent = "Removing photo...";
+    message.textContent = dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_removing_photo_8e5b8a");
   }
   try {
     await saveProfileUpdate({ removeProfileImage: true });
     clearProfilePhoto(root);
     if (message) {
       message.hidden = false;
-      message.textContent = "Profile photo removed.";
+      message.textContent = dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_profile_photo_removed_7b3031");
     }
   } finally {
     buttons.forEach((button) => {
@@ -380,7 +865,7 @@ async function requestCreatorProducts(options = {}) {
         headers: { Accept: "application/json" },
       });
       const body = await response.json();
-      if (!response.ok || !body?.ok) throw new Error("Creator products request failed");
+      if (!response.ok || !body?.ok) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_products_request_failed_1cf28e"));
       return Array.isArray(body.data?.products) ? body.data.products : [];
     })().finally(() => {
       creatorProductsLoadPromise = null;
@@ -392,7 +877,7 @@ async function requestCreatorProducts(options = {}) {
 async function requestCurrentCreatorProduct(productId) {
   const products = await requestCreatorProducts({ fresh: true });
   const product = products.find((item) => item?.id === productId);
-  if (!product) throw new Error("Creator Product could not be loaded.");
+  if (!product) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_loaded_3cd35e"));
   return { product, products };
 }
 
@@ -404,7 +889,7 @@ async function savePayoutMethod(payload) {
     body: JSON.stringify(payload),
   });
   const body = await response.json().catch(() => null);
-  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || "Unable to save payout method.");
+  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_unable_to_save_payout_method_745deb"));
   return body.data;
 }
 
@@ -416,7 +901,7 @@ async function requestPayout(payload) {
     body: JSON.stringify(payload),
   });
   const body = await response.json().catch(() => null);
-  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || "Unable to request payout.");
+  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_unable_to_request_payout_653960"));
   return body.data;
 }
 
@@ -428,7 +913,7 @@ async function requestCreatorBaseProducts() {
         headers: { Accept: "application/json" },
       });
       const body = await response.json();
-      if (!response.ok || !body?.ok) throw new Error("Base products request failed");
+      if (!response.ok || !body?.ok) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_base_products_request_failed_c04397"));
       return Array.isArray(body.data?.products) ? body.data.products : [];
     })().finally(() => {
       creatorBaseProductsLoadPromise = null;
@@ -444,7 +929,7 @@ async function requestPitchPrintIdentity() {
   });
   const body = await response.json();
   if (!response.ok || !body?.ok || !body.data?.userId) {
-    throw new Error("Creator identity could not be loaded");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_identity_could_not_be_loaded_40165c"));
   }
   return body.data;
 }
@@ -460,7 +945,7 @@ async function createCreatorProductDraft(payload) {
     body: JSON.stringify(payload),
   });
   const body = await response.json().catch(() => null);
-  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || "Creator Product draft could not be created");
+  if (!response.ok || !body?.ok) throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_product_draft_could_not_be_created_16f4d3"));
   return body.data?.product;
 }
 
@@ -476,7 +961,7 @@ async function saveCreatorProductPitchPrintProject(productId, payload) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "PitchPrint project could not be saved");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_pitchprint_project_could_not_be_saved_9a2770"));
   }
   return body.data?.product;
 }
@@ -494,7 +979,7 @@ async function saveCreatorProductPitchPrintDraftSession(productId, payload) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "Design draft could not be saved");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_design_draft_could_not_be_saved_357ba6"));
   }
   return body.data?.product;
 }
@@ -511,7 +996,7 @@ async function submitCreatorProductForReview(productId, metadata = {}) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "Creator Product could not be submitted");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_product_could_not_be_submitted_2e247d"));
   }
   return body.data?.product;
 }
@@ -528,7 +1013,7 @@ async function saveCreatorContentMetadata(productId, metadata) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    throw new Error(body?.error?.message || "Creator Content settings could not be saved.");
+    throw new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_content_settings_could_not_be_saved_eeb17b"));
   }
   return body.data?.product;
 }
@@ -540,15 +1025,15 @@ export async function saveCreatorFinalProject({
 }) {
   const productId = String(creatorProductId || "").trim();
   const expectedProjectId = String(savePayload?.projectId || "").trim();
-  if (!productId) throw new Error("Creator Product is missing from the final submission.");
-  if (!expectedProjectId) throw new Error("PitchPrint did not return a saved project for submission.");
+  if (!productId) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_product_is_missing_from_the_final_submission_7770c0"));
+  if (!expectedProjectId) throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_pitchprint_did_not_return_a_saved_project_for_f1468b"));
 
   const saved = await saveProject(productId, savePayload);
   if (!saved?.id || String(saved.id) !== productId) {
-    throw new Error("PitchPrint saved a different Creator Product.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_pitchprint_saved_a_different_creator_product_6a236c"));
   }
   if (String(saved.pitchprintProjectId || "").trim() !== expectedProjectId) {
-    throw new Error("The latest PitchPrint project was not persisted for this Creator Product.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_the_latest_pitchprint_project_was_not_persisted_for_d78fb7"));
   }
   return saved;
 }
@@ -576,7 +1061,7 @@ export async function completeCreatorFinalSubmission({
     String(submitted.id) !== productId ||
     String(submitted.status || "").toUpperCase() !== "PENDING"
   ) {
-    throw new Error("Creator Product submission did not reach pending review.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_creator_product_submission_did_not_reach_pending_review_043e05"));
   }
 
   let reloaded = null;
@@ -616,7 +1101,7 @@ async function updateCreatorProductDetails(productId, payload) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    const error = new Error(body?.error?.message || "Design details could not be updated.");
+    const error = new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_design_details_could_not_be_updated_b15464"));
     error.code = body?.error?.code || "";
     throw error;
   }
@@ -635,7 +1120,7 @@ async function performCreatorProductAction(productId, action) {
   });
   const body = await response.json().catch(() => null);
   if (!response.ok || !body?.ok) {
-    const error = new Error(body?.error?.message || "Design action could not be completed.");
+    const error = new Error(body?.error?.message || dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_design_action_could_not_be_completed_81ebd7"));
     error.code = body?.error?.code || "";
     throw error;
   }
@@ -657,7 +1142,7 @@ function clearProfilePhoto(root) {
     )
     .forEach((image) => {
       image.removeAttribute("src");
-      image.alt = "Creator profile picture";
+      image.alt = dashboardTranslate("creator_dashboard_extended.profile_editor_creator_profile_picture_29189e");
       image.hidden = true;
     });
   root
@@ -753,10 +1238,17 @@ function showCreatorToast(root, message, error = false) {
 function showCreatorPrintingMethodError(root, card) {
   const target = card?.querySelector("[data-base-product-method-error]");
   if (!target) {
-    showCreatorToast(root, CREATOR_PRINTING_METHOD_REQUIRED_MESSAGE, true);
+    showCreatorToast(
+      root,
+      dashboardTranslate("creator_dashboard_extended.base_products_and_submission_please_select_a_printing_method_before_you_start_456ea7"),
+      true,
+    );
+    const toastTarget = root.querySelector("[data-dashboard-creator-products-message]") ||
+      root.querySelector("[data-dashboard-message]");
+    if (toastTarget) toastTarget.dataset.dashboardMessageKey = "printing-method-required";
     return;
   }
-  target.textContent = CREATOR_PRINTING_METHOD_REQUIRED_MESSAGE;
+  target.textContent = dashboardTranslate("creator_dashboard_extended.base_products_and_submission_please_select_a_printing_method_before_you_start_456ea7");
   target.hidden = false;
 }
 
@@ -771,8 +1263,9 @@ function clearCreatorPrintingMethodError(root, card) {
 
   const legacyTarget = root.querySelector("[data-dashboard-creator-products-message]") ||
     root.querySelector("[data-dashboard-message]");
-  if (!legacyTarget || legacyTarget.textContent !== CREATOR_PRINTING_METHOD_REQUIRED_MESSAGE) return;
+  if (!legacyTarget || legacyTarget.dataset.dashboardMessageKey !== "printing-method-required") return;
   legacyTarget.dataset.persist = "false";
+  delete legacyTarget.dataset.dashboardMessageKey;
   legacyTarget.textContent = "";
   legacyTarget.classList.remove("customhouse-error");
 }
@@ -812,7 +1305,7 @@ function openSubmitFeedbackModal(root, { success = true, message = "" } = {}) {
   if (!modal) {
     showCreatorToast(
       root,
-      message || (success ? "Submitted for review." : "Creator Product could not be submitted."),
+      message || (success ? dashboardTranslate("creator_dashboard_extended.base_products_and_submission_submitted_for_review_5a61d4") : dashboardTranslate("creator_dashboard_extended.base_products_and_submission_creator_product_could_not_be_submitted_4d9746")),
       !success,
     );
     if (success) goToMyProductsTab(root);
@@ -826,15 +1319,15 @@ function openSubmitFeedbackModal(root, { success = true, message = "" } = {}) {
   const description = modal.querySelector("[data-dashboard-submit-feedback-description]");
   const primary = modal.querySelector("[data-dashboard-submit-feedback-primary]");
   if (icon) icon.textContent = success ? "check_circle" : "error";
-  if (title) title.textContent = success ? "Design submitted for review" : "Submission could not be completed";
+  if (title) title.textContent = success ? dashboardTranslate("creator_dashboard_extended.base_products_and_submission_design_submitted_for_review_5fb815") : dashboardTranslate("creator_dashboard_extended.base_products_and_submission_submission_could_not_be_completed_b54195");
   if (description) {
     description.textContent = message || (
       success
-        ? "Your design is now in My Products with a pending review status."
-        : "Please check your design details and try again."
+        ? dashboardTranslate("creator_dashboard_extended.base_products_and_submission_your_design_is_now_in_my_products_with_364539")
+        : dashboardTranslate("creator_dashboard_extended.base_products_and_submission_please_check_your_design_details_and_try_again_68cf58")
     );
   }
-  if (primary) primary.textContent = success ? "View My Products" : "Try Again";
+  if (primary) primary.textContent = success ? dashboardTranslate("creator_dashboard_extended.base_products_and_submission_view_my_products_bdbdc9") : dashboardTranslate("creator_dashboard_extended.base_products_and_submission_try_again_4cb3c9");
   if (success) goToMyProductsTab(root);
   modal.hidden = false;
   window.setTimeout(() => primary?.focus(), 0);
@@ -906,7 +1399,7 @@ export function renderBaseProducts(root, products) {
   if (!products.length) {
     const empty = document.createElement("p");
     empty.className = "customhouse-dashboard-empty";
-    empty.textContent = "No eligible base products are configured yet.";
+    empty.textContent = dashboardTranslate("creator_dashboard_extended.base_products_and_submission_no_eligible_base_products_are_configured_yet_75c864");
     wrap.append(empty);
     return;
   }
@@ -926,7 +1419,7 @@ export function renderBaseProducts(root, products) {
       media.append(image);
     } else {
       const fallback = document.createElement("span");
-      fallback.textContent = "Product image";
+      fallback.textContent = dashboardTranslate("creator_dashboard_extended.base_products_and_submission_product_image_127aef");
       media.append(fallback);
     }
     top.append(media);
@@ -935,7 +1428,7 @@ export function renderBaseProducts(root, products) {
     copy.className = "ch-design-card__body customhouse-base-product-card__body";
     const title = document.createElement("strong");
     title.className = "ch-design-card__title";
-    title.textContent = product.title || "Base product";
+    title.textContent = product.title || dashboardTranslate("creator_dashboard_extended.base_products_and_submission_base_product_ba0721");
     copy.append(title);
     const seenMethods = new Set();
     const methods = (Array.isArray(product.productionMethods)
@@ -951,10 +1444,10 @@ export function renderBaseProducts(root, products) {
     const setup = document.createElement("div");
     setup.className = "customhouse-base-product-card__setup";
     const methodLabel = document.createElement("label");
-    methodLabel.textContent = "Printing Method";
+    methodLabel.textContent = dashboardTranslate("creator_dashboard_extended.base_products_and_submission_printing_method_fa601d");
     const methodSelect = document.createElement("select");
     methodSelect.dataset.baseProductMethod = product.id || "";
-    methodSelect.append(new Option("Choose one method", ""));
+    methodSelect.append(new Option(dashboardTranslate("creator_dashboard_extended.base_products_and_submission_choose_one_method_2b42bc"), ""));
     methods.forEach((method) => {
       methodSelect.append(new Option(method.label, method.id));
     });
@@ -969,7 +1462,7 @@ export function renderBaseProducts(root, products) {
       const emptyMethods = document.createElement("p");
       emptyMethods.className = "customhouse-base-product-card__method-empty";
       emptyMethods.textContent =
-        "No printing methods are currently available for this product.";
+        dashboardTranslate("creator_dashboard_extended.base_products_and_submission_no_printing_methods_are_currently_available_for_this_04e61f");
       setup.append(emptyMethods);
     }
     copy.append(setup);
@@ -987,7 +1480,7 @@ export function renderBaseProducts(root, products) {
     button.className = "ch-design-card__button ch-design-card__button--primary";
     button.dataset.baseProductStart = product.id || "";
     button.dataset.chStartDesignVersion = CUSTOMHOUSE_START_DESIGN_CLICK_VALIDATION_V3;
-    button.textContent = "Start Design";
+    button.textContent = dashboardTranslate("creator_dashboard_extended.base_products_and_submission_start_design_d1dfc8");
     actions.append(methodError, button);
 
     card.append(top, copy, actions);
@@ -1034,14 +1527,14 @@ export function creatorProductHasCompletedDesign(product) {
 
 function designFilterLabel(filter) {
   return {
-    ACTIVE: "Active",
-    ALL: "All",
-    DRAFT: "Drafts",
-    PENDING: "Pending",
-    REJECTED: "Needs Changes",
-    PUBLISHED: "Published",
-    ARCHIVED: "Archived",
-  }[filter] || "All";
+    ACTIVE: dashboardTranslate("creator_dashboard_extended.products_active_57dc09"),
+    ALL: dashboardTranslate("creator_dashboard_extended.products_all_91219b"),
+    DRAFT: dashboardTranslate("creator_dashboard_extended.products_drafts_d9205f"),
+    PENDING: dashboardTranslate("creator_dashboard.status_pending"),
+    REJECTED: dashboardTranslate("creator_dashboard_extended.account_needs_changes_9a95fc"),
+    PUBLISHED: dashboardTranslate("creator_dashboard.status_published"),
+    ARCHIVED: dashboardTranslate("creator_dashboard.status_archived"),
+  }[filter] || dashboardTranslate("creator_dashboard_extended.products_all_91219b");
 }
 
 function filterCreatorProducts(products, state) {
@@ -1110,18 +1603,22 @@ function renderDesignFilters(root, products) {
 
 function designRelativeDate(product) {
   const value = product.updatedAt || product.submittedAt || product.publishedAt || product.createdAt;
-  if (!value) return "Updated recently";
+  if (!value) return dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177");
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Updated recently";
+  if (Number.isNaN(date.getTime())) return dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177");
   const diff = Date.now() - date.getTime();
   const minutes = Math.floor(diff / 60000);
-  if (minutes < 1) return "Updated just now";
-  if (minutes < 60) return `Updated ${minutes} min ago`;
+  if (minutes < 1) return dashboardTranslate("creator_dashboard_extended.products_updated_just_now_5416c4");
+  if (minutes < 60) return dashboardTranslate("creator_dashboard_extended.products_updated_value_min_ago_94afd4", { dynamic: minutes });
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `Updated ${hours} hr ago`;
+  if (hours < 24) return dashboardTranslate("creator_dashboard_extended.products_updated_value_hr_ago_484170", { dynamic: hours });
   const days = Math.floor(hours / 24);
-  if (days < 7) return `Updated ${days} day${days === 1 ? "" : "s"} ago`;
-  return `Updated ${formatDate(value)}`;
+  if (days < 7) {
+    return days === 1
+      ? dashboardTranslate("creator_dashboard.updated_day_ago")
+      : dashboardTranslate("creator_dashboard.updated_days_ago", { count: days });
+  }
+  return dashboardTranslate("creator_dashboard_extended.products_updated_value_60732f", { dynamic: formatDate(value) });
 }
 
 function addDesignButton(parent, label, dataset, variant = "") {
@@ -1177,14 +1674,14 @@ function renderCreatorProducts(list, empty, products) {
     const copy = document.createElement("p");
     const clear = document.createElement("button");
     title.textContent = state.designSearch
-      ? `No designs match "${state.designSearch}".`
-      : `No ${designFilterLabel(state.designFilter).toLowerCase()} designs yet.`;
+      ? dashboardTranslate("creator_dashboard_extended.products_no_designs_match_value_cdb593", { dynamic: state.designSearch })
+      : dashboardTranslate("creator_dashboard_extended.products_no_value_designs_yet_f97f5f", { dynamic: designFilterLabel(state.designFilter).toLowerCase() });
     copy.textContent = state.designSearch
-      ? "Try a different title, description, or base product."
-      : "Your designs will appear here when they reach this status.";
+      ? dashboardTranslate("creator_dashboard_extended.products_try_a_different_title_description_or_base_product_01fd04")
+      : dashboardTranslate("creator_dashboard_extended.products_your_designs_will_appear_here_when_they_reach_ccc898");
     clear.type = "button";
     clear.dataset.designClearSearch = "true";
-    clear.textContent = state.designSearch ? "Clear Search" : "Show All";
+    clear.textContent = state.designSearch ? dashboardTranslate("creator_dashboard_extended.products_clear_search_84d269") : dashboardTranslate("creator_dashboard_extended.products_show_all_521a02");
     item.append(title, copy, clear);
     list.append(item);
     return;
@@ -1207,7 +1704,7 @@ function renderCreatorProducts(list, empty, products) {
       media.append(image);
     } else {
       const fallback = document.createElement("span");
-      fallback.textContent = "Preview unavailable";
+      fallback.textContent = dashboardTranslate("creator_dashboard_extended.design_review_preview_unavailable_a868ce");
       media.append(fallback);
     }
     const menuWrap = document.createElement("div");
@@ -1216,7 +1713,7 @@ function renderCreatorProducts(list, empty, products) {
     menuButton.type = "button";
     menuButton.className = "ch-design-menu__button";
     menuButton.dataset.designMenuToggle = product.id;
-    menuButton.setAttribute("aria-label", "Design actions");
+    menuButton.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.products_design_actions_fdeed5"));
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-haspopup", "menu");
     const menuIcon = document.createElement("span");
@@ -1232,23 +1729,23 @@ function renderCreatorProducts(list, empty, products) {
     menu.hidden = true;
     const statusValue = String(product.status || "DRAFT").toUpperCase();
     if (statusValue === "PENDING") {
-      addMenuAction(menu, "View Details", "details", product.id);
-      addMenuAction(menu, "Withdraw to Draft", "withdraw", product.id);
+      addMenuAction(menu, dashboardTranslate("creator_dashboard.view_details"), "details", product.id);
+      addMenuAction(menu, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_withdraw_to_draft_ef711c"), "withdraw", product.id);
     } else {
       if (statusValue !== "PUBLISHED") {
-        addMenuAction(menu, "Edit Details", "details", product.id);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard.edit_details"), "details", product.id);
       }
       if (statusValue === "DRAFT" && creatorProductHasCompletedDesign(product)) {
-        addMenuAction(menu, "Submit for Review", "submit", product.id);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard.submit_for_review"), "submit", product.id);
       } else if (statusValue === "REJECTED") {
-        addMenuAction(menu, "Resubmit for Review", "submit", product.id);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard.resubmit_for_review"), "submit", product.id);
       }
       if (["DRAFT", "REJECTED"].includes(statusValue)) {
-        addMenuAction(menu, "Delete Design", "delete", product.id, true);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard_extended.design_actions_delete_design_6420fd"), "delete", product.id, true);
       } else if (statusValue === "PUBLISHED") {
-        addMenuAction(menu, "Archive Design", "archive", product.id, true);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_archive_design_e7f274"), "archive", product.id, true);
       } else if (statusValue === "ARCHIVED") {
-        addMenuAction(menu, "Delete Design", "delete", product.id, true);
+        addMenuAction(menu, dashboardTranslate("creator_dashboard_extended.design_actions_delete_design_6420fd"), "delete", product.id, true);
       }
     }
     menuWrap.append(menuButton, menu);
@@ -1263,14 +1760,16 @@ function renderCreatorProducts(list, empty, products) {
     status.textContent = creatorProductStatusLabel(product.status);
     const title = document.createElement("strong");
     title.className = "ch-design-card__title";
-    title.title = product.title || product.baseProductTitle || "Untitled design";
-    title.textContent = product.title || product.baseProductTitle || "Untitled design";
+    title.title = product.title || product.baseProductTitle || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77");
+    title.textContent = product.title || product.baseProductTitle || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77");
     const description = document.createElement("p");
     description.className = "ch-design-card__description";
-    description.textContent = product.description || "No description yet.";
+    description.textContent = product.description || dashboardTranslate("creator_dashboard_extended.products_no_description_yet_c30897");
     const base = document.createElement("small");
     base.className = "ch-design-card__meta";
-    base.textContent = `Base product: ${product.baseProductTitle || "Base product"}`;
+    base.textContent = dashboardTranslate("creator_dashboard_extended.products_base_product_value_e24bdc", {
+      dynamic: product.baseProductTitle || dashboardTranslate("creator_dashboard.base_product"),
+    });
     const date = document.createElement("span");
     date.className = "ch-design-card__meta";
     date.textContent = designRelativeDate(product);
@@ -1278,7 +1777,7 @@ function renderCreatorProducts(list, empty, products) {
     if (statusValue === "REJECTED") {
       const reason = document.createElement("p");
       reason.className = "ch-design-card__reason";
-      reason.textContent = product.rejectionReason || "Changes requested by review.";
+      reason.textContent = product.rejectionReason || dashboardTranslate("creator_dashboard_extended.products_changes_requested_by_review_454779");
       body.append(reason);
     }
 
@@ -1288,41 +1787,41 @@ function renderCreatorProducts(list, empty, products) {
       addDesignButton(actions, label, { creatorProductDesign: product.id }, "ch-design-card__button--primary");
     };
     if (statusValue === "DRAFT") {
-      addDesignAction("Continue Design");
+      addDesignAction(dashboardTranslate("creator_dashboard.continue_design"));
       if (creatorProductHasCompletedDesign(product)) {
         addDesignButton(
           actions,
-          "Submit for Review",
+          dashboardTranslate("creator_dashboard.submit_for_review"),
           { designDirectAction: "review", creatorProductId: product.id },
           "ch-design-card__button--primary",
         );
       }
     } else if (statusValue === "REJECTED") {
-      addDesignAction("Edit Design");
+      addDesignAction(dashboardTranslate("creator_dashboard_extended.overview_and_referrals_edit_design_e3a8af"));
       addDesignButton(
         actions,
-        "Resubmit for Review",
+        dashboardTranslate("creator_dashboard.resubmit_for_review"),
         { designDirectAction: "review", creatorProductId: product.id },
         "ch-design-card__button--primary",
       );
     } else if (statusValue === "PENDING") {
       const pending = document.createElement("span");
       pending.className = "ch-design-card__locked-action";
-      pending.textContent = "Pending Review";
+      pending.textContent = dashboardTranslate("creator_dashboard_extended.account_pending_review_887099");
       actions.append(pending);
     } else if (statusValue === "PUBLISHED") {
       addDesignButton(
         actions,
-        "Edit Details",
+        dashboardTranslate("creator_dashboard.edit_details"),
         { designMenuAction: "details", creatorProductId: product.id },
       );
       addDesignLink(
         actions,
-        "View Collection",
+        dashboardTranslate("creator_dashboard.view_collection"),
         product.collectionUrl || `/apps/customhouse/creator/${encodeURIComponent(product.creatorHandle || "")}`,
       );
     } else if (statusValue === "ARCHIVED") {
-      addDesignButton(actions, "Restore to Draft", { designDirectAction: "restore-to-draft", creatorProductId: product.id });
+      addDesignButton(actions, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_restore_to_draft_f2eddc"), { designDirectAction: "restore-to-draft", creatorProductId: product.id });
     }
 
     item.append(top, body, actions);
@@ -1348,7 +1847,7 @@ async function refreshCreatorProducts(profile) {
     if (root) renderCreatorNotifications(root);
     if (message && message.dataset.persist !== "true") message.textContent = "";
   } catch {
-    if (message) message.textContent = "Creator Products could not be loaded.";
+    if (message) message.textContent = dashboardTranslate("creator_dashboard_extended.products_creator_products_could_not_be_loaded_39d1fc");
   } finally {
     list.dataset.refreshing = "false";
   }
@@ -1363,7 +1862,7 @@ async function refreshCreatorBaseProducts(root) {
     dashboardState(root).baseProducts = products;
     renderBaseProducts(root, products);
   } catch {
-    wrap.textContent = "Eligible base products could not be loaded.";
+    wrap.textContent = dashboardTranslate("creator_dashboard_extended.products_eligible_base_products_could_not_be_loaded_868a24");
   } finally {
     wrap.dataset.refreshing = "false";
   }
@@ -1401,14 +1900,14 @@ function canonicalCreatorSidePreviews(source) {
       if (typeof value === "string") {
         const url = value.trim();
         return url.startsWith("https://")
-          ? { side: `Saved view ${index + 1}`, url, hasArtwork: true }
+          ? { side: dashboardTranslate("creator_dashboard_extended.design_tool_saved_view_value_726bb1", { dynamic: index + 1 }), url, hasArtwork: true }
           : null;
       }
       if (!value || typeof value !== "object" || Array.isArray(value)) return null;
       const url = String(value.url || value.previewUrl || value.src || "").trim();
       if (!url.startsWith("https://")) return null;
       return {
-        side: String(value.side || value.name || value.label || `Saved view ${index + 1}`).trim(),
+        side: String(value.side || value.name || value.label || dashboardTranslate("creator_dashboard_extended.design_tool_saved_view_value_726bb1", { dynamic: index + 1 })).trim(),
         url,
         hasArtwork: value.hasArtwork !== false,
       };
@@ -1750,8 +2249,8 @@ function pitchPrintProductVariants(product) {
       id: String(variant?.id || variant?.graphqlId || ""),
       graphqlId: String(variant?.graphqlId || variant?.id || ""),
       variantId: String(variant?.variantId || variant?.cartId || variant?.numericId || ""),
-      title: String(variant?.title || variant?.size || "Size"),
-      size: String(variant?.size || variant?.title || "Size"),
+      title: String(variant?.title || variant?.size || dashboardTranslate("creator_dashboard_extended.design_tool_size_0c2cb9")),
+      size: String(variant?.size || variant?.title || dashboardTranslate("creator_dashboard_extended.design_tool_size_0c2cb9")),
       selectedOptions: Array.isArray(variant?.selectedOptions)
         ? variant.selectedOptions
             .map((option) => ({
@@ -1826,18 +2325,18 @@ export function creatorSaveSetup(product, handoffSetup) {
       "",
   ).trim().toUpperCase();
   if (handoffMethod && handoffMethod !== productionMethod) {
-    throw new Error("The printing method returned by PitchPrint does not match this Creator Product.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_tool_the_printing_method_returned_by_pitchprint_does_not_267cd1"));
   }
   const handoffProductId = String(handoffSetup?.creatorProductId || "").trim();
   if (handoffProductId && handoffProductId !== String(product?.id || "").trim()) {
-    throw new Error("PitchPrint returned a design for a different Creator Product.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_tool_pitchprint_returned_a_design_for_a_different_creator_dd8334"));
   }
   const handoffArtworkTypes = [
     handoffSetup?.artworkType,
     handoffSetup?.embroiderySubtype,
   ].map(normalizedCreatorArtworkType).filter(Boolean);
   if (new Set(handoffArtworkTypes).size > 1) {
-    throw new Error("PitchPrint returned conflicting embroidery artwork types.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_embroidery_artwork_types_55ea1d"));
   }
   const setup = normalizeCreatorSetupPayload({
     ...(handoffSetup && typeof handoffSetup === "object" ? handoffSetup : {}),
@@ -1855,7 +2354,7 @@ export function buildCreatorSavePayload(product, setupEvent, saveEvent) {
     saveEvent?.projectId &&
     setupEvent.projectId !== saveEvent.projectId
   ) {
-    throw new Error("PitchPrint returned conflicting saved project IDs. Please save the design again.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_tool_pitchprint_returned_conflicting_saved_project_ids_please_save_fc1f23"));
   }
   const projectId = setupEvent?.projectId || saveEvent?.projectId || "";
   const previews = setupEvent?.previews?.length
@@ -1898,7 +2397,7 @@ export function creatorReviewPresentation(product, selectedIndex = 0) {
   const savedSurfaces = Array.isArray(setup?.previewSurfaces)
     ? setup.previewSurfaces
         .map((surface, index) => ({
-          side: String(surface?.side || `Saved view ${index + 1}`).trim(),
+          side: String(surface?.side || dashboardTranslate("creator_dashboard_extended.design_tool_saved_view_value_726bb1", { dynamic: index + 1 })).trim(),
           url: typeof surface?.url === "string" ? surface.url.trim() : "",
           hasArtwork: surface?.hasArtwork === true,
           ...(creatorColorValue(surface?.color)
@@ -1914,7 +2413,7 @@ export function creatorReviewPresentation(product, selectedIndex = 0) {
         .filter((url) => typeof url === "string" && url.startsWith("https://"))
         .slice(0, 3)
         .map((url, index) => ({
-          side: String(placements[index] || `Saved view ${index + 1}`),
+          side: String(placements[index] || dashboardTranslate("creator_dashboard_extended.design_tool_saved_view_value_726bb1", { dynamic: index + 1 })),
           url,
           hasArtwork: true,
         }));
@@ -1923,8 +2422,8 @@ export function creatorReviewPresentation(product, selectedIndex = 0) {
     : 0;
   const embroideryArtworkType = productionMethod === "EMBROIDERY"
     ? {
-        TEXT_ONLY: "Text only",
-        IMAGE_OR_LOGO: "Image / Logo",
+        TEXT_ONLY: dashboardTranslate("creator_dashboard_extended.design_tool_text_only_e19927"),
+        IMAGE_OR_LOGO: dashboardTranslate("creator_dashboard_extended.design_tool_image_logo_33cf9f"),
       }[setup.embroiderySubtype] || null
     : null;
 
@@ -1945,7 +2444,7 @@ export function creatorPitchPrintLaunchConfig(product) {
   const designId = normalizePitchPrintLaunchId(product?.pitchprintDesignId);
   const projectId = normalizePitchPrintLaunchId(product?.pitchprintProjectId);
   if (!designId) {
-    throw new Error("PitchPrint is not configured for this product.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_tool_pitchprint_is_not_configured_for_this_product_f8ddb6"));
   }
   return {
     designId,
@@ -2017,7 +2516,7 @@ export function creatorPitchPrintConfig(root, product, identity) {
     shopifyProductId: product.shopifyProductId,
     productId: product.shopifyProductId,
     productHandle: product.shopifyProductHandle || baseProduct?.handle || "",
-    productTitle: product.baseProductTitle || baseProduct?.title || product.title || "Creator Product",
+    productTitle: product.baseProductTitle || baseProduct?.title || product.title || dashboardTranslate("creator_dashboard_extended.design_tool_creator_product_dd7e41"),
     variants,
     variantMatrix: variants,
     options: baseProduct?.options || [],
@@ -2028,13 +2527,13 @@ export function creatorPitchPrintConfig(root, product, identity) {
     optionGroups: [
       {
         id: "color",
-        label: "Product color",
+        label: dashboardTranslate("creator_dashboard_extended.design_tool_product_color_c475bf"),
         values: colorOptionValues,
         multiple: false,
       },
       {
         id: "size",
-        label: "Size",
+        label: dashboardTranslate("creator_dashboard_extended.design_tool_size_0c2cb9"),
         values: sizeOptionValues,
         multiple: false,
         hidden: true,
@@ -2098,8 +2597,8 @@ export function creatorPitchPrintClientOptions({
     customHouseConfig,
     product: {
       id: product.shopifyProductId,
-      title: product.baseProductTitle || product.title || "Creator Product",
-      name: product.baseProductTitle || product.title || "Creator Product",
+      title: product.baseProductTitle || product.title || dashboardTranslate("creator_dashboard_extended.design_tool_creator_product_dd7e41"),
+      name: product.baseProductTitle || product.title || dashboardTranslate("creator_dashboard_extended.design_tool_creator_product_dd7e41"),
       handle: customHouseConfig.productHandle,
       variants: customHouseConfig.variantMatrix,
       options: customHouseConfig.options,
@@ -2136,12 +2635,12 @@ export function configureCreatorPitchPrintLabels(clientGlobal, locale = "sv") {
     : {};
   clientGlobal.langEdits = {
     ...existing,
-    submit_tip: language === "en" ? "SUBMIT DESIGN" : "SKICKA IN DESIGN",
+    submit_tip: language === "en" ? dashboardTranslate("creator_dashboard_extended.design_tool_submit_design_6e4118") : "SKICKA IN DESIGN",
     finish_message: language === "en"
-      ? "This is how your design will look. Submit it for admin review now?"
+      ? dashboardTranslate("creator_dashboard_extended.design_tool_this_is_how_your_design_will_look_submit_e0eaa5")
       : "Så här kommer din design att se ut. Vill du skicka in den för granskning nu?",
-    confirm_design: language === "en" ? "Submit Design" : "Skicka in design",
-    confirm: language === "en" ? "Submit Design" : "Skicka in design",
+    confirm_design: language === "en" ? dashboardTranslate("creator_dashboard_extended.design_review_submit_design_b29929") : "Skicka in design",
+    confirm: language === "en" ? dashboardTranslate("creator_dashboard_extended.design_review_submit_design_b29929") : "Skicka in design",
   };
 }
 
@@ -2161,7 +2660,7 @@ function hydratePitchPrintProduct(root, product) {
 function maskPitchPrintKey(value) {
   const key = String(value || "").trim();
   if (!key) return "";
-  if (key.length <= 8) return `${key.slice(0, 2)}...`;
+  if (key.length <= 8) return dashboardTranslate("creator_dashboard_extended.design_tool_value_5bad92", { dynamic: key.slice(0, 2) });
   return `${key.slice(0, 4)}...${key.slice(-4)}`;
 }
 
@@ -2260,7 +2759,7 @@ async function loadPitchPrintClient(root) {
   if (existingClient) return existingClient;
   const src = root.dataset.pitchprintClientSrc || PITCHPRINT_CLIENT_SRC;
   if (!src?.startsWith("https://")) {
-    throw new Error("PitchPrint client script is not configured.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_review_pitchprint_client_script_is_not_configured_bfcbf0"));
   }
   const existingPitchPrintScript = Array.from(document.querySelectorAll("script")).find(
     (script) => (script.src || "").includes("pitchprint.io/rsc/js/client.js"),
@@ -2268,13 +2767,13 @@ async function loadPitchPrintClient(root) {
   if (existingPitchPrintScript) {
     const Client = await waitForPitchPrintClientClass();
     if (Client) return Client;
-    throw new Error("CLIENT_CONSTRUCTOR_ERROR: PitchPrint client constructor is unavailable.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_review_client_constructor_error_pitchprint_client_constructor_is_unavailable_0a9abb"));
   }
   if (!window.jQuery) await loadScript(JQUERY_SRC);
   await loadScript(src);
   const Client = await waitForPitchPrintClientClass();
   if (!Client) {
-    throw new Error("CLIENT_CONSTRUCTOR_ERROR: PitchPrint client constructor is unavailable.");
+    throw new Error(dashboardTranslate("creator_dashboard_extended.design_review_client_constructor_error_pitchprint_client_constructor_is_unavailable_0a9abb"));
   }
   return Client;
 }
@@ -2424,7 +2923,7 @@ function bindPitchPrintManager(root) {
     if (error) {
       if (!manager.draftSaveFailureNotified) {
         manager.draftSaveFailureNotified = true;
-        showCreatorToast(root, "We couldn't save your draft. Please try again.", true);
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_we_couldn_t_save_your_draft_please_try_5bf793"), true);
       }
       reject?.(error);
       return;
@@ -2440,14 +2939,14 @@ function bindPitchPrintManager(root) {
     ) return Promise.resolve(false);
     if (manager.draftSourceSavePromise) return manager.draftSourceSavePromise;
     if (!manager.client || typeof manager.client.fire !== "function") {
-      return Promise.reject(new Error("PitchPrint draft saving is unavailable."));
+      return Promise.reject(new Error(dashboardTranslate("creator_dashboard_extended.design_review_pitchprint_draft_saving_is_unavailable_95bc93")));
     }
     manager.draftSourceSavePromise = new Promise((resolve, reject) => {
       manager.draftSourceSaveResolve = resolve;
       manager.draftSourceSaveReject = reject;
       manager.draftSourceSaveTimeout = window.setTimeout(() => {
         if (token !== manager.token) return;
-        settleDraftSourceSave(new Error("PitchPrint did not confirm the draft save."));
+        settleDraftSourceSave(new Error(dashboardTranslate("creator_dashboard_extended.design_review_pitchprint_did_not_confirm_the_draft_save_025660")));
       }, CREATOR_DRAFT_SAVE_TIMEOUT_MS);
       try {
         // PitchPrint's supported lightweight source save serializes the active
@@ -2459,7 +2958,7 @@ function bindPitchPrintManager(root) {
         });
       } catch (error) {
         settleDraftSourceSave(
-          error instanceof Error ? error : new Error("Draft saving failed."),
+          error instanceof Error ? error : new Error(dashboardTranslate("creator_dashboard_extended.design_review_draft_saving_failed_6b54cf")),
         );
       }
     });
@@ -2480,7 +2979,7 @@ function bindPitchPrintManager(root) {
   const showFinalSubmitFailure = (error) => {
     const message = error instanceof Error
       ? error.message
-      : "Design could not be submitted for review.";
+      : dashboardTranslate("creator_dashboard_extended.design_review_design_could_not_be_submitted_for_review_575ea1");
     manager.projectSaved = false;
     manager.saveFailureNotified = true;
     resetFinalSubmitState();
@@ -2534,7 +3033,7 @@ function bindPitchPrintManager(root) {
       }
       if (!creatorProductProductionMethod(product)) {
         showFinalSubmitFailure(
-          new Error("Printing method is missing. Please return to Add Product and start a new design."),
+          new Error(dashboardTranslate("creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0")),
         );
         return;
       }
@@ -2544,7 +3043,7 @@ function bindPitchPrintManager(root) {
         !manager.saveFailureNotified
       ) {
         showFinalSubmitFailure(
-          new Error("We couldn't load your saved design. Please return to the editor and save the design again."),
+          new Error(dashboardTranslate("creator_dashboard_extended.design_review_we_couldn_t_load_your_saved_design_please_be5661")),
         );
       }
       return;
@@ -2564,7 +3063,7 @@ function bindPitchPrintManager(root) {
       hidePitchPrint();
       cleanupPitchPrintSession();
       openDesignReviewModal(root, saved);
-      showCreatorToast(root, "Design saved. Confirm Creator Content settings, then submit your design.");
+      showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_design_saved_confirm_creator_content_settings_then_submit_9208d6"));
     } catch (error) {
       if (token === manager.token) showFinalSubmitFailure(error);
     } finally {
@@ -2633,7 +3132,7 @@ function bindPitchPrintManager(root) {
             root,
             error instanceof Error
               ? error.message
-              : "Design draft could not be saved.",
+              : dashboardTranslate("creator_dashboard_extended.design_review_design_draft_could_not_be_saved_712379"),
             true,
           );
           throw error;
@@ -2656,7 +3155,7 @@ function bindPitchPrintManager(root) {
       })
       .catch((error) => {
         settleDraftSourceSave(
-          error instanceof Error ? error : new Error("Draft saving failed."),
+          error instanceof Error ? error : new Error(dashboardTranslate("creator_dashboard_extended.design_review_draft_saving_failed_6b54cf")),
         );
       });
   };
@@ -2867,7 +3366,7 @@ function bindPitchPrintManager(root) {
           root,
           error instanceof Error
             ? error.message
-            : "Draft could not be saved. The editor remains open.",
+            : dashboardTranslate("creator_dashboard_extended.design_review_draft_could_not_be_saved_the_editor_remains_8eaefb"),
           true,
         );
         return false;
@@ -2886,7 +3385,7 @@ function bindPitchPrintManager(root) {
     try {
       if (!creatorProductProductionMethod(product)) {
         throw new Error(
-          "Printing method is missing. Please return to Add Product and start a new design.",
+          dashboardTranslate("creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0"),
         );
       }
       const launchConfig = creatorPitchPrintLaunchConfig(product);
@@ -2896,7 +3395,7 @@ function bindPitchPrintManager(root) {
       manager.activeProjectId = projectId;
       manager.lastPersistedDraftProjectId = projectId;
       const apiKey = root.dataset.pitchprintApiKey || "";
-      if (!apiKey) throw new Error("PitchPrint public API key is not configured.");
+      if (!apiKey) throw new Error(dashboardTranslate("creator_dashboard_extended.design_review_pitchprint_public_api_key_is_not_configured_6b08d9"));
       pitchPrintDiagnostics(root, "config", {
         clientSrc: root.dataset.pitchprintClientSrc || PITCHPRINT_CLIENT_SRC,
         apiKey: maskPitchPrintKey(apiKey),
@@ -2984,7 +3483,7 @@ function bindPitchPrintManager(root) {
         clearValidationTimer();
         manager.isDesignerOpening = false;
         restoreButton();
-        showCreatorToast(root, "Unable to open the designer. Please try again.", true);
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59"), true);
         pitchPrintDiagnostics(root, "app-error", { data: event?.data || null });
       });
       bindPitchPrintEvent(client, "app-validated", token, () => {
@@ -3001,7 +3500,7 @@ function bindPitchPrintManager(root) {
         if (manager.showAppCalled || token !== manager.token) return;
         manager.isDesignerOpening = false;
         restoreButton();
-        showCreatorToast(root, "Unable to open the designer. Please try again.", true);
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59"), true);
         pitchPrintDiagnostics(root, "app-validation-timeout", {
           designIdPresent: Boolean(designId),
           projectIdPresent: Boolean(projectId),
@@ -3015,11 +3514,11 @@ function bindPitchPrintManager(root) {
       restoreButton();
       showCreatorToast(
         root,
-        error instanceof Error ? error.message : "Unable to open the designer. Please try again.",
+        error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59"),
         true,
       );
       pitchPrintDiagnostics(root, "error", {
-        message: error instanceof Error ? error.message : "PitchPrint could not be loaded.",
+        message: error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.design_review_pitchprint_could_not_be_loaded_1bbd9d"),
       });
     }
   };
@@ -3045,7 +3544,7 @@ function bindCreatorProductSubmission(root) {
     } catch (error) {
       showCreatorToast(
         root,
-        error instanceof Error ? error.message : "Creator Product review could not be opened.",
+        error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.design_review_creator_product_review_could_not_be_opened_5d5bbf"),
         true,
       );
     } finally {
@@ -3077,7 +3576,7 @@ export function bindCreatorDesignActions(root) {
       clearCreatorPrintingMethodError(root, card);
       const selectedProductionMethod = startDecision.selectedProductionMethod;
       if (!baseProduct?.pitchprintDesignId) {
-        showCreatorToast(root, "This product is not available for design yet.", true);
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_this_product_is_not_available_for_design_yet_660da0"), true);
         return;
       }
       const key = `start:${baseProduct.id}`;
@@ -3108,13 +3607,13 @@ export function bindCreatorDesignActions(root) {
           fixedProductionMethod: selectedProductionMethod,
         };
         updateCreatorProductInState(root, created);
-        showCreatorToast(root, "Draft created.");
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_draft_created_3807dd"));
         await root.__customHouseOpenPitchPrintDesigner?.(created, startButton);
       } catch (error) {
         restoreButton();
         showCreatorToast(
           root,
-          error instanceof Error ? error.message : "Unable to open the designer. Please try again.",
+          error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.design_review_unable_to_open_the_designer_please_try_again_985d59"),
           true,
         );
       } finally {
@@ -3134,7 +3633,7 @@ export function bindCreatorDesignActions(root) {
       root.__customHouseCreatorProducts = products;
       updateCreatorProductInState(root, product);
       if (!["DRAFT", "REJECTED"].includes(String(product.status || "").toUpperCase())) {
-        throw new Error("This Creator Product is no longer editable.");
+        throw new Error(dashboardTranslate("creator_dashboard_extended.design_review_this_creator_product_is_no_longer_editable_64ddf2"));
       }
       restoreButton();
       await root.__customHouseOpenPitchPrintDesigner?.(product);
@@ -3144,7 +3643,7 @@ export function bindCreatorDesignActions(root) {
         root,
         error instanceof Error
           ? error.message
-          : "Unable to load the saved design. Please try again.",
+          : dashboardTranslate("creator_dashboard_extended.design_review_unable_to_load_the_saved_design_please_try_c8d70e"),
         true,
       );
     }
@@ -3175,7 +3674,7 @@ function renderReviewPreviews(root, product) {
   if (!presentation.previews.length) {
     const empty = document.createElement("span");
     empty.className = "ch-creator-modal__preview-empty";
-    empty.textContent = "Preview unavailable";
+    empty.textContent = dashboardTranslate("creator_dashboard_extended.design_review_preview_unavailable_a868ce");
     previews.append(empty);
     return;
   }
@@ -3224,12 +3723,12 @@ function renderReviewVariantSelections(root, product) {
   if (!setup) {
     const empty = document.createElement("p");
     empty.className = "ch-creator-modal__variant-empty";
-    empty.textContent = "Choose one color and confirm copyright.";
+    empty.textContent = dashboardTranslate("creator_dashboard_extended.design_review_choose_one_color_and_confirm_copyright_5cd91f");
     summary.append(empty);
     return;
   }
   const title = document.createElement("strong");
-  title.textContent = "Creator setup";
+  title.textContent = dashboardTranslate("creator_dashboard_extended.design_review_creator_setup_6a7dd4");
   const list = document.createElement("ul");
   const presentation = creatorReviewPresentation(product);
   const methodCode = presentation.productionMethod;
@@ -3242,8 +3741,8 @@ function renderReviewVariantSelections(root, product) {
       .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`).join(" ");
   const rows = [
     methodCode
-      ? `Printing Method: ${methodLabel}`
-      : "Printing method is missing. Please return to Add Product and start a new design.",
+      ? dashboardTranslate("creator_dashboard_extended.design_review_printing_method_value_abb664", { dynamic: methodLabel })
+      : dashboardTranslate("creator_dashboard_extended.design_review_printing_method_is_missing_please_return_to_add_1ef7c0"),
     `Color: ${presentation.fixedColor}`,
     `Designed placements: ${setup.placementCount}`,
   ];
@@ -3296,7 +3795,7 @@ function renderCreatorContentReviewEditor(root) {
       chip.append(document.createTextNode(tag));
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.setAttribute("aria-label", `Remove ${tag}`);
+      remove.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.design_details_and_actions_remove_value_a1d41c", { dynamic: tag }));
       remove.textContent = "×";
       remove.addEventListener("click", () => {
         root.__customHouseReviewTags.splice(index, 1);
@@ -3307,7 +3806,7 @@ function renderCreatorContentReviewEditor(root) {
       list.append(chip);
     });
   }
-  if (counter) counter.textContent = `${tags.length} / 5 tags`;
+  if (counter) counter.textContent = dashboardTranslate("creator_dashboard_extended.design_details_and_actions_value_5_tags_a1409c", { dynamic: tags.length });
   if (input) input.disabled = tags.length >= 5 || optIn?.checked === false;
   if (add) add.disabled = tags.length >= 5 || optIn?.checked === false;
   if (panel) panel.hidden = optIn?.checked === false;
@@ -3317,20 +3816,20 @@ function addCreatorContentReviewTag(root) {
   const input = dashboardModalQuery(root, "[data-dashboard-creator-content-tag-input]");
   const tag = normalizeCreatorContentTagInput(input?.value);
   if (!tag) {
-    setCreatorContentReviewStatus(root, "Enter a tag first.", true);
+    setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_enter_a_tag_first_64da8c"), true);
     return;
   }
   if ([...tag].length > 30 || /[<>]/u.test(tag)) {
-    setCreatorContentReviewStatus(root, "Use a safe tag with 30 characters or fewer.", true);
+    setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_use_a_safe_tag_with_30_characters_or_1e5e5a"), true);
     return;
   }
   const tags = Array.isArray(root.__customHouseReviewTags) ? root.__customHouseReviewTags : [];
   if (tags.length >= 5) {
-    setCreatorContentReviewStatus(root, "You can add up to 5 tags.", true);
+    setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_you_can_add_up_to_5_tags_db7e83"), true);
     return;
   }
   if (tags.some((value) => value.toLocaleLowerCase() === tag.toLocaleLowerCase())) {
-    setCreatorContentReviewStatus(root, "That tag is already added.", true);
+    setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_that_tag_is_already_added_eae2df"), true);
     return;
   }
   tags.push(tag);
@@ -3347,19 +3846,19 @@ async function persistCreatorContentReview(root) {
     return product;
   }
   if (root.__customHouseReviewSavePromise) return root.__customHouseReviewSavePromise;
-  setCreatorContentReviewStatus(root, "Updating…");
+  setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_review_updating_e4ca41"));
   const promise = saveCreatorContentMetadata(product.id, creatorContentReviewMetadata(root));
   root.__customHouseReviewSavePromise = promise;
   try {
     const updated = await promise;
     updateCreatorProductInState(root, updated);
     root.__customHouseReviewProduct = updated;
-    setCreatorContentReviewStatus(root, "Saved");
+    setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_review_saved_da6883"));
     return updated;
   } catch (error) {
     setCreatorContentReviewStatus(
       root,
-      error instanceof Error ? error.message : "Settings could not be saved.",
+      error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.design_review_settings_could_not_be_saved_713896"),
       true,
     );
     throw error;
@@ -3370,7 +3869,7 @@ async function persistCreatorContentReview(root) {
 
 function queueCreatorContentReviewSave(root) {
   window.clearTimeout(root.__customHouseReviewSaveTimer);
-  setCreatorContentReviewStatus(root, "Unsaved changes");
+  setCreatorContentReviewStatus(root, dashboardTranslate("creator_dashboard_extended.design_review_unsaved_changes_b299d9"));
   root.__customHouseReviewSaveTimer = window.setTimeout(() => {
     void flushCreatorContentReview(root).catch(() => {});
   }, 350);
@@ -3425,14 +3924,14 @@ function openDesignReviewModal(root, product) {
   const productName = modal.querySelector("[data-dashboard-review-product]");
   const status = modal.querySelector("[data-dashboard-review-status]");
   const primary = modal.querySelector("[data-dashboard-review-submit]");
-  if (title) title.textContent = product.status === "REJECTED" ? "Changes saved" : "Design saved";
-  if (description) description.textContent = "Review your design before submitting it for approval.";
-  if (productName) productName.textContent = product.title || product.baseProductTitle || "Creator product";
+  if (title) title.textContent = product.status === "REJECTED" ? dashboardTranslate("creator_dashboard_extended.design_review_changes_saved_7a4799") : dashboardTranslate("creator_dashboard_extended.design_review_design_saved_57751b");
+  if (description) description.textContent = dashboardTranslate("creator_dashboard_extended.design_review_review_your_design_before_submitting_it_for_approval_441b09");
+  if (productName) productName.textContent = product.title || product.baseProductTitle || dashboardTranslate("creator_dashboard_extended.design_review_creator_product_e9b688");
   if (status) {
     status.className = `customhouse-status-badge customhouse-status-badge--${String(product.status || "DRAFT").toLowerCase()}`;
     status.textContent = creatorProductStatusLabel(product.status);
   }
-  if (primary) primary.textContent = product.status === "REJECTED" ? "Resubmit Design" : "Submit Design";
+  if (primary) primary.textContent = product.status === "REJECTED" ? dashboardTranslate("creator_dashboard_extended.design_review_resubmit_design_32d113") : dashboardTranslate("creator_dashboard_extended.design_review_submit_design_b29929");
   const optIn = modal.querySelector("[data-dashboard-creator-content-opt-in]");
   if (optIn) optIn.checked = product.creatorContentOptIn !== false;
   root.__customHouseReviewTags = Array.isArray(product.creatorContentTags)
@@ -3465,7 +3964,7 @@ function bindDesignReviewModal(root) {
     try {
       await flushCreatorContentReview(root);
       closeDesignReviewModal(root);
-      showCreatorToast(root, "Design and Creator Content settings saved as draft.");
+      showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_review_design_and_creator_content_settings_saved_as_draft_6f0e22"));
     } catch {
       // The inline status keeps the modal open with the authoritative server error.
     }
@@ -3495,7 +3994,7 @@ function bindDesignReviewModal(root) {
     } catch (error) {
       openSubmitFeedbackModal(root, {
         success: false,
-        message: error instanceof Error ? error.message : "Creator Product could not be submitted.",
+        message: error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.base_products_and_submission_creator_product_could_not_be_submitted_4d9746"),
       });
     } finally {
       restoreButton();
@@ -3568,7 +4067,7 @@ function renderDesignDetailsTags(root) {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.disabled = locked;
-      remove.setAttribute("aria-label", `Remove ${tag}`);
+      remove.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.design_details_and_actions_remove_value_a1d41c", { dynamic: tag }));
       remove.textContent = "×";
       remove.addEventListener("click", () => {
         root.__customHouseDetailsTags.splice(index, 1);
@@ -3580,7 +4079,7 @@ function renderDesignDetailsTags(root) {
       list.append(chip);
     });
   }
-  if (counter) counter.textContent = `${tags.length} / 5 tags`;
+  if (counter) counter.textContent = dashboardTranslate("creator_dashboard_extended.design_details_and_actions_value_5_tags_a1409c", { dynamic: tags.length });
   if (input) input.disabled = locked || tags.length >= 5;
   if (add) add.disabled = locked || tags.length >= 5;
 }
@@ -3589,20 +4088,20 @@ function addDesignDetailsTag(root) {
   const input = dashboardModalQuery(root, "[data-dashboard-details-tag-input]");
   const tag = normalizeCreatorContentTagInput(input?.value);
   if (!tag) {
-    setDesignDetailsTagStatus(root, "Enter a tag first.", true);
+    setDesignDetailsTagStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_enter_a_tag_first_64da8c"), true);
     return;
   }
   if ([...tag].length > 30 || /[<>]/u.test(tag)) {
-    setDesignDetailsTagStatus(root, "Use a safe tag with 30 characters or fewer.", true);
+    setDesignDetailsTagStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_use_a_safe_tag_with_30_characters_or_1e5e5a"), true);
     return;
   }
   const tags = Array.isArray(root.__customHouseDetailsTags) ? root.__customHouseDetailsTags : [];
   if (tags.length >= 5) {
-    setDesignDetailsTagStatus(root, "You can add up to 5 tags.", true);
+    setDesignDetailsTagStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_you_can_add_up_to_5_tags_db7e83"), true);
     return;
   }
   if (tags.some((value) => value.toLocaleLowerCase() === tag.toLocaleLowerCase())) {
-    setDesignDetailsTagStatus(root, "That tag is already added.", true);
+    setDesignDetailsTagStatus(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_that_tag_is_already_added_eae2df"), true);
     return;
   }
   tags.push(tag);
@@ -3631,7 +4130,7 @@ function setDetailsSaveState(root) {
   if (count) count.textContent = String(description.length);
   if (titleError) {
     titleError.textContent =
-      title && title.length < 2 ? "Use at least 2 characters." : "";
+      title && title.length < 2 ? dashboardTranslate("creator_dashboard_extended.design_details_and_actions_use_at_least_2_characters_a347ee") : "";
   }
   save.disabled = !changed || !valid || product.status === "PENDING";
 }
@@ -3687,7 +4186,7 @@ function openDesignDetailsModal(root, product, sourceButton = null) {
     description.value = product.description || "";
     description.disabled = pending;
   }
-  if (base) base.textContent = product.baseProductTitle || "Base product";
+  if (base) base.textContent = product.baseProductTitle || dashboardTranslate("creator_dashboard_extended.base_products_and_submission_base_product_ba0721");
   if (status) status.textContent = creatorProductStatusLabel(product.status);
   if (lock) lock.hidden = !pending;
   if (error) {
@@ -3709,41 +4208,41 @@ function actionModalConfig(product, action) {
   const title = product?.title || product?.baseProductTitle || "this design";
   if (action === "delete") {
     return {
-      eyebrow: "Delete Design",
-      title: "Delete design?",
-      description: `"${title}" will be permanently deleted. This cannot be undone.`,
-      confirm: "Delete Design",
+      eyebrow: dashboardTranslate("creator_dashboard_extended.design_actions_delete_design_6420fd"),
+      title: dashboardTranslate("creator_dashboard_extended.design_actions_delete_design_83b58b"),
+      description: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_value_will_be_permanently_deleted_this_cannot_be_a9098d", { dynamic: title }),
+      confirm: dashboardTranslate("creator_dashboard_extended.design_actions_delete_design_6420fd"),
       destructive: true,
-      toast: "Design deleted.",
+      toast: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_deleted_ad74da"),
     };
   }
   if (action === "archive") {
     return {
-      eyebrow: "Archive Design",
-      title: `Archive "${title}"?`,
-      description: "It will be removed from your public collection and unavailable for new purchases. Existing orders and earnings are preserved.",
-      confirm: "Archive Design",
+      eyebrow: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_archive_design_e7f274"),
+      title: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_archive_value_3bdda0", { dynamic: title }),
+      description: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_it_will_be_removed_from_your_public_collection_817552"),
+      confirm: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_archive_design_e7f274"),
       destructive: true,
-      toast: "Design archived.",
+      toast: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_archived_c74db4"),
     };
   }
   if (action === "withdraw") {
     return {
-      eyebrow: "Withdraw Design",
-      title: `Withdraw "${title}"?`,
-      description: "This will cancel the pending review and return the design to Draft.",
-      confirm: "Withdraw to Draft",
+      eyebrow: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_withdraw_design_6849c6"),
+      title: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_withdraw_value_07748e", { dynamic: title }),
+      description: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_this_will_cancel_the_pending_review_and_return_fd3cca"),
+      confirm: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_withdraw_to_draft_ef711c"),
       destructive: false,
-      toast: "Design returned to draft.",
+      toast: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_returned_to_draft_87d092"),
     };
   }
   return {
-    eyebrow: "Restore Design",
-    title: `Restore "${title}"?`,
-    description: "This will return the archived design to Draft. It will not be republished automatically.",
-    confirm: "Restore to Draft",
+    eyebrow: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_restore_design_1cd070"),
+    title: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_restore_value_2a95a5", { dynamic: title }),
+    description: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_this_will_return_the_archived_design_to_draft_eec14d"),
+    confirm: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_restore_to_draft_f2eddc"),
     destructive: false,
-    toast: "Design restored to draft.",
+    toast: dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_restored_to_draft_897476"),
   };
 }
 
@@ -3783,18 +4282,18 @@ function openDashboardActionModal(root, config, sourceButton = null) {
   root.__customHouseActionKind = config.kind || "generic";
   root.__customHouseActionToast = config.toast || "";
   root.__customHouseActionReturnFocus = sourceButton;
-  modal.querySelector("[data-dashboard-action-eyebrow]").textContent = config.eyebrow || "Confirm";
-  modal.querySelector("[data-dashboard-action-title]").textContent = config.title || "Continue?";
+  modal.querySelector("[data-dashboard-action-eyebrow]").textContent = config.eyebrow || dashboardTranslate("creator_dashboard_extended.design_details_and_actions_confirm_5dfa9d");
+  modal.querySelector("[data-dashboard-action-title]").textContent = config.title || dashboardTranslate("creator_dashboard_extended.design_details_and_actions_continue_58c12b");
   modal.querySelector("[data-dashboard-action-description]").textContent =
-    config.description || "Please confirm this action.";
+    config.description || dashboardTranslate("creator_dashboard_extended.design_details_and_actions_please_confirm_this_action_e83805");
   const confirm = modal.querySelector("[data-dashboard-action-confirm]");
   if (confirm) {
-    confirm.textContent = config.confirm || "Confirm";
+    confirm.textContent = config.confirm || dashboardTranslate("creator_dashboard_extended.design_details_and_actions_confirm_5dfa9d");
     confirm.dataset.loadingLabel = config.loading || "Working...";
     confirm.classList.toggle("ch-design-delete-modal__confirm--safe", !config.destructive);
   }
   const cancel = modal.querySelector("[data-dashboard-action-cancel]");
-  if (cancel) cancel.textContent = config.cancel || "Cancel";
+  if (cancel) cancel.textContent = config.cancel || dashboardTranslate("creator_dashboard_extended.design_actions_cancel_2493f8");
   const error = modal.querySelector("[data-dashboard-action-error]");
   if (error) {
     error.hidden = true;
@@ -3830,7 +4329,7 @@ function openDesignActionModal(root, product, action, sourceButton = null) {
     confirm.classList.toggle("ch-design-delete-modal__confirm--safe", !config.destructive);
   }
   const cancel = modal.querySelector("[data-dashboard-action-cancel]");
-  if (cancel) cancel.textContent = "Cancel";
+  if (cancel) cancel.textContent = dashboardTranslate("creator_dashboard_extended.design_actions_cancel_2493f8");
   const error = modal.querySelector("[data-dashboard-action-error]");
   if (error) {
     error.hidden = true;
@@ -3971,17 +4470,17 @@ function bindMyDesignsUx(root) {
       restoreButton();
       if (save) {
         save.disabled = true;
-        save.textContent = "Updated";
+        save.textContent = dashboardTranslate("creator_dashboard_extended.design_details_and_actions_updated_50769a");
       }
       window.setTimeout(() => {
         closeDesignDetailsModal(root, true);
-        showCreatorToast(root, "Design details updated.");
+        showCreatorToast(root, dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_details_updated_210e91"));
       }, 250);
     } catch (requestError) {
       if (error) {
         error.hidden = false;
         error.textContent =
-          requestError instanceof Error ? requestError.message : "Design details could not be updated.";
+          requestError instanceof Error ? requestError.message : dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_design_details_could_not_be_updated_b15464");
       }
       restoreButton();
       setDetailsSaveState(root);
@@ -4012,7 +4511,7 @@ function bindMyDesignsUx(root) {
         if (error) {
           error.hidden = false;
           error.textContent =
-            requestError instanceof Error ? requestError.message : "Action could not be completed.";
+            requestError instanceof Error ? requestError.message : dashboardTranslate("creator_dashboard_extended.design_details_and_actions_action_could_not_be_completed_4d3c31");
         }
       } finally {
         restoreButton();
@@ -4028,9 +4527,9 @@ function bindMyDesignsUx(root) {
     if (state.actionLoading.has(key)) return;
     state.actionLoading.add(key);
     const label =
-      action === "archive" ? "Archiving..." :
-      action === "delete" ? "Deleting..." :
-      action === "withdraw" ? "Withdrawing..." :
+      action === "archive" ? dashboardTranslate("creator_dashboard_extended.design_details_and_actions_archiving_3ce711") :
+      action === "delete" ? dashboardTranslate("creator_dashboard_extended.design_details_and_actions_deleting_083727") :
+      action === "withdraw" ? dashboardTranslate("creator_dashboard_extended.design_details_and_actions_withdrawing_f8dc2d") :
       "Restoring...";
     const restoreButton = setActionLoading(event.currentTarget, label);
     const error = dashboardModalQuery(root, "[data-dashboard-action-error]");
@@ -4042,12 +4541,12 @@ function bindMyDesignsUx(root) {
         updateCreatorProductInState(root, result.product);
       }
       closeDesignActionModal(root);
-      showCreatorToast(root, root.__customHouseActionToast || "Design updated.");
+      showCreatorToast(root, root.__customHouseActionToast || dashboardTranslate("creator_dashboard_extended.design_details_and_actions_design_updated_3b6ba4"));
     } catch (requestError) {
       if (error) {
         error.hidden = false;
         error.textContent =
-          requestError instanceof Error ? requestError.message : "Design action could not be completed.";
+          requestError instanceof Error ? requestError.message : dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_design_action_could_not_be_completed_81ebd7");
       }
     } finally {
       restoreButton();
@@ -4097,8 +4596,8 @@ function titleCaseStatus(status) {
 
 function creatorProductStatusLabel(status) {
   const value = String(status || "DRAFT").toUpperCase();
-  if (value === "PENDING") return "Pending Review";
-  if (value === "REJECTED") return "Needs Changes";
+  if (value === "PENDING") return dashboardTranslate("creator_dashboard_extended.account_pending_review_887099");
+  if (value === "REJECTED") return dashboardTranslate("creator_dashboard_extended.account_needs_changes_9a95fc");
   return titleCaseStatus(value);
 }
 
@@ -4128,7 +4627,7 @@ function firstProfileLink(value) {
     .find((item) => item.startsWith("https://")) || "";
 }
 
-function accountValue(value, fallback = "Not provided") {
+function accountValue(value, fallback = dashboardTranslate("creator_dashboard_extended.account_not_provided_0f9d44")) {
   const text = String(value ?? "").trim();
   return text || fallback;
 }
@@ -4154,10 +4653,10 @@ function setAccountLink(profile, selector, url, label) {
 
 function renderAccountDetails(profile, root, data, displayName, portfolioUrl, collectionUrl) {
   const statusLabel =
-    data.status === "APPROVED" ? "Approved Creator" : titleCaseStatus(data.status || "APPROVED");
+    data.status === "APPROVED" ? dashboardTranslate("creator_dashboard_extended.account_approved_creator_30d25f") : titleCaseStatus(data.status || "APPROVED");
   const collectionLabel = data.collection?.publicHandle
-    ? `${displayName} Designs`
-    : "Not provided";
+    ? dashboardTranslate("creator_dashboard_extended.account_value_designs_e9f3ff", { dynamic: displayName })
+    : dashboardTranslate("creator_dashboard_extended.account_not_provided_0f9d44");
   setAccountText(profile, "[data-dashboard-account-display-name]", displayName);
   setAccountText(profile, "[data-dashboard-account-summary-name]", displayName);
   setAccountText(profile, "[data-dashboard-account-legal-name]", data.legalName);
@@ -4170,14 +4669,14 @@ function renderAccountDetails(profile, root, data, displayName, portfolioUrl, co
   setAccountText(
     profile,
     "[data-dashboard-account-terms]",
-    data.termsAccepted ? "Accepted" : "Not accepted",
+    data.termsAccepted ? dashboardTranslate("creator_dashboard_extended.account_accepted_ba330e") : dashboardTranslate("creator_dashboard_extended.account_not_accepted_e745ef"),
   );
   setAccountText(profile, "[data-dashboard-account-collection-name]", collectionLabel);
-  setAccountLink(profile, "[data-dashboard-account-portfolio]", portfolioUrl, portfolioUrl ? portfolioUrl.replace(/^https?:\/\//, "") : "Not provided");
-  setAccountLink(profile, "[data-dashboard-account-collection]", collectionUrl, collectionUrl ? collectionUrl.replace(/^https?:\/\//, "") : "Not provided");
+  setAccountLink(profile, "[data-dashboard-account-portfolio]", portfolioUrl, portfolioUrl ? portfolioUrl.replace(/^https?:\/\//, "") : dashboardTranslate("creator_dashboard_extended.account_not_provided_0f9d44"));
+  setAccountLink(profile, "[data-dashboard-account-collection]", collectionUrl, collectionUrl ? collectionUrl.replace(/^https?:\/\//, "") : dashboardTranslate("creator_dashboard_extended.account_not_provided_0f9d44"));
   setAccountLink(profile, "[data-dashboard-account-handle-link]", collectionUrl, data.handle ? `${window.location.host}/${data.handle}` : "");
   setAccountLink(profile, "[data-dashboard-account-summary-collection]", collectionUrl, collectionLabel);
-  setAccountLink(profile, "[data-dashboard-account-learn-more]", collectionUrl, "Learn more about your profile");
+  setAccountLink(profile, "[data-dashboard-account-learn-more]", collectionUrl, dashboardTranslate("creator_dashboard_extended.account_learn_more_about_your_profile_0aaf51"));
   setAccountText(profile, "[data-dashboard-account-bio]", data.bio);
 }
 
@@ -4503,7 +5002,7 @@ function updateNativeProfileModalSummary(root, values = {}, data = {}) {
     data.displayName ||
     data.legalName ||
     [root.dataset.shopifyFirstName, root.dataset.shopifyLastName].filter(Boolean).join(" ") ||
-    "Creator";
+    dashboardTranslate("creator_dashboard_extended.account_creator_c48ab2");
   const creatorInitials = initials(displayName);
   dashboardModalQueryAll(root, "[data-profile-modal-avatar-initials], [data-profile-modal-sidebar-initials]").forEach((item) => {
     item.textContent = creatorInitials;
@@ -4524,13 +5023,13 @@ function updateNativeProfileModalSummary(root, values = {}, data = {}) {
     });
   }
   dashboardModalQueryAll(root, "[data-profile-modal-avatar], [data-profile-modal-sidebar-avatar]").forEach((item) => {
-    item.setAttribute("aria-label", `${displayName} profile picture`);
+    item.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.account_value_profile_picture_d71564", { dynamic: displayName }));
   });
   const summaryName = dashboardModalQuery(root, "[data-profile-modal-summary-name]");
   if (summaryName) summaryName.textContent = displayName;
   const collectionName = dashboardModalQuery(root, "[data-profile-modal-summary-collection]");
   if (collectionName) {
-    collectionName.textContent = data.collection?.displayName || `${displayName} Designs`;
+    collectionName.textContent = data.collection?.displayName || dashboardTranslate("creator_dashboard_extended.account_value_designs_e9f3ff", { dynamic: displayName });
   }
   const collectionLink = dashboardModalQuery(root, "[data-dashboard-modal-collection-link]");
   if (collectionLink) {
@@ -4637,8 +5136,8 @@ function bindProfileUpdateModal(root, refreshDashboard, getDashboardData) {
     }
     if (button) {
       button.disabled = true;
-      button.dataset.originalLabel ||= button.textContent || "Update account";
-      button.textContent = "Updating...";
+      button.dataset.originalLabel ||= button.textContent || dashboardTranslate("creator_dashboard_extended.account_update_account_2a4f48");
+      button.textContent = dashboardTranslate("creator_dashboard_extended.account_updating_140a14");
     }
     try {
       await saveProfileUpdate(nativeProfilePayload(form));
@@ -4647,18 +5146,18 @@ function bindProfileUpdateModal(root, refreshDashboard, getDashboardData) {
       }
       if (message) {
         message.hidden = false;
-        message.textContent = "Profile details updated.";
+        message.textContent = dashboardTranslate("creator_dashboard_extended.account_profile_details_updated_77a507");
       }
       window.setTimeout(close, 650);
     } catch {
       if (message) {
         message.hidden = false;
-        message.textContent = "Profile details could not be updated. Please check the fields and try again.";
+        message.textContent = dashboardTranslate("creator_dashboard_extended.account_profile_details_could_not_be_updated_please_check_aa474d");
       }
     } finally {
       if (button) {
         button.disabled = false;
-        button.textContent = button.dataset.originalLabel || "Update account";
+        button.textContent = button.dataset.originalLabel || dashboardTranslate("creator_dashboard_extended.account_update_account_2a4f48");
       }
     }
   });
@@ -4672,11 +5171,9 @@ function bindCreatorAccountDeactivation(root, refreshDashboard) {
   if (!button || button.dataset.bound === "true") return;
   button.dataset.bound = "true";
   button.addEventListener("click", async () => {
-    const confirmation = window.prompt(
-      "This will deactivate your public Creator profile and pause Creator participation. Your Shopify customer account, orders, earnings, payouts, and audit history stay preserved. Type DEACTIVATE to continue.",
-    );
+    const confirmation = window.prompt(dashboardTranslate("creator_dashboard.deactivate_confirmation"));
     if (confirmation !== "DEACTIVATE") return;
-    const restore = setActionLoading(button, "Deactivating...");
+    const restore = setActionLoading(button, dashboardTranslate("creator_dashboard.deactivating"));
     try {
       await deactivateCreatorAccount();
       await refreshDashboard?.();
@@ -4684,7 +5181,7 @@ function bindCreatorAccountDeactivation(root, refreshDashboard) {
       restore();
       showDashboardToast(
         root,
-        error instanceof Error ? error.message : "Creator account could not be deactivated.",
+        error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.account_creator_account_could_not_be_deactivated_df061e"),
         "error",
       );
     }
@@ -4728,21 +5225,21 @@ function creatorNotificationTimestamp(product) {
 
 function creatorProductNotification(product) {
   const status = String(product?.status || "DRAFT").toUpperCase();
-  const title = product?.title || product?.baseProductTitle || "Creator product";
+  const title = product?.title || product?.baseProductTitle || dashboardTranslate("creator_dashboard_extended.design_review_creator_product_e9b688");
   const label = creatorProductStatusLabel(status);
   const timestamp = creatorNotificationTimestamp(product);
   const messages = {
-    DRAFT: "Draft saved. Finish the design and submit it for review when ready.",
-    PENDING: "Submitted for admin review. We’ll update you when a decision is made.",
-    REJECTED: "Needs changes. Open the product to review feedback and resubmit.",
-    PUBLISHED: "Published and available in your CustomHouse collection.",
-    ARCHIVED: "Archived. Restore it if you want to continue this product.",
+    DRAFT: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_draft_saved_finish_the_design_and_submit_it_a13858"),
+    PENDING: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_submitted_for_admin_review_we_ll_update_you_03f9fa"),
+    REJECTED: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_needs_changes_open_the_product_to_review_feedback_761ada"),
+    PUBLISHED: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_published_and_available_in_your_customhouse_collection_fa5415"),
+    ARCHIVED: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_archived_restore_it_if_you_want_to_continue_8f2630"),
   };
   return {
     key: `product-${product?.id || title}-${status}`,
     title: `${label}: ${title}`,
-    body: messages[status] || "Product status updated.",
-    time: timestamp ? designRelativeDate({ updatedAt: timestamp }) : "Updated recently",
+    body: messages[status] || dashboardTranslate("creator_dashboard.product_status_updated"),
+    time: timestamp ? designRelativeDate({ updatedAt: timestamp }) : dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_updated_recently_0c6177"),
     sortTime: new Date(timestamp || product?.updatedAt || product?.createdAt || 0).getTime(),
     tone: status.toLowerCase(),
   };
@@ -4755,9 +5252,9 @@ function buildCreatorNotifications(root) {
   if (String(creator.status || "").toUpperCase() === "APPROVED") {
     notifications.push({
       key: "creator-approved",
-      title: "Creator account approved",
-      body: "You can create products, publish approved designs, and track earnings from your dashboard.",
-      time: creator.approvedAt ? `Approved ${formatDate(creator.approvedAt)}` : "Ready now",
+      title: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_creator_account_approved_0272e3"),
+      body: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_you_can_create_products_publish_approved_designs_and_f69c4b"),
+      time: creator.approvedAt ? dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_approved_value_345af7", { dynamic: formatDate(creator.approvedAt) }) : dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_ready_now_2f9075"),
       sortTime: new Date(creator.approvedAt || creator.updatedAt || Date.now()).getTime(),
       tone: "approved",
     });
@@ -4814,7 +5311,7 @@ function formatBannerUpdatedAt(value) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return `Updated ${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+  return dashboardTranslate("creator_dashboard_extended.products_updated_value_60732f", { dynamic: date.toLocaleDateString(undefined, { month: "short", day: "numeric" }) });
 }
 
 function setBannerMessage(message, text, tone = "neutral", persist = true) {
@@ -4838,7 +5335,7 @@ function renderCollectionBannerPreview(root, banner) {
     image.hidden = !hasImage;
     if (hasImage) {
       image.src = banner.bannerImageUrl;
-      image.alt = banner.bannerTitle || "Collection banner preview";
+      image.alt = banner.bannerTitle || dashboardTranslate("creator_dashboard_extended.account_collection_banner_preview_4bfe93");
     }
   }
   if (empty) empty.hidden = hasImage;
@@ -4850,7 +5347,7 @@ function renderCollectionBannerPreview(root, banner) {
     subtitle.textContent = banner.bannerSubtitle || "";
     subtitle.hidden = !banner.bannerSubtitle;
   }
-  if (uploadLabel) uploadLabel.textContent = hasImage ? "Change image" : "Upload banner";
+  if (uploadLabel) uploadLabel.textContent = hasImage ? dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_change_image_fefd84") : dashboardTranslate("creator_dashboard_extended.account_upload_banner_7befee");
   if (selected && !selected.textContent) selected.hidden = true;
   if (updated) {
     const label = formatBannerUpdatedAt(banner.bannerUpdatedAt);
@@ -4911,17 +5408,17 @@ function bindCollectionBannerManager(root, refreshDashboard, getDashboardData) {
       bannerSubtitle: subtitle?.value || "",
     });
     if (selected) {
-      selected.textContent = `Selected: ${file.name}`;
+      selected.textContent = dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_selected_value_da2e2d", { dynamic: file.name });
       selected.hidden = false;
     }
-    setBannerMessage(message, "Image selected. Save changes to publish it.", "neutral");
+    setBannerMessage(message, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_image_selected_save_changes_to_publish_it_0b28f7"), "neutral");
   });
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (form.dataset.saving === "true") return;
     form.dataset.saving = "true";
     const restoreButton = setActionLoading(save, "Saving...");
-    setBannerMessage(message, "Saving collection banner...", "neutral");
+    setBannerMessage(message, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_saving_collection_banner_fbd278"), "neutral");
     try {
       const collection = await saveCollectionBanner(form);
       if (bannerDraft.bannerImageUrl?.startsWith("blob:")) URL.revokeObjectURL(bannerDraft.bannerImageUrl);
@@ -4935,10 +5432,10 @@ function bindCollectionBannerManager(root, refreshDashboard, getDashboardData) {
       if (typeof refreshDashboard === "function") {
         await refreshDashboard({ quiet: true });
       }
-      setBannerMessage(message, "Collection banner updated.", "success");
-      showDashboardToast(root, "Collection banner updated.", "success");
+      setBannerMessage(message, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_updated_8639bc"), "success");
+      showDashboardToast(root, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_updated_8639bc"), "success");
     } catch (error) {
-      const text = error instanceof Error ? error.message : "Collection banner could not be saved.";
+      const text = error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_collection_banner_could_not_be_saved_5e7027");
       setBannerMessage(message, text, "error");
       showDashboardToast(root, text, "error");
     } finally {
@@ -4956,13 +5453,13 @@ function bindCollectionBannerManager(root, refreshDashboard, getDashboardData) {
       root,
       {
         kind: "collection-banner-remove",
-        eyebrow: "Collection Banner",
-        title: "Remove collection banner?",
-        description: "This clears the banner image, title, and description from your public collection.",
-        confirm: "Remove Banner",
-        loading: "Removing...",
+        eyebrow: dashboardTranslate("creator_dashboard_extended.account_collection_banner_63d2f2"),
+        title: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_remove_collection_banner_f9b01d"),
+        description: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_this_clears_the_banner_image_title_and_description_e2769b"),
+        confirm: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_remove_banner_9a14c5"),
+        loading: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_removing_00603e"),
         destructive: true,
-        toast: "Collection banner removed.",
+        toast: dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_collection_banner_removed_b932d8"),
         onConfirm: async () => {
           const collection = await removeCollectionBanner();
           if (bannerDraft.bannerImageUrl?.startsWith("blob:")) URL.revokeObjectURL(bannerDraft.bannerImageUrl);
@@ -4983,7 +5480,7 @@ function setCopyFeedback(button, text, tone = "success") {
   const labelNode = Array.from(button.children || []).find(
     (child) => !child.classList?.contains("material-symbols-outlined"),
   );
-  const currentLabel = labelNode?.textContent || button.textContent || "Copy Link";
+  const currentLabel = labelNode?.textContent || button.textContent || dashboardTranslate("creator_dashboard_extended.dashboard_overview_copy_link_34bb1c");
   const originalLabel = button.dataset.copyOriginalLabel || currentLabel;
   button.dataset.copyOriginalLabel = originalLabel;
   const explicitTarget = button.dataset.dashboardCopyMessageTarget
@@ -4996,7 +5493,7 @@ function setCopyFeedback(button, text, tone = "success") {
     localTarget.textContent = text;
     localTarget.dataset.copyTone = tone;
   }
-  const nextLabel = tone === "success" ? "Copied" : "Copy";
+  const nextLabel = tone === "success" ? dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copied_379490") : dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_65eaa2");
   if (labelNode) {
     labelNode.textContent = nextLabel;
   } else {
@@ -5011,11 +5508,11 @@ function setCopyFeedback(button, text, tone = "success") {
       (child) => !child.classList?.contains("material-symbols-outlined"),
     );
     const activeLabel = activeLabelNode?.textContent || button.textContent;
-    if (activeLabel === "Copied" || activeLabel === "Copy") {
+    if (activeLabel === dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copied_379490") || activeLabel === dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_65eaa2")) {
       if (activeLabelNode) {
-        activeLabelNode.textContent = button.dataset.copyOriginalLabel || "Copy Link";
+        activeLabelNode.textContent = button.dataset.copyOriginalLabel || dashboardTranslate("creator_dashboard_extended.dashboard_overview_copy_link_34bb1c");
       } else {
-        button.textContent = button.dataset.copyOriginalLabel || "Copy Link";
+        button.textContent = button.dataset.copyOriginalLabel || dashboardTranslate("creator_dashboard_extended.dashboard_overview_copy_link_34bb1c");
       }
     }
   }, 2600);
@@ -5028,11 +5525,11 @@ function bindReferralCopy(root, url, message) {
       if (!url) return;
       try {
         await navigator.clipboard.writeText(url);
-        if (message) message.textContent = "Referral link copied.";
-        setCopyFeedback(button, "Referral link copied.");
+        if (message) message.textContent = dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_referral_link_copied_44c8ba");
+        setCopyFeedback(button, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_referral_link_copied_44c8ba"));
       } catch {
-        if (message) message.textContent = "Copy the referral link manually.";
-        setCopyFeedback(button, "Copy the referral link manually.", "error");
+        if (message) message.textContent = dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2");
+        setCopyFeedback(button, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2"), "error");
       }
     };
   });
@@ -5048,7 +5545,7 @@ function bindStoreCopy(root, url, message) {
         if (message) message.textContent = "";
       } catch {
         if (message) message.textContent = "";
-        setCopyFeedback(button, "Copy failed.", "error");
+        setCopyFeedback(button, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489"), "error");
       }
     };
   });
@@ -5056,7 +5553,7 @@ function bindStoreCopy(root, url, message) {
 
 function storeShareTargets(url, title) {
   const encodedUrl = encodeURIComponent(url);
-  const encodedTitle = encodeURIComponent(title || "Custom House creator collection");
+  const encodedTitle = encodeURIComponent(title || dashboardTranslate("creator_dashboard.share_creator_collection"));
   return {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
     x: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
@@ -5078,7 +5575,7 @@ async function copyStoreUrl(button, url) {
     textarea.select();
     const copied = document.execCommand("copy");
     textarea.remove();
-    if (!copied) throw new Error("Copy failed");
+    if (!copied) throw new Error(dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_14b3c6"));
   }
   setCopyFeedback(button, "");
 }
@@ -5122,7 +5619,7 @@ function bindStoreShare(root, url, title) {
         try {
           await copyStoreUrl(button, url);
         } catch {
-          setCopyFeedback(button, "Copy failed.", "error");
+          setCopyFeedback(button, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489"), "error");
         }
         return;
       }
@@ -5136,7 +5633,7 @@ function bindStoreShare(root, url, title) {
       try {
         await copyStoreUrl(instagramCopy, url);
       } catch {
-        setCopyFeedback(instagramCopy, "Copy failed.", "error");
+        setCopyFeedback(instagramCopy, dashboardTranslate("creator_dashboard_extended.notifications_banner_and_sharing_copy_failed_f2c489"), "error");
       }
     };
   }
@@ -5326,7 +5823,7 @@ function renderEarningsCharts(root, overview = {}) {
     const svg = document.createElementNS(svgNamespace, "svg");
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Commission earnings line chart");
+    svg.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.overview_and_referrals_commission_earnings_line_chart_9d85a1"));
 
     const defs = document.createElementNS(svgNamespace, "defs");
     const gradient = document.createElementNS(svgNamespace, "linearGradient");
@@ -5426,8 +5923,8 @@ function renderTopProducts(list, empty, products) {
     const item = document.createElement("li");
     const title = document.createElement("strong");
     const meta = document.createElement("span");
-    title.textContent = product.title || "Product";
-    meta.textContent = `${product.unitsSold ?? 0} sold`;
+    title.textContent = product.title || dashboardTranslate("creator_dashboard_extended.design_review_product_ede978");
+    meta.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_value_sold_08c570", { dynamic: product.unitsSold ?? 0 });
     item.append(title, meta);
     list.append(item);
   });
@@ -5450,10 +5947,10 @@ function submissionTimestamp(product) {
 function submissionDateLabel(product) {
   const status = String(product.status || "").toUpperCase();
   const prefix =
-    status === "PUBLISHED" ? "Published" :
-    status === "REJECTED" ? "Rejected" :
-    status === "ARCHIVED" ? "Archived" :
-    "Submitted";
+    status === "PUBLISHED" ? dashboardTranslate("creator_dashboard.status_published") :
+    status === "REJECTED" ? dashboardTranslate("creator_dashboard.status_rejected") :
+    status === "ARCHIVED" ? dashboardTranslate("creator_dashboard.status_archived") :
+    dashboardTranslate("creator_dashboard.status_submitted");
   return `${prefix} ${formatDate(submissionTimestamp(product))}`;
 }
 
@@ -5482,8 +5979,8 @@ function renderSubmissions(list, submissions) {
     item.className = "customhouse-submission-empty";
     const title = document.createElement("strong");
     const copy = document.createElement("span");
-    title.textContent = "No submissions yet.";
-    copy.textContent = "Designs you submit for review will appear here.";
+    title.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_no_submissions_yet_f551f8");
+    copy.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_designs_you_submit_for_review_will_appear_here_a6d2ae");
     item.append(title, copy);
     list.append(item);
     return;
@@ -5510,8 +6007,8 @@ function renderSubmissions(list, submissions) {
     const copy = document.createElement("span");
     const title = document.createElement("strong");
     const type = document.createElement("small");
-    title.textContent = submission.title || submission.baseProductTitle || "Untitled design";
-    type.textContent = submission.baseProductTitle || "Design";
+    title.textContent = submission.title || submission.baseProductTitle || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_untitled_design_a42f77");
+    type.textContent = submission.baseProductTitle || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_design_5e8695");
     copy.append(title, type);
     product.append(copy);
 
@@ -5528,16 +6025,18 @@ function renderSubmissions(list, submissions) {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.creatorProductDesign = submission.id;
-      button.textContent = "Edit Design";
+      button.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_edit_design_e3a8af");
       action.append(button);
     } else if (statusValue === "PUBLISHED") {
       const link = document.createElement("a");
       link.href =
         submission.publicProductUrl || `/apps/customhouse/design/${encodeURIComponent(submission.id)}`;
-      link.textContent = "View Product";
+      link.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_view_product_212185");
       action.append(link);
     } else {
-      action.textContent = statusValue === "ARCHIVED" ? "Archived" : "View status";
+      action.textContent = statusValue === "ARCHIVED"
+        ? dashboardTranslate("creator_dashboard.status_archived")
+        : dashboardTranslate("creator_dashboard_extended.overview_and_referrals_view_status_cf2998");
     }
 
     item.append(product, status, action);
@@ -5584,7 +6083,7 @@ function renderReferralCreators(profile, referrals = {}) {
     const item = document.createElement("li");
     item.className = "customhouse-referral-list-item";
     const title = document.createElement("strong");
-    title.textContent = creator.displayName || "Unnamed creator";
+    title.textContent = creator.displayName || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_unnamed_creator_ac3e70");
     const meta = document.createElement("span");
     meta.textContent = `${titleCaseStatus(creator.status)} • ${creator.saleCount || 0} sale${creator.saleCount === 1 ? "" : "s"}`;
     const value = document.createElement("b");
@@ -5605,7 +6104,7 @@ function renderReferralEarnings(profile, referrals = {}) {
     const item = document.createElement("li");
     item.className = "customhouse-referral-list-item";
     const title = document.createElement("strong");
-    title.textContent = row.referredCreator?.displayName || "Referred creator";
+    title.textContent = row.referredCreator?.displayName || dashboardTranslate("creator_dashboard_extended.overview_and_referrals_referred_creator_3e56b0");
     const meta = document.createElement("span");
     meta.textContent = `${formatDate(row.createdAt)} • ${row.ratePercent || "2%"} of eligible creator earnings`;
     const value = document.createElement("b");
@@ -5613,7 +6112,7 @@ function renderReferralEarnings(profile, referrals = {}) {
     item.append(title, meta, value);
     if (Array.isArray(row.adjustments) && row.adjustments.length) {
       const adjustment = document.createElement("small");
-      adjustment.textContent = `Refund adjustments: ${row.adjustmentsTotal}`;
+      adjustment.textContent = dashboardTranslate("creator_dashboard_extended.overview_and_referrals_refund_adjustments_value_3b384c", { dynamic: row.adjustmentsTotal });
       item.append(adjustment);
     }
     list.append(item);
@@ -5644,18 +6143,18 @@ function selectedPayoutBalance(payouts = {}) {
 }
 
 function payoutMethodTypeLabel(type) {
-  return type === "BANK_TRANSFER" ? "Bank Transfer" : "PayPal";
+  return type === "BANK_TRANSFER" ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_bank_transfer_a5579a") : "PayPal";
 }
 
 function payoutMethodOptionLabel(method) {
-  return `${payoutMethodTypeLabel(method.type)} • ${method.displayLabel || "Saved destination"}`;
+  return `${payoutMethodTypeLabel(method.type)} • ${method.displayLabel || dashboardTranslate("creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b")}`;
 }
 
 function payoutMethodStatusMessage(method) {
   const type = payoutMethodTypeLabel(method.type);
-  if (method.status === "VERIFIED") return `${type} is active.`;
-  if (method.status === "DISABLED") return "Disabled";
-  return `${type} is not active yet.`;
+  if (method.status === "VERIFIED") return dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_value_is_active_5ebdd7", { dynamic: type });
+  if (method.status === "DISABLED") return dashboardTranslate("creator_dashboard.status_disabled");
+  return dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_value_is_not_active_yet_19f0c7", { dynamic: type });
 }
 
 function payoutMethodIconLabel(type) {
@@ -5663,7 +6162,7 @@ function payoutMethodIconLabel(type) {
 }
 
 function payoutMethodShortLabel(method) {
-  return method.displayLabel || "Saved destination";
+  return method.displayLabel || dashboardTranslate("creator_dashboard_extended.payout_method_editor_saved_destination_de3c8b");
 }
 
 function payoutMethodEditDetails(method) {
@@ -5726,8 +6225,8 @@ function resetPayoutMethodForm(root) {
     methodType.disabled = false;
     methodType.dispatchEvent(new Event("change"));
   }
-  if (title) title.textContent = "Add Payout Method";
-  if (submit) submit.textContent = "Save Method";
+  if (title) title.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc");
+  if (submit) submit.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_save_method_90b7a2");
   if (cancel) cancel.hidden = true;
 }
 
@@ -5768,8 +6267,8 @@ function editPayoutMethod(root, method) {
   if (methodId) methodId.value = method.id || "";
   if (methodType) methodType.value = method.type || "PAYPAL";
   if (isDefault) isDefault.checked = Boolean(method.isDefault);
-  if (title) title.textContent = `Edit ${payoutMethodTypeLabel(method.type)} Method`;
-  if (summary) summary.textContent = "Review the saved details below and update only what needs to change.";
+  if (title) title.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_edit_value_method_afda67", { dynamic: payoutMethodTypeLabel(method.type) });
+  if (summary) summary.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_review_the_saved_details_below_and_update_only_98c76a");
   if (current) current.textContent = displayLabel;
   if (currentIcon) currentIcon.textContent = payoutMethodIconLabel(method.type);
   if (paypalField) paypalField.hidden = isBank;
@@ -5777,8 +6276,8 @@ function editPayoutMethod(root, method) {
   const paypalEmail = form?.querySelector('input[name="paypalEmail"]');
   const iban = form?.querySelector('input[name="iban"]');
   setPayoutInputValue(form, "accountHolderName", editDetails.accountHolderName);
-  if (paypalEmail && !isBank) paypalEmail.placeholder = editDetails.paypalEmail ? "you@example.com" : "Enter PayPal email";
-  if (iban && isBank) iban.placeholder = editDetails.iban ? "IBAN" : "Enter IBAN or use local account details";
+  if (paypalEmail && !isBank) paypalEmail.placeholder = editDetails.paypalEmail ? dashboardTranslate("creator_dashboard_extended.payout_method_editor_you_example_com_22ad5d") : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_enter_paypal_email_5aca03");
+  if (iban && isBank) iban.placeholder = editDetails.iban ? "IBAN" : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_enter_iban_or_use_local_account_details_9500a8");
   if (!isBank) {
     setPayoutInputValue(form, "paypalEmail", editDetails.paypalEmail);
   } else {
@@ -5821,13 +6320,13 @@ function renderPayoutMethods(profile, payouts = {}) {
   if (addFormTitle) {
     addFormTitle.hidden = false;
     addFormTitle.textContent = hasAllMethodTypes
-      ? "All payout methods saved"
-      : "Add Payout Method";
+      ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_all_payout_methods_saved_707d53")
+      : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_payout_method_ed56fc");
   }
   if (saveMessage && hasAllMethodTypes) {
     saveMessage.hidden = false;
-    saveMessage.textContent = "Use the 3-dot button on a saved method to edit its details.";
-  } else if (saveMessage && saveMessage.textContent === "Use the 3-dot button on a saved method to edit its details.") {
+    saveMessage.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_use_the_3_dot_button_on_a_saved_831b96");
+  } else if (saveMessage && saveMessage.textContent === dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_use_the_3_dot_button_on_a_saved_831b96")) {
     saveMessage.hidden = true;
     saveMessage.textContent = "";
   }
@@ -5855,18 +6354,18 @@ function renderPayoutMethods(profile, payouts = {}) {
       if (method.isDefault) {
         const defaultBadge = document.createElement("small");
         defaultBadge.className = "customhouse-payout-badge customhouse-payout-badge-neutral";
-        defaultBadge.textContent = "Default";
+        defaultBadge.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_default_d5a0ed");
         badges.append(defaultBadge);
       }
       const value = document.createElement("b");
       value.className = `customhouse-payout-badge ${method.status === "VERIFIED" ? "customhouse-payout-badge-success" : "customhouse-payout-badge-neutral"}`;
-      value.textContent = method.status === "VERIFIED" ? "Active" : titleCaseStatus(method.status || "DISABLED");
+      value.textContent = method.status === "VERIFIED" ? dashboardTranslate("creator_dashboard_extended.products_active_57dc09") : titleCaseStatus(method.status || "DISABLED");
       badges.append(value);
       item.append(icon, copy, badges);
       if (method.status === "DISABLED") {
         const statusMessage = document.createElement("small");
         statusMessage.className = "customhouse-payout-method-helper";
-        statusMessage.textContent = "Disabled methods cannot be used for withdrawals.";
+        statusMessage.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_disabled_methods_cannot_be_used_for_withdrawals_99ce07");
         item.append(statusMessage);
       }
       const actions = document.createElement("div");
@@ -5874,7 +6373,7 @@ function renderPayoutMethods(profile, payouts = {}) {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "customhouse-payout-method-edit-button";
-      edit.setAttribute("aria-label", `Edit ${payoutMethodTypeLabel(method.type)} payout method`);
+      edit.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_edit_value_payout_method_a8393a", { dynamic: payoutMethodTypeLabel(method.type) }));
       edit.innerHTML = '<span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">more_horiz</span>';
       edit.dataset.payoutMethodEdit = method.id || "";
       actions.append(edit);
@@ -5885,7 +6384,7 @@ function renderPayoutMethods(profile, payouts = {}) {
   if (note) {
     if (activeMethods.length) {
       note.hidden = false;
-      note.textContent = "Active payout methods can be selected for withdrawals.";
+      note.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_active_payout_methods_can_be_selected_for_withdrawals_e52006");
     } else if (inactiveMethods.length) {
       note.hidden = false;
       note.textContent = inactiveMethods
@@ -5893,7 +6392,7 @@ function renderPayoutMethods(profile, payouts = {}) {
         .join(" ");
     } else {
       note.hidden = false;
-      note.textContent = "Add a payout method before requesting a withdrawal.";
+      note.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47");
     }
   }
   if (select) {
@@ -5901,7 +6400,7 @@ function renderPayoutMethods(profile, payouts = {}) {
     if (!activeMethods.length) {
       const option = document.createElement("option");
       option.value = "";
-      option.textContent = methods.length ? "No active payout method available" : "Add a payout method first";
+      option.textContent = methods.length ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_available_b09b4e") : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_first_770c60");
       select.append(option);
       select.disabled = true;
     } else {
@@ -5920,8 +6419,8 @@ function renderPayoutMethods(profile, payouts = {}) {
   if (requestNote) {
     requestNote.hidden = activeMethods.length > 0;
     requestNote.textContent = methods.length
-      ? "No active payout method is available. Edit or add a valid payout method before requesting a withdrawal."
-      : "Add a payout method before requesting a withdrawal.";
+      ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_no_active_payout_method_is_available_edit_or_bb1f9c")
+      : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47");
   }
   if (button) {
     button.dataset.hasVerifiedPayoutMethod = activeMethods.length ? "true" : "false";
@@ -5937,7 +6436,7 @@ function renderPayoutBalance(profile, payouts = {}) {
     "[data-dashboard-payout-total-earned]": balance?.totalEarned || "0.00 kr",
     "[data-dashboard-payout-product]": balance?.productEarnings || "0.00 kr",
     "[data-dashboard-payout-referral]": balance?.referralEarnings || "0.00 kr",
-    "[data-dashboard-payout-currency]": balance?.currency || "Balance",
+    "[data-dashboard-payout-currency]": balance?.currency || dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_balance_d1cb04"),
   };
   Object.entries(values).forEach(([selector, value]) => {
     profile.querySelectorAll(selector).forEach((node) => {
@@ -5966,7 +6465,7 @@ function renderPayoutBalance(profile, payouts = {}) {
   if (requestCurrency) {
     requestCurrency.textContent = balance?.currency
       ? `${balance.currency} available: ${balance.available || "0.00 kr"}`
-      : "Available balance";
+      : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_available_balance_fa8d91");
   }
   const button = profile.querySelector("[data-dashboard-payout-request-button]");
   if (button) {
@@ -5999,13 +6498,13 @@ function renderPayoutHistory(profile, payouts = {}) {
     methodIcon.setAttribute("aria-hidden", "true");
     methodIcon.textContent = String(payout.method || "").toLowerCase().includes("bank") ? "account_balance" : "payments";
     const methodText = document.createElement("span");
-    methodText.textContent = payout.method || "Payout method";
+    methodText.textContent = payout.method || dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_payout_method_978587");
     method.append(methodIcon, methodText);
-    appendPayoutCell(row, "Amount", payout.amount || payout.requestedAmount || "0.00 kr", "customhouse-payout-history-amount");
-    appendPayoutCell(row, "Type", status);
-    appendPayoutCell(row, "Reference", payout.transactionReference ? `Reference: ${payout.transactionReference}` : "-");
-    appendPayoutCell(row, "Method", method);
-    appendPayoutCell(row, "Date", formatDate(payout.requestedAt));
+    appendPayoutCell(row, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_amount_c00227"), payout.amount || payout.requestedAmount || "0.00 kr", "customhouse-payout-history-amount");
+    appendPayoutCell(row, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_type_da14ae"), status);
+    appendPayoutCell(row, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_reference_b22a29"), payout.transactionReference ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_reference_value_30ec83", { dynamic: payout.transactionReference }) : "-");
+    appendPayoutCell(row, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_method_a9945b"), method);
+    appendPayoutCell(row, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_date_d517a0"), formatDate(payout.requestedAt));
     if (payout.rejectionReason) {
       row.title = `Rejected: ${payout.rejectionReason}`;
     }
@@ -6057,7 +6556,7 @@ function bindPayoutForms(root, refreshDashboard) {
     if (method) {
       editPayoutMethod(root, method);
     } else {
-      showDashboardToast(root, "We could not open this payout method. Refresh and try again.", "error");
+      showDashboardToast(root, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_we_could_not_open_this_payout_method_refresh_d9a7dd"), "error");
     }
   });
   methodModalForm?.addEventListener("submit", async (event) => {
@@ -6069,7 +6568,7 @@ function bindPayoutForms(root, refreshDashboard) {
     try {
       if (message) {
         message.hidden = false;
-        message.textContent = "Saving changes...";
+        message.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_saving_changes_3cd421");
         message.classList.remove("customhouse-error", "customhouse-success");
       }
       await savePayoutMethod({
@@ -6082,16 +6581,16 @@ function bindPayoutForms(root, refreshDashboard) {
         await refreshDashboard({ quiet: true });
       }
       closePayoutMethodModal(root);
-      showDashboardToast(root, "Payout method updated successfully.", "success");
+      showDashboardToast(root, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7"), "success");
     } catch (error) {
       if (message) {
         message.hidden = false;
-        message.textContent = error instanceof Error ? error.message : "Unable to update payout method.";
+        message.textContent = error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_unable_to_update_payout_method_6bbafa");
         message.classList.add("customhouse-error");
       } else {
         showDashboardToast(
           root,
-          error instanceof Error ? error.message : "Unable to update payout method.",
+          error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_unable_to_update_payout_method_6bbafa"),
           "error",
         );
       }
@@ -6107,7 +6606,7 @@ function bindPayoutForms(root, refreshDashboard) {
     try {
       if (saveMessage) {
         saveMessage.hidden = false;
-        saveMessage.textContent = "Saving payout method...";
+        saveMessage.textContent = dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_saving_payout_method_862428");
       }
       await savePayoutMethod({
         payoutMethodId,
@@ -6125,14 +6624,14 @@ function bindPayoutForms(root, refreshDashboard) {
       }
       showDashboardToast(
         root,
-        payoutMethodId ? "Payout method updated successfully." : "Payout method saved successfully.",
+        payoutMethodId ? dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7") : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_payout_method_saved_successfully_1a69db"),
         "success",
       );
     } catch (error) {
       if (saveMessage) saveMessage.hidden = true;
       showDashboardToast(
         root,
-        error instanceof Error ? error.message : "Unable to save payout method.",
+        error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.dashboard_states_and_errors_unable_to_save_payout_method_745deb"),
         "error",
       );
     }
@@ -6144,7 +6643,7 @@ function bindPayoutForms(root, refreshDashboard) {
     try {
       const payoutMethodId = String(formData.get("payoutMethodId") || "");
       if (!payoutMethodId) {
-        throw new Error("Add a payout method before requesting a withdrawal.");
+        throw new Error(dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47"));
       }
       await requestPayout({
         payoutMethodId,
@@ -6156,11 +6655,11 @@ function bindPayoutForms(root, refreshDashboard) {
       if (typeof refreshDashboard === "function") {
         await refreshDashboard({ quiet: true });
       }
-      showDashboardToast(root, "Withdrawal request submitted successfully.", "success");
+      showDashboardToast(root, dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_withdrawal_request_submitted_successfully_375379"), "success");
     } catch (error) {
       showDashboardToast(
         root,
-        error instanceof Error ? error.message : "Unable to request withdrawal.",
+        error instanceof Error ? error.message : dashboardTranslate("creator_dashboard_extended.withdrawals_and_payouts_unable_to_request_withdrawal_a4a9e8"),
         "error",
       );
     }
@@ -6215,12 +6714,12 @@ function renderDashboard(root, view, refreshDashboard) {
     view.data.displayName ||
     view.data.legalName ||
     [root.dataset.shopifyFirstName, root.dataset.shopifyLastName].filter(Boolean).join(" ") ||
-    "Creator";
+    dashboardTranslate("creator_dashboard_extended.account_creator_c48ab2");
   const profileImageUrl = view.data.profileImageUrl;
   const heading = root.querySelector("[data-dashboard-heading]");
   if (heading) {
     heading.textContent = displayName;
-    heading.setAttribute("aria-label", `${displayName} creator dashboard overview`);
+    heading.setAttribute("aria-label", dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_value_creator_dashboard_overview_fef17c", { dynamic: displayName }));
   }
   root.querySelectorAll("[data-dashboard-top-name]").forEach((item) => {
     item.textContent = displayName;
@@ -6234,7 +6733,7 @@ function renderDashboard(root, view, refreshDashboard) {
   if (heroStatus) {
     heroStatus.textContent =
       view.data.status === "APPROVED"
-        ? "Approved Creator"
+        ? dashboardTranslate("creator_dashboard_extended.account_approved_creator_30d25f")
         : titleCaseStatus(view.data.status || "APPROVED");
     heroStatus.hidden = false;
   }
@@ -6245,12 +6744,12 @@ function renderDashboard(root, view, refreshDashboard) {
   const overview = view.data.overview || {};
   profile.querySelectorAll("[data-dashboard-total-sales]").forEach((totalSales) => {
     totalSales.textContent =
-      overview.totalSales == null ? "Not configured" : String(overview.totalSales);
+      overview.totalSales == null ? dashboardTranslate("creator_dashboard_extended.dashboard_overview_not_configured_a0e419") : String(overview.totalSales);
   });
   profile.querySelectorAll("[data-dashboard-total-earnings]").forEach((totalEarnings) => {
     totalEarnings.textContent =
       overview.totalEarnings == null
-        ? "Not configured"
+        ? dashboardTranslate("creator_dashboard_extended.dashboard_overview_not_configured_a0e419")
         : String(overview.totalEarnings);
   });
   profile.querySelectorAll("[data-dashboard-product-earnings]").forEach((productEarnings) => {
@@ -6268,12 +6767,12 @@ function renderDashboard(root, view, refreshDashboard) {
   profile.querySelectorAll("[data-dashboard-commission-rate]").forEach((commissionRate) => {
     commissionRate.textContent =
       overview.commissionRatePercent == null
-        ? "Not configured"
+        ? dashboardTranslate("creator_dashboard_extended.dashboard_overview_not_configured_a0e419")
         : `${overview.commissionRatePercent}%`;
   });
   profile.querySelectorAll("[data-dashboard-orders]").forEach((orders) => {
     orders.textContent =
-      overview.ordersCount == null ? "Not configured" : String(overview.ordersCount);
+      overview.ordersCount == null ? dashboardTranslate("creator_dashboard_extended.dashboard_overview_not_configured_a0e419") : String(overview.ordersCount);
   });
   renderEarningsCharts(root, overview);
   profile.querySelectorAll("[data-dashboard-items-sold]").forEach((itemsSold) => {
@@ -6319,7 +6818,11 @@ function renderDashboard(root, view, refreshDashboard) {
     if (view.data.collectionUrl) viewStore.href = view.data.collectionUrl;
   }
   bindStoreCopy(root, storeCopyUrl, profile.querySelector("[data-dashboard-copy-store-message]"));
-  bindStoreShare(root, storeCopyUrl, `${displayName}'s Custom House collection`);
+  bindStoreShare(
+    root,
+    storeCopyUrl,
+    dashboardTranslate("creator_dashboard.share_collection", { name: displayName }),
+  );
   const socialLink = profile.querySelector("[data-dashboard-social-link]");
   const portfolioUrl =
     firstProfileLink(view.data.socialLinksJson) ||
@@ -6379,8 +6882,8 @@ async function refreshUploadedProfileImage(root, avatar, message) {
     try {
       const dashboard = await requestDashboard();
       const imageUrl = dashboard?.profileImageUrl;
-      if (showProfileImage(avatar, imageUrl, "Creator profile picture")) {
-        message.textContent = "Profile picture uploaded successfully.";
+      if (showProfileImage(avatar, imageUrl, dashboardTranslate("creator_dashboard_extended.profile_editor_creator_profile_picture_29189e"))) {
+        message.textContent = dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_successfully_7e721b");
         return;
       }
     } catch {
@@ -6388,7 +6891,7 @@ async function refreshUploadedProfileImage(root, avatar, message) {
     }
   }
   message.textContent =
-    "Profile picture uploaded. It may take a moment to finish processing in Shopify.";
+    dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_it_may_take_a_moment_942013");
 }
 
 function enableDashboardStatCards(root) {
@@ -6495,17 +6998,17 @@ if (typeof document !== "undefined") {
           showProfileImage(
             avatar,
             uploaded?.profileImageUrl,
-            "Creator profile picture",
+            dashboardTranslate("creator_dashboard_extended.profile_editor_creator_profile_picture_29189e"),
           )
         ) {
           message.textContent =
-            "Profile picture uploaded successfully.";
+            dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_uploaded_successfully_7e721b");
         } else {
           await refreshUploadedProfileImage(root, avatar, message);
         }
       } catch {
         message.textContent =
-          "Profile picture could not be uploaded. Use a JPG, PNG, or WebP under 5 MB.";
+          dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_profile_picture_could_not_be_uploaded_use_a_4d282a");
       }
     });
     root.querySelectorAll("[data-dashboard-remove-image], [data-profile-modal-remove-photo]").forEach((button) => {
@@ -6522,7 +7025,7 @@ if (typeof document !== "undefined") {
         } catch {
           if (targetMessage) {
             targetMessage.hidden = false;
-            targetMessage.textContent = "Profile photo could not be removed. Please try again.";
+            targetMessage.textContent = dashboardTranslate("creator_dashboard_extended.dashboard_rendering_and_uploads_profile_photo_could_not_be_removed_please_try_eb4166");
           }
         }
       });

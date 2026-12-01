@@ -6,6 +6,7 @@ import { authenticate } from "../shopify.server";
 import { DomainError } from "../services/domain";
 import { parseProductionPricingBatchForm } from "../services/production-pricing-admin";
 import { AdminGraphqlClient } from "../services/shopify-graphql.server";
+import { useLocalization } from "../localization";
 import {
   createProductionMethodDefinition,
   listProductionPricingRows,
@@ -38,14 +39,17 @@ function isPublicCustomizableProduct(product: {
   origin?: { value: string } | null;
   mode?: { value: string } | null;
 }) {
-  const tags = new Set((product.tags || []).map((tag) => tag.trim().toLowerCase()));
+  const tags = new Set(
+    (product.tags || []).map((tag) => tag.trim().toLowerCase()),
+  );
   const isCreatorFixed =
     product.productType?.value === "creator_fixed" ||
     tags.has("creator-fixed") ||
     product.origin?.value === "creator" ||
     product.mode?.value === "buy_only";
   const isLegacyGlobalCustomizable =
-    product.origin?.value === "global" && product.mode?.value === "customizable";
+    product.origin?.value === "global" &&
+    product.mode?.value === "customizable";
   const hasPitchPrintSignal =
     product.pitchprintEnabled?.value === "true" ||
     tags.has("pitchprint") ||
@@ -55,7 +59,8 @@ function isPublicCustomizableProduct(product: {
   return (
     !isCreatorFixed &&
     (isLegacyGlobalCustomizable ||
-      (product.productType?.value === "global_customizable" && hasPitchPrintSignal) ||
+      (product.productType?.value === "global_customizable" &&
+        hasPitchPrintSignal) ||
       hasPitchPrintSignal)
   );
 }
@@ -123,8 +128,13 @@ export async function loader({ request }: LoaderFunctionArgs) {
   ]);
   const configurationByProduct = Object.fromEntries(
     pricingRows
-      .filter((row) => row.shopifyProductId.startsWith("gid://shopify/Product/"))
-      .map((row) => [row.shopifyProductId, productProductionConfiguration(row)]),
+      .filter((row) =>
+        row.shopifyProductId.startsWith("gid://shopify/Product/"),
+      )
+      .map((row) => [
+        row.shopifyProductId,
+        productProductionConfiguration(row),
+      ]),
   );
   return {
     products: data.products.nodes,
@@ -166,7 +176,9 @@ export async function action({ request }: ActionFunctionArgs) {
 
       const results = [];
       for (const input of inputs) {
-        results.push(await saveProductProductionConfiguration(session.shop, input, client));
+        results.push(
+          await saveProductProductionConfiguration(session.shop, input, client),
+        );
       }
       const errors = results.flatMap((result) => result.errors);
       const fullySaved = results.every((result) => result.status === "saved");
@@ -180,7 +192,11 @@ export async function action({ request }: ActionFunctionArgs) {
       };
     }
 
-    throw new DomainError("UNSUPPORTED_PRODUCT_ACTION", "Unsupported product action.", 400);
+    throw new DomainError(
+      "UNSUPPORTED_PRODUCT_ACTION",
+      "Unsupported product action.",
+      400,
+    );
   } catch (error) {
     return {
       ok: false,
@@ -195,7 +211,9 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function Products() {
-  const { products, configurationByProduct, methodDefinitions } = useLoaderData<typeof loader>();
+  const { t } = useLocalization();
+  const { products, configurationByProduct, methodDefinitions } =
+    useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const eligibleProducts = products.filter(isPublicCustomizableProduct);
   const excludedProducts = products.filter(
@@ -203,14 +221,21 @@ export default function Products() {
   );
 
   return (
-    <s-page heading="Marketplace products"><AdminStyles /><s-section>
+    <s-page
+      heading={t("admin.generated.products.marketplace_products_f217338")}
+    >
+      <AdminStyles />
+      <s-section>
         <div className="settings-admin-page">
           <header className="settings-admin-header">
             <div>
-              <h1>Production Pricing</h1>
+              <h1>
+                {t("admin.generated.products.production_pricing_450d071")}
+              </h1>
               <p>
-                Configure per-product Printing Method surcharges for public
-                customizable PitchPrint products.
+                {t(
+                  "admin.generated.products.configure_per_product_printing_method_surcharges_for_p_ea13cbb",
+                )}
               </p>
             </div>
           </header>
@@ -230,10 +255,15 @@ export default function Products() {
             />
           ) : (
             <div className="dashboard-empty">
-              <strong>No public customizable products were found.</strong>
+              <strong>
+                {t(
+                  "admin.generated.products.no_public_customizable_products_were_found_cde4382",
+                )}
+              </strong>
               <span className="dashboard-muted">
-                Products with Custom House product_type global_customizable and
-                PitchPrint enabled will appear here.
+                {t(
+                  "admin.generated.products.products_with_custom_house_product_type_global_customi_4be9e65",
+                )}
               </span>
             </div>
           )}
@@ -243,10 +273,14 @@ export default function Products() {
               <summary className="production-pricing-diagnostics-summary">
                 <span className="settings-icon settings-icon--general" />
                 <div>
-                  <h2>Excluded products ({excludedProducts.length})</h2>
+                  <h2>
+                    {t("admin.generated.products.excluded_products_79547b7")}
+                    {excludedProducts.length})
+                  </h2>
                   <p>
-                    Internal, Creator, and non-customizable products are hidden
-                    from normal pricing controls.
+                    {t(
+                      "admin.generated.products.internal_creator_and_non_customizable_products_are_hid_d228555",
+                    )}
                   </p>
                 </div>
               </summary>
@@ -271,5 +305,10 @@ export default function Products() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Marketplace products" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t("admin.generated.products.marketplace_products_f217338")}
+    />
+  );
 }

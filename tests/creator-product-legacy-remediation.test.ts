@@ -303,8 +303,8 @@ test("global audit readiness requires both incompatible counts to be zero", () =
 
 test("the remediation route exposes review, export, cleanup, and canonical publish wiring", () => {
   const source = readFileSync(new URL("../app/routes/app.creator-products_.compatibility.tsx", import.meta.url), "utf8");
-  assert.match(source, /Run compatibility audit/);
-  assert.match(source, /Export compatibility report/);
+  assert.match(source, /admin\.generated\.creator_products_compatibility\.run_compatibility_audit_388cd7e/);
+  assert.match(source, /admin\.generated\.creator_products_compatibility\.export_compatibility_report_ee10ccd/);
   assert.match(source, /cleanupCreatorProductAsAdmin/);
   assert.match(source, /applyLegacyCreatorProductRepair/);
   assert.match(source, /Historical orders and financial records will not be changed/);

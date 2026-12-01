@@ -423,7 +423,7 @@
       {% endif %}
     </a>
 
-    <nav class="customhouse-header__nav" aria-label="Main navigation">
+    <nav class="customhouse-header__nav" aria-label="{{ 'customhouse.main_navigation' | t | escape }}">
       {% render 'customhouse-primary-navigation', variant: 'desktop', request_path: request.path, links: section.settings.customhouse_primary_menu.links %}
     </nav>
 
@@ -466,24 +466,24 @@
                 href="{{ creator_dashboard_url }}"
                 data-customhouse-creator-dashboard-link
                 {% unless is_approved_creator %}hidden{% endunless %}
-              >Creator dashboard</a>
+              >{{ 'customhouse.creator_dashboard' | t }}</a>
               <a
                 href="{{ become_creator_url }}"
                 data-customhouse-become-creator-link
                 {% if is_approved_creator %}hidden{% endif %}
-              >Bli en creator</a>
+              >{{ 'customhouse.become_creator' | t }}</a>
 
-              <a href="{{ routes.account_logout_url }}">Log out</a>
+              <a href="{{ routes.account_logout_url }}">{{ 'actions.log_out' | t }}</a>
             {% else %}
-              <p class="customhouse-header__profile-name">Kundkonto</p>
-              <a href="{{ account_login_redirect_url }}">Log in</a>
+              <p class="customhouse-header__profile-name">{{ 'customhouse.customer_account' | t }}</p>
+              <a href="{{ account_login_redirect_url }}">{{ 'actions.log_in' | t }}</a>
               <a class="customhouse-header__profile-choice" href="{{ account_login_redirect_url }}">
-                <strong>Skapa konto</strong>
-                <small>Skapa konto för att hålla koll på dina ordrar.</small>
+                <strong>{{ 'customhouse.create_account' | t }}</strong>
+                <small>{{ 'customhouse.create_account_help' | t }}</small>
               </a>
               <a class="customhouse-header__profile-choice" href="{{ become_creator_login_url }}">
-                <strong>Bli en creator</strong>
-                <small>Ansök om att bli en creator och få dina egna designs publicerade i vårt community.</small>
+                <strong>{{ 'customhouse.become_creator' | t }}</strong>
+                <small>{{ 'customhouse.become_creator_help' | t }}</small>
               </a>
             {% endif %}
           </div>
@@ -492,7 +492,7 @@
       <button
         class="customhouse-header__icon customhouse-header__menu-button"
         type="button"
-        aria-label="Open menu"
+        aria-label="{{ 'customhouse.open_menu' | t | escape }}"
         aria-controls="CustomhouseMobileDrawer-{{ section.id }}"
         aria-expanded="false"
         data-customhouse-menu-open
@@ -509,7 +509,7 @@
   <button
     class="customhouse-mobile-drawer__overlay"
     type="button"
-    aria-label="Close menu"
+    aria-label="{{ 'customhouse.close_menu' | t | escape }}"
     hidden
     data-customhouse-menu-close
   ></button>
@@ -517,7 +517,7 @@
   <aside
     id="CustomhouseMobileDrawer-{{ section.id }}"
     class="customhouse-mobile-drawer"
-    aria-label="Mobile menu"
+    aria-label="{{ 'customhouse.mobile_navigation' | t | escape }}"
     aria-hidden="true"
     tabindex="-1"
     hidden
@@ -546,7 +546,7 @@
         {% endif %}
       </a>
 
-      <button class="customhouse-mobile-drawer__close" type="button" aria-label="Close menu" data-customhouse-menu-close>
+      <button class="customhouse-mobile-drawer__close" type="button" aria-label="{{ 'customhouse.close_menu' | t | escape }}" data-customhouse-menu-close>
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <path d="M7 7 25 25"></path>
           <path d="M25 7 7 25"></path>
@@ -554,7 +554,7 @@
       </button>
     </div>
 
-    <nav class="customhouse-mobile-drawer__nav" aria-label="Mobile navigation">
+    <nav class="customhouse-mobile-drawer__nav" aria-label="{{ 'customhouse.mobile_navigation' | t | escape }}">
       {% render 'customhouse-primary-navigation', variant: 'mobile', request_path: request.path, links: section.settings.customhouse_primary_menu.links %}
     </nav>
 
@@ -568,7 +568,7 @@
                 <path d="M12 27v-8h8v8"></path>
               </svg>
             </span>
-            <span>CREATOR DASHBOARD</span>
+            <span>{{ 'customhouse.creator_dashboard' | t | upcase }}</span>
           </a>
         {% else %}
           <a
@@ -581,7 +581,7 @@
                 <path d="M4 16h24"></path>
               </svg>
             </span>
-            <span>BLI EN CREATOR</span>
+            <span>{{ 'customhouse.become_creator' | t | upcase }}</span>
           </a>
         {% endif %}
         <a href="{% if customer %}{{ routes.account_logout_url }}{% else %}{{ account_login_redirect_url }}{% endif %}">

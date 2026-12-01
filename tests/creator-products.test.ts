@@ -3838,7 +3838,7 @@ test("admin Creator Product approval keeps recoverable inventory errors in-page"
   assert.match(route, /creatorProductPublishingRecoveryMessage/);
   assert.match(route, /code: "CREATOR_SHARED_INVENTORY_SETUP_FAILED"/);
   assert.match(route, /actionData && !actionData\.ok/);
-  assert.match(route, /<s-banner tone="critical">\{actionData\.message\}<\/s-banner>/);
+  assert.match(route, /<s-banner tone="critical">\{text\(actionData\.message\)\}<\/s-banner>/);
 });
 
 test("PitchPrint clone credentials stay in server-only code", () => {

@@ -231,6 +231,25 @@ function storefrontCopy(locale: AppLocale) {
         designUnavailable: "This design is temporarily unavailable.",
         connectionProblem: "Connection problem. Please try again.",
         itemUnavailable: "This item is temporarily unavailable.",
+        creatorSocialLinks: "Creator social links",
+        collectionFeatures: "Collection features",
+        premiumQuality: "Premium quality",
+        premiumQualityText: "Creator-made products",
+        worldwideShipping: "Worldwide shipping",
+        worldwideShippingText: "Fast and reliable delivery",
+        creatorCollection: "Creator collection",
+        creatorCollectionText: "Unique designs by Creators",
+        customMade: "Custom made",
+        customMadeText: "Designed by the Creator",
+        collectionControls: "Collection controls",
+        price: "Price",
+        allPrices: "All prices",
+        mostRelevant: "Most relevant",
+        instagramCopy: "for Instagram",
+        shareFallback: "Shop this CustomHouse Creator collection.",
+        linkCopied: "Link copied",
+        copyManually: "Copy the collection link manually.",
+        shareTitle: "CustomHouse Creator Collection",
       }
     : {
         viewProduct: "Spana in",
@@ -278,6 +297,25 @@ function storefrontCopy(locale: AppLocale) {
         designUnavailable: "Designen är tillfälligt otillgänglig.",
         connectionProblem: "Anslutningsproblem. Försök igen.",
         itemUnavailable: "Produkten är tillfälligt otillgänglig.",
+        creatorSocialLinks: "Länkar till Creator-profiler",
+        collectionFeatures: "Fördelar med kollektionen",
+        premiumQuality: "Premiumkvalitet",
+        premiumQualityText: "Produkter skapade av Creators",
+        worldwideShipping: "Leverans över hela världen",
+        worldwideShippingText: "Snabb och pålitlig leverans",
+        creatorCollection: "Creator-kollektion",
+        creatorCollectionText: "Unika designer av Creators",
+        customMade: "Specialtillverkad",
+        customMadeText: "Designad av Creatorn",
+        collectionControls: "Kontroller för kollektionen",
+        price: "Pris",
+        allPrices: "Alla priser",
+        mostRelevant: "Mest relevant",
+        instagramCopy: "för Instagram",
+        shareFallback: "Upptäck denna CustomHouse Creator-kollektion.",
+        linkCopied: "Länken har kopierats",
+        copyManually: "Kopiera länken till kollektionen manuellt.",
+        shareTitle: "CustomHouse Creator-kollektion",
       };
 }
 
@@ -603,10 +641,13 @@ function heroBackgroundAttr(imageUrl: string | null) {
   return ` style="${escapeHtml(style)}"`;
 }
 
-function socialLinksHtml(creator: Parameters<typeof publicCreatorSocialLinks>[0]) {
+function socialLinksHtml(
+  creator: Parameters<typeof publicCreatorSocialLinks>[0],
+  ariaLabel = "Creator social links",
+) {
   const links = publicCreatorSocialLinks(creator);
   if (!links.length) return "";
-  return `<nav class="customhouse-public-socials" aria-label="Creator social links">
+  return `<nav class="customhouse-public-socials" aria-label="${escapeHtml(ariaLabel)}">
     ${links
       .map(
         (link) =>
@@ -1752,7 +1793,7 @@ export function collectionHtml(input: {
             <div class="customhouse-public-hero-copy">
               <h1>${escapeHtml(heroTitle)}</h1>
               <p>${escapeHtml(heroDescription)}</p>
-              ${socialLinksHtml(input.creator)}
+              ${socialLinksHtml(input.creator, copy.creatorSocialLinks)}
               <div class="customhouse-public-stats" aria-label="${copy.collectionSummary}">
                 <span class="customhouse-public-stat">
                   <span class="customhouse-public-stat-icon material-symbols-outlined" aria-hidden="true">shopping_bag</span>
@@ -1779,22 +1820,22 @@ export function collectionHtml(input: {
                   <a data-customhouse-share-platform="x" role="menuitem" href="${escapeHtml(shareTargets.x)}" target="_blank" rel="noopener noreferrer">X / Twitter</a>
                   <a data-customhouse-share-platform="whatsapp" role="menuitem" href="${escapeHtml(shareTargets.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                   <a data-customhouse-share-platform="linkedin" role="menuitem" href="${escapeHtml(shareTargets.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  <button type="button" data-customhouse-share-copy data-customhouse-share-instagram-copy role="menuitem">${copy.copyLink}${locale === "en" ? " for Instagram" : " för Instagram"}</button>
+                  <button type="button" data-customhouse-share-copy data-customhouse-share-instagram-copy role="menuitem">${copy.copyLink} ${copy.instagramCopy}</button>
                 </div>
                 <p class="customhouse-public-share-status" data-customhouse-share-status role="status" aria-live="polite"></p>
               </div>
             </div>
           </header>
-          <section class="customhouse-public-services" aria-label="Collection features">
-            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span><strong>Premium quality</strong><span>Creator-made products</span></span></div>
-            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">public</span><span><strong>Worldwide shipping</strong><span>Fast and reliable delivery</span></span></div>
-            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">crown</span><span><strong>Creator collection</strong><span>Unique designs by creators</span></span></div>
-            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">edit</span><span><strong>Custom made</strong><span>Designed by the creator</span></span></div>
+          <section class="customhouse-public-services" aria-label="${copy.collectionFeatures}">
+            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">workspace_premium</span><span><strong>${copy.premiumQuality}</strong><span>${copy.premiumQualityText}</span></span></div>
+            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">public</span><span><strong>${copy.worldwideShipping}</strong><span>${copy.worldwideShippingText}</span></span></div>
+            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">crown</span><span><strong>${copy.creatorCollection}</strong><span>${copy.creatorCollectionText}</span></span></div>
+            <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">edit</span><span><strong>${copy.customMade}</strong><span>${copy.customMadeText}</span></span></div>
           </section>
-          <div class="customhouse-public-toolbar" aria-label="Collection controls">
-            <div class="customhouse-public-filter"><small>Price</small><span>All Prices <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></span></div>
+          <div class="customhouse-public-toolbar" aria-label="${copy.collectionControls}">
+            <div class="customhouse-public-filter"><small>${copy.price}</small><span>${copy.allPrices} <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></span></div>
             <div class="customhouse-public-toolbar-right">
-              <div class="customhouse-public-sort">Most relevant <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></div>
+              <div class="customhouse-public-sort">${copy.mostRelevant} <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></div>
               <div class="customhouse-public-view" aria-hidden="true"><span class="material-symbols-outlined">grid_view</span><span class="material-symbols-outlined">view_list</span></div>
             </div>
           </div>
@@ -1809,7 +1850,7 @@ export function collectionHtml(input: {
             const menu = shareRoot.querySelector("[data-customhouse-share-menu]");
             const sharePath = shareRoot.dataset.customhouseShareUrl || window.location.pathname;
             const shareUrl = new URL(sharePath, window.location.origin).href;
-            const shareTitle = shareRoot.dataset.customhouseShareTitle || "Shop this CustomHouse creator collection.";
+            const shareTitle = shareRoot.dataset.customhouseShareTitle || ${JSON.stringify(copy.shareFallback)};
             const targets = {
               facebook: "https://www.facebook.com/sharer/sharer.php?" + new URLSearchParams({ u: shareUrl }).toString(),
               x: "https://twitter.com/intent/tweet?" + new URLSearchParams({ url: shareUrl, text: shareTitle }).toString(),
@@ -1841,9 +1882,9 @@ export function collectionHtml(input: {
                   document.execCommand("copy");
                   field.remove();
                 }
-                setStatus("Link copied");
+                setStatus(${JSON.stringify(copy.linkCopied)});
               } catch {
-                setStatus("Copy the collection link manually.");
+                setStatus(${JSON.stringify(copy.copyManually)});
               }
             };
             shareRoot.querySelectorAll("[data-customhouse-share-copy]").forEach((button) => {
@@ -1852,7 +1893,7 @@ export function collectionHtml(input: {
             toggle?.addEventListener("click", async () => {
               if (navigator.share && window.matchMedia("(max-width: 760px)").matches) {
                 try {
-                  await navigator.share({ title: "CustomHouse Creator Collection", text: shareTitle, url: shareUrl });
+                  await navigator.share({ title: ${JSON.stringify(copy.shareTitle)}, text: shareTitle, url: shareUrl });
                   return;
                 } catch (error) {
                   if (error?.name === "AbortError") return;

@@ -43,7 +43,10 @@ test("compatibility route opts out of the non-layout Creator Products parent", (
 
 test("Creator Products exposes the same internal compatibility target", () => {
   assert.match(creatorProductsRoute, /to="\/app\/creator-products\/compatibility"/);
-  assert.match(creatorProductsRoute, /Compatibility \/ Legacy Repair/);
+  assert.match(
+    creatorProductsRoute,
+    /admin\.generated\.creator_products\.compatibility_legacy_repair_7d43013/,
+  );
 });
 
 test("compatibility navigation never uses an absolute Vercel URL", () => {
@@ -96,10 +99,10 @@ test("existing embedded navigation and compatibility back navigation remain inta
   }
   assert.match(
     compatibilityRoute,
-    /Creator Products → Compatibility \/ Legacy Repair/,
+    /admin\.generated\.creator_products_compatibility\.creator_products_compatibility_legacy_repair_b173b3e/,
   );
   assert.match(
     compatibilityRoute,
-    /to="\/app\/creator-products">Back to Creator Products<\/Link>/,
+    /admin\.generated\.creator_products_compatibility\.back_to_creator_products_a16c2b0/,
   );
 });

@@ -347,18 +347,18 @@
                         <dl class="cart-items__properties cart-items__properties--production">
                           {% if customhouse_production_label != blank %}
                             <div class="cart-items__property">
-                              <dt>Printing method:</dt>
+                              <dt>{{ 'customhouse.printing_method' | t }}</dt>
                               <dd>{{ customhouse_production_label | escape }}</dd>
                             </div>
                           {% endif %}
                           {% if is_customhouse_production_fee %}
                             <div class="cart-items__property">
-                              <dt>Printing charge:</dt>
+                              <dt>{{ 'customhouse.printing_charge' | t }}</dt>
                               <dd>{{ customhouse_fee_unit_price | money }}/item</dd>
                             </div>
                           {% elsif customhouse_printing_charge != blank %}
                             <div class="cart-items__property">
-                              <dt>Printing charge:</dt>
+                              <dt>{{ 'customhouse.printing_charge' | t }}</dt>
                               <dd>{{ customhouse_printing_charge | escape }}</dd>
                             </div>
                           {% endif %}

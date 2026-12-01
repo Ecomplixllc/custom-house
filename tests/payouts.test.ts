@@ -117,14 +117,14 @@ test("creator dashboard exposes manual payout UI without changing earnings label
   );
 
   assert.match(block, /data-dashboard-tab-target="withdraw"/);
-  assert.match(block, /Available to Withdraw/);
-  assert.match(block, /Pending Withdrawal/);
-  assert.match(block, /Already Paid/);
-  assert.match(block, /Current Total Earnings/);
-  assert.match(block, /PayPal Email/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_available_to_withdraw_8e64a3/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_pending_withdrawal_99ebbd/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_already_paid_179a1d/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_current_total_earnings_920cb3/);
+  assert.match(block, /creator_dashboard_extended\.payout_method_editor_paypal_email_c70767/);
   assert.match(block, /IBAN/);
-  assert.match(block, /Saved Methods/);
-  assert.match(block, /Add Payout Method/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_saved_methods_4cb0fe/);
+  assert.match(block, /creator_dashboard_extended\.withdrawals_and_payouts_add_payout_method_ed56fc/);
   assert.match(block, /data-payout-method-id/);
   assert.match(block, /data-dashboard-payout-method-cancel/);
   assert.match(block, /data-dashboard-payout-method-modal/);
@@ -144,10 +144,10 @@ test("creator dashboard exposes manual payout UI without changing earnings label
   assert.match(script, /PAYOUT_METHODS_ENDPOINT/);
   assert.match(script, /PAYOUTS_ENDPOINT/);
   assert.match(script, /renderPayouts/);
-  assert.match(script, /Add a payout method before requesting a withdrawal/);
+  assert.match(script, /creator_dashboard_extended\.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47/);
   assert.match(script, /showDashboardToast/);
-  assert.match(script, /Withdrawal request submitted successfully\./);
-  assert.match(script, /Payout method updated successfully\./);
+  assert.match(script, /creator_dashboard_extended\.withdrawals_and_payouts_withdrawal_request_submitted_successfully_375379/);
+  assert.match(script, /creator_dashboard_extended\.withdrawals_and_payouts_payout_method_updated_successfully_3d9cd7/);
   assert.match(script, /method\.status === "VERIFIED"/);
   assert.match(script, /method\.status === "DISABLED"/);
   assert.match(script, /editPayoutMethod/);
@@ -187,7 +187,10 @@ test("withdrawal dropdown is restricted to verified methods for the authenticate
   assert.match(service, /editDetails: editablePayoutMethodDetails/);
   assert.match(dashboard, /const activeMethods = methods\.filter\(\(method\) => method\.status === "VERIFIED"\)/);
   assert.match(dashboard, /select\.disabled = true/);
-  assert.match(dashboard, /throw new Error\("Add a payout method before requesting a withdrawal\."\)/);
+  assert.match(
+    dashboard,
+    /creator_dashboard_extended\.withdrawals_and_payouts_add_a_payout_method_before_requesting_a_withdrawal_6e6c47/,
+  );
 });
 
 test("payout method save and edit become active without admin verification", () => {
@@ -224,12 +227,14 @@ test("admin payout page removes method verification queue and keeps payout histo
   assert.doesNotMatch(adminRoute, /verify-method/);
   assert.doesNotMatch(adminRoute, /Verify<\/SubmitButton>/);
   assert.doesNotMatch(adminRoute, /disable-method/);
-  assert.match(adminRoute, /<h2>Payout History<\/h2>/);
-  assert.match(adminRoute, /Default view is All statuses/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.payout_history_877b60e/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.default_view_is_all_statuses_including_rejected_and_ca_56ba166/);
   assert.match(adminRoute, /const PAYOUT_STATUSES/);
   assert.doesNotMatch(adminRoute, /@prisma\/client/);
-  assert.match(adminRoute, /payoutId \? adminPayoutDetail/);
-  assert.match(adminRoute, /Showing \{summary\.rows\.length\} of \{summary\.total\}/);
+  assert.match(adminRoute, /payoutId\s*\? adminPayoutDetail/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.showing_163d817/);
+  assert.match(adminRoute, /summary\.rows\.length/);
+  assert.match(adminRoute, /summary\.total/);
   assert.doesNotMatch(adminRoute, /where: \{ shop: session\.shop, status: "PENDING_VERIFICATION" \}/);
 });
 
@@ -250,12 +255,12 @@ test("admin payout detail action redirects safely and tolerates snapshot decrypt
   assert.match(detailRoute, /if \(!payoutId\) return redirect\("\/app\/payouts"\)/);
   assert.match(detailRoute, /adminPayoutDetail/);
   assert.match(detailRoute, /useLoaderData/);
-  assert.match(detailRoute, /Payout History Detail/);
+  assert.match(detailRoute, /admin\.generated\.payouts_id\.payout_history_detail_90e8e1f/);
   assert.doesNotMatch(detailRoute, /export default function AdminPayoutDetail\(\) \{\s*return null;\s*\}/);
   assert.match(adminRoute, /methodDetailsError/);
-  assert.match(adminRoute, /Approved At/);
-  assert.match(adminRoute, /Rejected At/);
-  assert.match(adminRoute, /Cancelled At/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.approved_at_954ea97/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.rejected_at_c5bab54/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.cancelled_at_5122e8d/);
   assert.match(service, /try \{\s*methodDetails = decryptPayoutDetails/);
   assert.match(service, /could not be decrypted/);
   assert.doesNotMatch(service, /allocations: payout\.allocations/);
@@ -268,7 +273,7 @@ test("historical rejected payouts remain queryable through admin filters", () =>
   assert.match(service, /filters\.status && filters\.status in PayoutStatus/);
   assert.match(service, /status: filters\.status as PayoutStatus/);
   assert.match(service, /orderBy: \{ requestedAt: "desc" \}/);
-  assert.match(adminRoute, /<option value="ALL">All<\/option>/);
+  assert.match(adminRoute, /admin\.generated\.payouts\.all_6a72085/);
   assert.match(adminRoute, /PAYOUT_STATUSES\.map/);
   assert.doesNotMatch(service, /deleteMany\(\{[^}]*payout/i);
 });

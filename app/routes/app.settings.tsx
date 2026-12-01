@@ -13,6 +13,7 @@ import {
 import db from "../db.server";
 import { authenticate } from "../shopify.server";
 import { parseJsonList } from "../services/domain";
+import { useLocalization } from "../localization";
 import {
   cleanWelcomeEmailContent,
   creatorWelcomeEmailTransportStatus,
@@ -111,8 +112,7 @@ export async function action({ request }: ActionFunctionArgs) {
       form.get("titleTemplate") || "{creatorName} Designs",
     ),
     collectionHandleSuffix: String(form.get("handleSuffix") || "designs"),
-    onlineStorePublicationId:
-      String(form.get("publicationId") || "") || null,
+    onlineStorePublicationId: String(form.get("publicationId") || "") || null,
     creatorProfileMetaobjectType:
       String(form.get("metaobjectType") || "") || null,
     creatorProfileFieldMapJson: String(form.get("fieldMap") || "") || null,
@@ -134,6 +134,7 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function Settings() {
+  const { t } = useLocalization();
   const {
     config,
     creatorTermsUrl,
@@ -142,19 +143,28 @@ export default function Settings() {
   } = useLoaderData<typeof loader>();
 
   return (
-    <s-page heading="Creator Marketplace Settings">
+    <s-page
+      heading={t(
+        "admin.generated.settings.creator_marketplace_settings_59b8a03",
+      )}
+    >
       <AdminStyles />
       <div className="settings-admin-page">
         <header className="settings-admin-header">
           <div>
-            <h1>Creator Marketplace Settings</h1>
+            <h1>
+              {t(
+                "admin.generated.settings.creator_marketplace_settings_59b8a03",
+              )}
+            </h1>
             <p>
-              Configure creator applications, collection rules, PitchPrint
-              integration, and profile settings from one responsive workspace.
+              {t(
+                "admin.generated.settings.configure_creator_applications_collection_rules_pitchp_fa81633",
+              )}
             </p>
           </div>
           <a href="/app/setup" className="settings-learn-link">
-            Setup guide
+            {t("admin.generated.settings.setup_guide_6b2f076")}
           </a>
         </header>
 
@@ -164,13 +174,23 @@ export default function Settings() {
               <div className="settings-card-heading">
                 <span className="settings-icon settings-icon--general" />
                 <div>
-                  <h2>General Settings</h2>
-                  <p>Control creator application behavior and approvals.</p>
+                  <h2>
+                    {t("admin.generated.settings.general_settings_71dd223")}
+                  </h2>
+                  <p>
+                    {t(
+                      "admin.generated.settings.control_creator_application_behavior_and_approvals_cb2cd35",
+                    )}
+                  </p>
                 </div>
               </div>
               <div className="settings-toggle-list">
                 <label className="settings-toggle-row">
-                  <span>Enable creator applications</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.enable_creator_applications_6a3d9fd",
+                    )}
+                  </span>
                   <input
                     type="checkbox"
                     name="applications"
@@ -178,7 +198,11 @@ export default function Settings() {
                   />
                 </label>
                 <label className="settings-toggle-row">
-                  <span>Allow reapplication after rejection</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.allow_reapplication_after_rejection_0ae2950",
+                    )}
+                  </span>
                   <input
                     type="checkbox"
                     name="reapplication"
@@ -186,7 +210,11 @@ export default function Settings() {
                   />
                 </label>
                 <label className="settings-toggle-row">
-                  <span>Require admin approval</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.require_admin_approval_da357e4",
+                    )}
+                  </span>
                   <input
                     type="checkbox"
                     name="approval"
@@ -194,7 +222,11 @@ export default function Settings() {
                   />
                 </label>
                 <label className="settings-toggle-row">
-                  <span>Create creator collections</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.create_creator_collections_8b48373",
+                    )}
+                  </span>
                   <input
                     type="checkbox"
                     name="collections"
@@ -208,18 +240,35 @@ export default function Settings() {
               <div className="settings-card-heading">
                 <span className="settings-icon settings-icon--general" />
                 <div>
-                  <h2>Creator Welcome Email</h2>
-                  <p>Edit the message used for future Creator approval transitions. Supported placeholders: {"{{creator_name}}"} and {"{{dashboard_url}}"}.</p>
+                  <h2>
+                    {t(
+                      "admin.generated.settings.creator_welcome_email_db43d22",
+                    )}
+                  </h2>
+                  <p>
+                    {t(
+                      "admin.generated.settings.edit_the_message_used_for_future_creator_approval_tran_9feb4f5",
+                    )}
+                    {t("admin.generated.settings.creator_name_ad27e78")}
+                    {t("admin.generated.settings.and_cffa50a")}
+                    {t("admin.generated.settings.dashboard_url_4bbd58d")}.
+                  </p>
                 </div>
                 <span
                   className={`settings-map-status${welcomeEmailTransportConfigured ? " settings-map-status--ok" : ""}`}
                 >
-                  {welcomeEmailTransportConfigured ? "Configured" : "Not configured"}
+                  {welcomeEmailTransportConfigured
+                    ? "Configured"
+                    : "Not configured"}
                 </span>
               </div>
               <div className="settings-field-stack">
                 <div>
-                  <strong>Welcome Email Delivery</strong>
+                  <strong>
+                    {t(
+                      "admin.generated.settings.welcome_email_delivery_6aa07d6",
+                    )}
+                  </strong>
                   <p>
                     {welcomeEmailTransportConfigured
                       ? "Resend is connected. Welcome emails can be delivered after Creator approval."
@@ -227,15 +276,34 @@ export default function Settings() {
                   </p>
                 </div>
                 <label>
-                  <span>Subject</span>
-                  <input name="creatorWelcomeEmailSubject" maxLength={200} defaultValue={config.creatorWelcomeEmailSubject} required />
+                  <span>{t("admin.generated.settings.subject_8d183db")}</span>
+                  <input
+                    name="creatorWelcomeEmailSubject"
+                    maxLength={200}
+                    defaultValue={config.creatorWelcomeEmailSubject}
+                    required
+                  />
                 </label>
                 <label>
-                  <span>Body/content</span>
-                  <textarea name="creatorWelcomeEmailBody" rows={12} maxLength={10000} defaultValue={config.creatorWelcomeEmailBody} required />
+                  <span>
+                    {t("admin.generated.settings.body_content_6f82e5b")}
+                  </span>
+                  <textarea
+                    name="creatorWelcomeEmailBody"
+                    rows={12}
+                    maxLength={10000}
+                    defaultValue={config.creatorWelcomeEmailBody}
+                    required
+                  />
                 </label>
-                <SubmitButton name="intent" value="reset-welcome-email" confirmMessage="Reset the Creator welcome email to the CustomHouse default?">
-                  Reset welcome email to default
+                <SubmitButton
+                  name="intent"
+                  value="reset-welcome-email"
+                  confirmMessage="Reset the Creator welcome email to the CustomHouse default?"
+                >
+                  {t(
+                    "admin.generated.settings.reset_welcome_email_to_default_0eccd63",
+                  )}
                 </SubmitButton>
               </div>
             </section>
@@ -244,11 +312,15 @@ export default function Settings() {
               <div className="settings-card-heading">
                 <span className="settings-icon settings-icon--general" />
                 <div>
-                  <h2>Creator Terms &amp; Conditions</h2>
+                  <h2>
+                    {t(
+                      "admin.generated.settings.creator_terms_conditions_88f3105",
+                    )}
+                  </h2>
                   <p>
-                    Paste the legal text shown to applicants. The application
-                    requires applicants to open this public page before they
-                    can accept the terms and submit.
+                    {t(
+                      "admin.generated.settings.paste_the_legal_text_shown_to_applicants_the_applicati_9d2f784",
+                    )}
                   </p>
                 </div>
                 <a
@@ -257,12 +329,14 @@ export default function Settings() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Open public page
+                  {t("admin.generated.settings.open_public_page_d3d15f0")}
                 </a>
               </div>
               <div className="settings-field-stack">
                 <label>
-                  <span>Page title</span>
+                  <span>
+                    {t("admin.generated.settings.page_title_015b739")}
+                  </span>
                   <input
                     name="creatorTermsTitle"
                     maxLength={200}
@@ -271,7 +345,9 @@ export default function Settings() {
                   />
                 </label>
                 <label>
-                  <span>Legal text</span>
+                  <span>
+                    {t("admin.generated.settings.legal_text_455d4ca")}
+                  </span>
                   <textarea
                     name="creatorTermsBody"
                     rows={18}
@@ -280,8 +356,9 @@ export default function Settings() {
                     required
                   />
                   <small>
-                    Paragraphs and line breaks are preserved. Plain text is
-                    displayed safely on the public page.
+                    {t(
+                      "admin.generated.settings.paragraphs_and_line_breaks_are_preserved_plain_text_is_fa6a463",
+                    )}
                   </small>
                 </label>
               </div>
@@ -291,31 +368,47 @@ export default function Settings() {
               <div className="settings-card-heading">
                 <span className="settings-icon settings-icon--collection" />
                 <div>
-                  <h2>Collection Settings</h2>
-                  <p>Configure collection creation for creator products.</p>
+                  <h2>
+                    {t("admin.generated.settings.collection_settings_7068dde")}
+                  </h2>
+                  <p>
+                    {t(
+                      "admin.generated.settings.configure_collection_creation_for_creator_products_4a1b90c",
+                    )}
+                  </p>
                 </div>
               </div>
               <div className="settings-field-stack">
                 <label>
-                  <span>Collection title</span>
+                  <span>
+                    {t("admin.generated.settings.collection_title_2ff5b36")}
+                  </span>
                   <input
                     name="titleTemplate"
                     defaultValue={config.collectionTitleTemplate}
                   />
                 </label>
                 <label>
-                  <span>Handle suffix</span>
+                  <span>
+                    {t("admin.generated.settings.handle_suffix_f323d11")}
+                  </span>
                   <input
                     name="handleSuffix"
                     defaultValue={config.collectionHandleSuffix}
                   />
                 </label>
                 <label>
-                  <span>Online Store publication GID</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.online_store_publication_gid_1077ac1",
+                    )}
+                  </span>
                   <input
                     name="publicationId"
                     defaultValue={config.onlineStorePublicationId ?? ""}
-                    placeholder="gid://shopify/Publication/..."
+                    placeholder={t(
+                      "admin.generated.settings.gid_shopify_publication_3827b5b",
+                    )}
                   />
                 </label>
               </div>
@@ -325,55 +418,87 @@ export default function Settings() {
               <div className="settings-card-heading">
                 <span className="settings-icon settings-icon--integration" />
                 <div>
-                  <h2>Integration Settings</h2>
-                  <p>Configure PitchPrint and profile metaobject mapping.</p>
+                  <h2>
+                    {t("admin.generated.settings.integration_settings_a7fb09a")}
+                  </h2>
+                  <p>
+                    {t(
+                      "admin.generated.settings.configure_pitchprint_and_profile_metaobject_mapping_182298b",
+                    )}
+                  </p>
                 </div>
               </div>
               <div className="settings-field-stack">
                 <label>
-                  <span>Allowed PitchPrint hosts</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.allowed_pitchprint_hosts_2487500",
+                    )}
+                  </span>
                   <textarea
                     name="hosts"
                     rows={4}
                     defaultValue={parseJsonList(
                       config.inkybayAllowedHostsJson,
                     ).join("\n")}
-                    placeholder={"pitchprint.com\ncustom.pitchprint.com"}
+                    placeholder={t(
+                      "admin.generated.settings.pitchprint_com_custom_pitchprint_com_8558a39",
+                    )}
                   />
-                  <small>One host per line.</small>
+                  <small>
+                    {t("admin.generated.settings.one_host_per_line_6514be4")}
+                  </small>
                 </label>
                 <label>
-                  <span>Buy-only selectors</span>
+                  <span>
+                    {t("admin.generated.settings.buy_only_selectors_e208aaa")}
+                  </span>
                   <textarea
                     name="selectors"
                     rows={4}
                     defaultValue={parseJsonList(
                       config.inkybayBuyOnlyHiddenSelectorsJson,
                     ).join("\n")}
-                    placeholder={".buy-button\n.product-form__submit"}
+                    placeholder={t(
+                      "admin.generated.settings.buy_button_product_form_submit_3ecf3b2",
+                    )}
                   />
-                  <small>One selector per line.</small>
+                  <small>
+                    {t(
+                      "admin.generated.settings.one_selector_per_line_65cd7fe",
+                    )}
+                  </small>
                 </label>
                 <label>
-                  <span>Creator metaobject type</span>
+                  <span>
+                    {t(
+                      "admin.generated.settings.creator_metaobject_type_3067c74",
+                    )}
+                  </span>
                   <input
                     name="metaobjectType"
                     defaultValue={config.creatorProfileMetaobjectType ?? ""}
-                    placeholder="creator_profile"
+                    placeholder={t(
+                      "admin.generated.settings.creator_profile_ab2946a",
+                    )}
                   />
                 </label>
                 <label>
-                  <span>Field map JSON</span>
+                  <span>
+                    {t("admin.generated.settings.field_map_json_fbc4f87")}
+                  </span>
                   <textarea
                     name="fieldMap"
                     rows={6}
                     defaultValue={config.creatorProfileFieldMapJson ?? ""}
-                    placeholder={
-                      '{\n  "legal_name": "legalName",\n  "display_name": "displayName"\n}'
-                    }
+                    placeholder={t(
+                      "admin.generated.settings.legal_name_legalname_display_name_displayname_d841339",
+                    )}
                   />
                   <small>
-                    JSON object mapping Custom House creator profile fields to Shopify metaobject fields.
+                    {t(
+                      "admin.generated.settings.json_object_mapping_custom_house_creator_profile_field_bf231d1",
+                    )}
                   </small>
                 </label>
               </div>
@@ -386,13 +511,13 @@ export default function Settings() {
               value="reset-defaults"
               confirmMessage="Reset creator marketplace settings to defaults?"
             >
-              Reset to defaults
+              {t("admin.generated.settings.reset_to_defaults_ddefe47")}
             </SubmitButton>
             <button type="reset" className="settings-secondary-button">
-              Discard changes
+              {t("admin.generated.settings.discard_changes_fa8fc04")}
             </button>
             <SubmitButton name="intent" value="save">
-              Save settings
+              {t("admin.generated.settings.save_settings_913aba9")}
             </SubmitButton>
           </div>
         </Form>
@@ -402,7 +527,14 @@ export default function Settings() {
 }
 
 export function ErrorBoundary() {
-  return <SafeAdminError heading="Creator Marketplace Settings" />;
+  const { t } = useLocalization();
+  return (
+    <SafeAdminError
+      heading={t(
+        "admin.generated.settings.creator_marketplace_settings_59b8a03",
+      )}
+    />
+  );
 }
 
 export const headers: HeadersFunction = (args) => boundary.headers(args);

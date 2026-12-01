@@ -1,6 +1,7 @@
 import { useNavigation, useRouteError } from "react-router";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
+import { useLocalization } from "../localization";
 
 type SubmitButtonProps = {
   children: ReactNode;
@@ -15,6 +16,7 @@ export function SubmitButton({
   value,
   confirmMessage,
 }: SubmitButtonProps) {
+  const { t } = useLocalization();
   const navigation = useNavigation();
   const submitting = navigation.state === "submitting";
 
@@ -31,30 +33,31 @@ export function SubmitButton({
         }
       }}
     >
-      {submitting ? "Working…" : children}
+      {submitting ? t("admin.common.working") : children}
     </button>
   );
 }
 
 export function StatusBadge({ status }: { status: string }) {
+  const { t } = useLocalization();
   const label =
     {
-      PENDING: "Pending Review",
-      APPROVED: "Approved",
-      REJECTED: "Needs Changes",
-      SUSPENDED: "Suspended",
-      PUBLISHING: "Publishing",
-      PUBLISHED: "Published",
-      FAILED: "Failed",
-      ARCHIVED: "Archived",
-      REQUESTED: "Requested",
-      PROCESSING: "Processing",
-      PAID: "Paid",
-      CANCELLED: "Cancelled",
-      PENDING_VERIFICATION: "Pending Verification",
-      VERIFIED: "Verified",
-      DISABLED: "Disabled",
-    }[status] ?? "Unknown";
+      PENDING: t("admin.status.pendingReview"),
+      APPROVED: t("admin.status.approved"),
+      REJECTED: t("admin.status.needsChanges"),
+      SUSPENDED: t("admin.status.suspended"),
+      PUBLISHING: t("admin.status.publishing"),
+      PUBLISHED: t("admin.status.published"),
+      FAILED: t("admin.status.failed"),
+      ARCHIVED: t("admin.status.archived"),
+      REQUESTED: t("admin.status.requested"),
+      PROCESSING: t("admin.status.processing"),
+      PAID: t("admin.status.paid"),
+      CANCELLED: t("admin.status.cancelled"),
+      PENDING_VERIFICATION: t("admin.status.pendingVerification"),
+      VERIFIED: t("admin.status.verified"),
+      DISABLED: t("admin.status.disabled"),
+    }[status] ?? t("admin.common.unknown");
 
   return (
     <span className={`status-badge status-badge--${status.toLowerCase()}`}>
@@ -72,7 +75,9 @@ const ADMIN_DETAILS_POPUP_SELECTOR = [
 
 function closeAdminDetailsPopups(except?: HTMLDetailsElement | null) {
   document
-    .querySelectorAll<HTMLDetailsElement>(`${ADMIN_DETAILS_POPUP_SELECTOR}[open]`)
+    .querySelectorAll<HTMLDetailsElement>(
+      `${ADMIN_DETAILS_POPUP_SELECTOR}[open]`,
+    )
     .forEach((details) => {
       if (details !== except) {
         details.open = false;
@@ -109,19 +114,17 @@ export function AdminStyles() {
   return null;
 }
 
-export function SafeAdminError({
-  heading = "We could not load this page",
-}: {
-  heading?: string;
-}) {
+export function SafeAdminError({ heading }: { heading?: string }) {
+  const { t } = useLocalization();
   useRouteError();
 
   return (
-    <s-page heading={heading}>
+    <s-page heading={heading || t("admin.error.loadPage")}>
       <AdminStyles />
       <s-banner tone="critical">
-        We could not load this information. Please try again. If the problem
-        continues, contact support with the approximate time of the error.
+        {t(
+          "admin.generated.admin_ui.we_could_not_load_this_information_please_try_again_if_c653148",
+        )}
       </s-banner>
     </s-page>
   );

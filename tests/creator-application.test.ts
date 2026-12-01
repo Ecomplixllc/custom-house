@@ -140,7 +140,7 @@ test("storefront Creator Application localizes every screen in English and Swedi
     `${Object.values(swedish).join("\n")}\n${dashboard}`,
     /kreatör|provision|tjäna pengar/i,
   );
-  assert.match(dashboard, /<span>Creator publikt namn \*<\/span>/);
+  assert.match(dashboard, /creator_dashboard\.display_name/);
   assert.equal(swedish.submit_application, "Skicka in ansökan");
   assert.equal(swedish.under_review, "Ansökan granskas");
   assert.match(catalog, /data-creator-application-translations/);
@@ -236,7 +236,7 @@ test("Creator Application links to the managed terms page and blocks unread acce
   assert.match(script, /termsLink\?\.addEventListener\(eventName, markCreatorTermsOpened\)/);
   assert.match(script, /Please open and read the T&C\./);
   assert.match(script, /termsReadConfirmed/);
-  assert.match(settings, /Creator Terms &amp; Conditions/);
+  assert.match(settings, /admin\.generated\.settings\.creator_terms_conditions_88f3105/);
   assert.match(settings, /name="creatorTermsBody"/);
   assert.match(proxy, /kind: "creatorTerms"/);
   assert.match(proxy, /creatorTermsHtml/);
@@ -251,9 +251,9 @@ test("Admin Creator directory exposes guarded permanent deletion with explicit c
   assert.match(route, /intent === "DELETE_PERMANENTLY"/);
   assert.match(route, /name="confirmation"/);
   assert.match(route, /pattern="DELETE"/);
-  assert.match(route, /Type DELETE/);
-  assert.match(route, /historical or financial records/);
-  assert.match(route, /Deactivate/);
+  assert.match(route, /admin\.generated\.creators\.type_delete_b58bbc9/);
+  assert.match(route, /admin\.generated\.creators\.permanent_deletion_is_limited_to_dependency_free_test__c77f813/);
+  assert.match(route, /admin\.generated\.creators\.deactivate_d65ded9/);
 });
 test("Creator schema and profile UI tolerate empty optional application fields", () => {
   const schema = readFileSync("prisma/schema.prisma", "utf8");
@@ -716,7 +716,7 @@ test("admin creators are canonical and old application page redirects", () => {
   assert.match(creatorsRoute, /db\.creator\.findMany/);
   assert.match(creatorsRoute, /db\.creator\.groupBy/);
   assert.doesNotMatch(creatorsRoute, /db\.creatorApplication/);
-  assert.match(creatorsRoute, /creator\.displayName \|\| creator\.legalName/);
+  assert.match(creatorsRoute, /creator\.displayName \|\|\s*creator\.legalName/);
   assert.doesNotMatch(creatorsRoute, /ID: \{creator\.id\}/);
   assert.match(indexRoute, /db\.creator\.count\(\{\s*where: \{\s*shop,\s*status: "PENDING"/s);
   assert.doesNotMatch(indexRoute, /db\.creatorApplication\.count/);
@@ -845,7 +845,7 @@ test("admin creators directory matches final table ux", () => {
   assert.match(creatorsRoute, /creator-admin-toolbar/);
   assert.match(creatorsRoute, /creator-activity-metrics/);
   assert.match(creatorsRoute, /creator-pending-approve-form/);
-  assert.match(creatorsRoute, /Approve/);
+  assert.match(creatorsRoute, /admin\.generated\.creators\.approve_creator_fb78a3d/);
   assert.match(creatorsRoute, /creator-table-footer/);
   assert.match(creatorsRoute, /DEFAULT_CREATOR_PAGE_SIZE = 10/);
   assert.match(creatorsRoute, /db\.creator\.count\(\{ where \}\)/);
@@ -854,11 +854,11 @@ test("admin creators directory matches final table ux", () => {
   assert.match(creatorsRoute, /setCreatorPage/);
   assert.match(creatorsRoute, /creator-pagination-number/);
   assert.match(creatorsRoute, /creator-toolbar-actions/);
-  assert.match(creatorsRoute, /creator-more-menu[\s\S]*summary aria-label/);
+  assert.match(creatorsRoute, /creator-more-menu[\s\S]*<summary[\s\S]*aria-label/);
   assert.match(creatorsRoute, /creator-more-panel[\s\S]*CreatorPermanentDeleteForm/);
   assert.doesNotMatch(creatorsRoute, /<summary aria-label=\{`More actions for \$\{displayName\}`\}>•••<\/summary>/);
   assert.match(creatorsRoute, /MARK_NOTIFICATION_READ|unreadNotifications/);
-  assert.match(creatorsRoute, /name="intent" value="REJECT"/);
+  assert.match(creatorsRoute, /name="intent"\s*value="REJECT"/);
   assert.match(creatorsRoute, /name="intent"[\s\S]*value="REACTIVATE"/);
   assert.match(styles, /Final creator directory redesign/);
   assert.match(styles, /\.creator-admin-toolbar \.creator-table-search-form/);
@@ -905,14 +905,14 @@ test("admin creators directory matches final table ux", () => {
   assert.match(styles, /\.creator-table-footer \.creator-pagination-button--next::before[\s\S]*rotate\(45deg\)/);
   assert.match(styles, /\.creator-table th:nth-child\(1\) \{ width: 20%/);
   assert.match(styles, /\.creator-admin-page \.creator-directory-table th:nth-child\(7\) \{ width: 21%/);
-  assert.match(styles, /\.creator-admin-page \.creator-directory-table td\[data-label="Actions"\][\s\S]*min-width: 236px/);
+  assert.match(styles, /\.creator-admin-page \.creator-directory-table td\[data-column="Actions"\][\s\S]*min-width: 236px/);
   assert.match(styles, /\.creator-admin-page \.creator-action-group[\s\S]*display: inline-flex/);
   assert.match(styles, /\.creator-admin-page \.creator-action-group[\s\S]*min-width: max-content/);
   assert.match(styles, /\.creator-admin-page \.creator-action-group[\s\S]*margin-left: auto/);
   assert.match(styles, /\.creator-admin-page \.creator-action-group[\s\S]*align-content: center/);
   assert.match(styles, /\.creator-admin-page \.creator-action-group[\s\S]*flex-wrap: nowrap/);
   assert.match(styles, /\.creator-admin-page \.creator-table-action--activate button[\s\S]*min-width: 96px/);
-  assert.match(styles, /@media \(max-width: 860px\)[\s\S]*\.creator-admin-page \.creator-directory-table td\[data-label="Actions"\] \.creator-action-group/);
+  assert.match(styles, /@media \(max-width: 860px\)[\s\S]*\.creator-admin-page \.creator-directory-table td\[data-column="Actions"\] \.creator-action-group/);
   assert.match(styles, /\.creator-page-size select/);
   assert.match(styles, /\.creator-admin-toolbar \.creator-application-tabs[\s\S]*background: #f8fafc/);
   assert.match(styles, /\.creator-pagination[\s\S]*background: #f8fafc/);
@@ -929,8 +929,8 @@ test("admin creators pagination and filters preserve query state", () => {
   assert.match(creatorsRoute, /function setCreatorPageSize\(pageSize: string\)[\s\S]*next\.delete\("page"\)/);
   assert.match(creatorsRoute, /function clearFilters\(\)[\s\S]*setSearchParams\(new URLSearchParams\(\)/);
   assert.match(creatorsRoute, /const hasClearableFilters = Boolean/);
-  assert.match(creatorsRoute, /aria-label=\{`Page \$\{page\}`\}/);
+  assert.match(creatorsRoute, /admin\.creators\.page/);
   assert.match(creatorsRoute, /disabled=\{pagination\.page <= 1\}/);
   assert.match(creatorsRoute, /disabled=\{pagination\.page >= pagination\.totalPages\}/);
-  assert.match(creatorsRoute, /aria-current=\{page === pagination\.page \? "page" : undefined\}/);
+  assert.match(creatorsRoute, /aria-current=\{\s*page === pagination\.page \? "page" : undefined\s*\}/);
 });

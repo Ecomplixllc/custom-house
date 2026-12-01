@@ -555,7 +555,7 @@
 
               <div class="customhouse-blog__content">
                 {% if section.settings.show_date or section.settings.show_author %}
-                  <ul class="customhouse-blog__meta" aria-label="Article information">
+                  <ul class="customhouse-blog__meta" aria-label="{{ 'customhouse.article_information' | t | escape }}">
                     {% if section.settings.show_date and article.published_at %}
                       <li class="customhouse-blog__meta-item">{{ article.published_at | date: "%b %d, %Y" }}</li>
                     {% endif %}
@@ -578,27 +578,27 @@
                   {% endif %}
                 {% endif %}
 
-                <a class="customhouse-blog__read-more" href="{{ article.url }}">Läs mer</a>
+                <a class="customhouse-blog__read-more" href="{{ article.url }}">{{ 'content.read_more' | t }}</a>
               </div>
             </article>
           {% endfor %}
         </div>
       {% else %}
         <div class="customhouse-blog__empty">
-          <h2 class="customhouse-blog__empty-heading">No articles yet</h2>
-          <p class="customhouse-blog__empty-text">New CustomHouse stories and inspiration will be added soon.</p>
+          <h2 class="customhouse-blog__empty-heading">{{ 'customhouse.no_articles' | t }}</h2>
+          <p class="customhouse-blog__empty-text">{{ 'customhouse.articles_coming' | t }}</p>
         </div>
       {% endif %}
 
       {% if paginate.pages > 1 %}
-        <nav class="customhouse-blog__pagination" role="navigation" aria-label="Pagination">
+        <nav class="customhouse-blog__pagination" role="navigation" aria-label="{{ 'content.pagination.nav_label' | t | escape }}">
           {% if paginate.previous %}
-            <a class="customhouse-blog__pagination-link customhouse-blog__pagination-link--prev" href="{{ paginate.previous.url }}" aria-label="Previous page">Previous</a>
+            <a class="customhouse-blog__pagination-link customhouse-blog__pagination-link--prev" href="{{ paginate.previous.url }}" aria-label="{{ 'customhouse.previous_page' | t | escape }}">{{ 'content.pagination.previous' | t }}</a>
           {% endif %}
 
           {% for part in paginate.parts %}
             {% if part.is_link %}
-              <a class="customhouse-blog__pagination-link" href="{{ part.url }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+              <a class="customhouse-blog__pagination-link" href="{{ part.url }}" aria-label="{{ 'customhouse.page_number' | t: number: part.title | escape }}">{{ part.title }}</a>
             {% else %}
               {% if part.title == paginate.current_page %}
                 <span class="customhouse-blog__pagination-current" aria-current="page">{{ part.title }}</span>
@@ -609,7 +609,7 @@
           {% endfor %}
 
           {% if paginate.next %}
-            <a class="customhouse-blog__pagination-link customhouse-blog__pagination-link--next" href="{{ paginate.next.url }}" aria-label="Next page">Next</a>
+            <a class="customhouse-blog__pagination-link customhouse-blog__pagination-link--next" href="{{ paginate.next.url }}" aria-label="{{ 'customhouse.next_page' | t | escape }}">{{ 'content.pagination.next' | t }}</a>
           {% endif %}
         </nav>
       {% endif %}

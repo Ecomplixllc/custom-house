@@ -11,13 +11,13 @@ test("admin referral overview is authenticated visibility only", () => {
   assert.doesNotMatch(route, /proxy\.api/);
   assert.match(nav, /localizedHref\("\/app\/referrals"\)/);
   assert.match(nav, /t\("admin\.nav\.referrals"\)/);
-  assert.match(route, /Referral Overview/);
-  assert.match(route, /Leads/);
-  assert.match(route, /Converted Applications/);
-  assert.match(route, /No referral earnings have been recorded/);
+  assert.match(route, /admin\.generated\.referrals\.referral_overview_3cb6059/);
+  assert.match(route, /admin\.generated\.referrals\.leads_f12ee6d/);
+  assert.match(route, /admin\.generated\.referrals\.converted_applications_bd86e27/);
+  assert.match(route, /admin\.generated\.referrals\.no_referral_earnings_have_been_recorded_d70bd46/);
   assert.match(route, /adminReferralEarningsSummary/);
-  assert.match(route, /Referral Earnings/);
-  assert.match(route, /Creator Sale Source/);
+  assert.match(route, /admin\.generated\.referrals\.referral_earnings_0b7f408/);
+  assert.match(route, /admin\.generated\.referrals\.creator_sale_source_e3045a5/);
   assert.doesNotMatch(route, /mark.*PAID|payout|transfer/i);
 });
 
@@ -29,8 +29,8 @@ test("admin referral overview keeps scoped filters and creator links", () => {
   assert.match(route, /parseCreatorStatus\(url\.searchParams\.get\("status"\)\)/);
   assert.match(route, /CAPTURED/);
   assert.match(route, /CONVERTED/);
-  assert.match(route, /referralCodeSnapshot: \{ contains: q/);
-  assert.match(route, /displayName: \{ contains: q/);
+  assert.match(route, /referralCodeSnapshot:\s*\{\s*contains: q/);
+  assert.match(route, /displayName:\s*\{\s*contains: q/);
   assert.match(route, /shopifyCustomerId: \{ in: matchingCustomerIds \}/);
   assert.doesNotMatch(route, /normalizeReferralCode|strip|punctuation/);
   assert.match(route, /referredCreatorByCustomer/);
@@ -47,13 +47,13 @@ test("admin creator list and detail surface referral lifecycle without editing o
   assert.match(route, /referralAttributionForCustomer/);
   assert.match(route, /referralInfoForCreator/);
   assert.match(route, /creator_referral_inconsistency_detected/);
-  assert.match(route, /Referral Relationship/);
-  assert.match(route, /Direct \/ No Referral/);
-  assert.match(route, /Referral Code Used/);
-  assert.match(route, /Current Referrer Code/);
-  assert.match(route, /Referral Summary/);
-  assert.match(route, /Referred Creators/);
-  assert.match(route, /data-label="Referred By"/);
+  assert.match(route, /admin\.generated\.creators\.referral_relationship_8c62ec5/);
+  assert.match(route, /admin\.generated\.creators\.direct_no_referral_e62b1d9/);
+  assert.match(route, /admin\.generated\.creators\.referral_code_used_5791280/);
+  assert.match(route, /admin\.generated\.creators\.current_referrer_code_de8cdae/);
+  assert.match(route, /admin\.generated\.creators\.referral_summary_3985097/);
+  assert.match(route, /admin\.generated\.creators\.referred_creators_866cf1d/);
+  assert.match(route, /data-label=\{t\("admin\.generated\.creators\.referred_by_b47f784"\)\}/);
   assert.match(route, /\/app\/creators\?creator=\$\{creator\.id\}/);
   assert.match(styles, /Phase 5 referral admin visibility/);
   assert.match(styles, /\.creator-referral-chip/);
@@ -88,17 +88,20 @@ test("referrer detail summary uses canonical creator relationship counts", () =>
 test("Phase 7 admin referrals show read-only financial dashboard totals", () => {
   const route = readFileSync("app/routes/app.referrals.tsx", "utf8");
 
-  assert.match(route, /Referral Transactions/);
-  assert.match(route, /Base Earning/);
-  assert.match(route, /Rate/);
-  assert.match(route, /Amount/);
-  assert.match(route, /By Referrer/);
-  assert.match(route, /By Referred Creator/);
+  assert.match(route, /admin\.generated\.referrals\.referral_transactions_e9fb7ec/);
+  assert.match(route, /admin\.generated\.referrals\.base_earning_211041f/);
+  assert.match(route, /admin\.generated\.referrals\.rate_3a9c736/);
+  assert.match(route, /admin\.generated\.referrals\.amount_43dc853/);
+  assert.match(route, /admin\.generated\.referrals\.by_referrer_5fdf42b/);
+  assert.match(route, /admin\.generated\.referrals\.by_referred_creator_3c85686/);
   assert.match(route, /totalsLabel\(financial\.summary\.totals, "final"\)/);
   assert.match(route, /totalsLabel\(financial\.summary\.totals, "original"\)/);
   assert.match(route, /totalsLabel\(creator\.totals, "adjustments"\)/);
   assert.match(route, /earning\.creatorSale\?\.id/);
-  assert.match(route, /adminReferralEarningsSummary\(session\.shop, \{ page: earningsPage, pageSize: 25 \}\)/);
+  assert.match(
+    route,
+    /adminReferralEarningsSummary\(session\.shop, \{\s*page: earningsPage,\s*pageSize: 25,?\s*\}\)/,
+  );
   assert.doesNotMatch(route, /name="referralEarningsLaunchAt"|Activate Referral Earnings|activation\/edit/i);
 });
 
@@ -122,12 +125,12 @@ test("Phase 7 creator admin detail includes referral financial summaries", () =>
 
   assert.match(route, /referralFinancialsForCreatorAdmin/);
   assert.match(route, /referralEarningsGeneratedByCreator/);
-  assert.match(route, /Referrer Financial Summary/);
-  assert.match(route, /Referral Generated For Referrer/);
-  assert.match(route, /Recent Referral Earnings/);
-  assert.match(route, /Original 2%/);
-  assert.match(route, /Final Entitlement/);
-  assert.match(route, /Direct creators do not generate referrer financials/);
+  assert.match(route, /admin\.generated\.creators\.referrer_financial_summary_9f7ffd3/);
+  assert.match(route, /admin\.generated\.creators\.referral_generated_for_referrer_81cba86/);
+  assert.match(route, /admin\.generated\.creators\.recent_referral_earnings_ff47494/);
+  assert.match(route, /admin\.generated\.creators\.original_2_9831b23/);
+  assert.match(route, /admin\.generated\.creators\.final_entitlement_7d7767e/);
+  assert.match(route, /admin\.generated\.creators\.direct_creators_do_not_generate_referrer_financials_92fc9cd/);
   assert.doesNotMatch(route, /Change Referrer|Edit Referrer|name="referredByCreatorId"/);
 });
 

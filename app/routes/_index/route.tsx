@@ -2,6 +2,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { redirect, Form, useLoaderData } from "react-router";
 
 import { login } from "../../shopify.server";
+import { useLocalization } from "../../localization";
 
 import styles from "./styles.module.css";
 
@@ -16,34 +17,43 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export default function App() {
+  const { t } = useLocalization();
   const { showForm } = useLoaderData<typeof loader>();
 
   return (
     <div className={styles.index}>
       <div className={styles.content}>
-        <div className={styles.mark} aria-hidden="true">CH</div>
+        <div className={styles.mark} aria-hidden="true">
+          CH
+        </div>
         <p className={styles.eyebrow}>CUSTOM HOUSE CREATOR</p>
-        <h1 className={styles.heading}>Creator marketplace management</h1>
-        <p className={styles.text}>
-          A secure workspace for creator applications, approvals, collections,
-          profiles, and design submissions.
-        </p>
+        <h1 className={styles.heading}>{t("auth.marketplaceManagement")}</h1>
+        <p className={styles.text}>{t("auth.workspaceDescription")}</p>
         {showForm && (
           <Form className={styles.form} method="post" action="/auth/login">
             <label className={styles.label}>
-              <span>Shop domain</span>
+              <span>{t("auth.shopDomain")}</span>
               <input className={styles.input} type="text" name="shop" />
-              <small>Example: your-store.myshopify.com</small>
+              <small>{t("auth.shopExample")}</small>
             </label>
             <button className={styles.button} type="submit">
-              Log in
+              {t("auth.logIn")}
             </button>
           </Form>
         )}
         <ul className={styles.list}>
-          <li><strong>Creator operations</strong><span>Review applications and manage creator status safely.</span></li>
-          <li><strong>Shopify connected</strong><span>Keep creator profiles, customer tags, and collections synchronized.</span></li>
-          <li><strong>Production ready</strong><span>Built for secure embedded administration and storefront access.</span></li>
+          <li>
+            <strong>{t("auth.creatorOperations")}</strong>
+            <span>{t("auth.creatorOperationsText")}</span>
+          </li>
+          <li>
+            <strong>{t("auth.shopifyConnected")}</strong>
+            <span>{t("auth.shopifyConnectedText")}</span>
+          </li>
+          <li>
+            <strong>{t("auth.productionReady")}</strong>
+            <span>{t("auth.productionReadyText")}</span>
+          </li>
         </ul>
       </div>
     </div>

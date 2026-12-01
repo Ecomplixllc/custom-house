@@ -572,7 +572,7 @@ test("creator order admin routes are admin-only and public routes do not expose 
   assert.match(detail, /creator_order_detail_loader/);
   assert.match(detail, /shopifyOrderAdminDetails/);
   assert.match(detail, /creatorProductionMetadataFromAttributes/);
-  assert.match(detail, /Open Shopify Order/);
+  assert.match(detail, /admin\.generated\.creator_orders_id\.open_shopify_order_29fbb82/);
   assert.match(detail, /production-file\?format=pdf/);
   assert.match(detail, /production-file\?format=png/);
   assert.match(detail, /downloadCreatorProductionFile/);
@@ -667,12 +667,12 @@ test("creator order admin keeps primary UI human-friendly and diagnostics collap
   const ordersService = readFileSync("app/services/creator-orders.server.ts", "utf8");
 
   assert.match(index, /creatorOrderVariantLabel/);
-  assert.match(index, /orderName: item\.shopifyOrderName/);
+  assert.match(index, /orderName:\s*item\.shopifyOrderName/);
   assert.match(index, /creator-order-metrics/);
   assert.match(index, /creator-status-tabs/);
   assert.doesNotMatch(index, /variantTitleSnapshot \|\| "Default"/);
   assert.match(detail, /<details className="creator-admin-details creator-admin-panel">/);
-  assert.match(detail, /Customer details are managed in Shopify/);
+  assert.match(detail, /admin\.generated\.creator_orders_id\.customer_details_are_managed_in_shopify_7d80384/);
   assert.match(detail, /legalActions\.map/);
   assert.match(detail, /Download PDF/);
   assert.match(detail, /Download PNG Package/);

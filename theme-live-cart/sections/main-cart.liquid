@@ -967,7 +967,7 @@
 
       <form class="customhouse-cart__form" action="{{ routes.cart_url }}" method="post" novalidate>
         <div class="customhouse-cart__layout">
-          <div class="customhouse-cart__items-card customhouse-cart__card" aria-label="Cart items">
+          <div class="customhouse-cart__items-card customhouse-cart__card" aria-label="{{ 'customhouse.cart_items' | t | escape }}">
             <div class="customhouse-cart__items-list">
               {% for item in cart.items %}
                 {% liquid
@@ -1101,18 +1101,18 @@
                       <ul class="customhouse-cart__properties customhouse-cart__properties--production">
                         {% if customhouse_production_label != blank %}
                           <li class="customhouse-cart__property">
-                            <span class="customhouse-cart__property-name">Printing method:</span>
+                            <span class="customhouse-cart__property-name">{{ 'customhouse.printing_method' | t }}</span>
                             {{ customhouse_production_label | escape }}
                           </li>
                         {% endif %}
                         {% if is_customhouse_production_fee %}
                           <li class="customhouse-cart__property">
-                            <span class="customhouse-cart__property-name">Printing charge:</span>
+                            <span class="customhouse-cart__property-name">{{ 'customhouse.printing_charge' | t }}</span>
                             {{ customhouse_fee_unit_price | money }}/item
                           </li>
                         {% elsif customhouse_printing_charge != blank %}
                           <li class="customhouse-cart__property">
-                            <span class="customhouse-cart__property-name">Printing charge:</span>
+                            <span class="customhouse-cart__property-name">{{ 'customhouse.printing_charge' | t }}</span>
                             {{ customhouse_printing_charge | escape }}
                           </li>
                         {% endif %}
@@ -1138,13 +1138,13 @@
                       <span class="customhouse-cart__price">{{ item.final_line_price | money }}</span>
                     </div>
 
-                    <div class="customhouse-cart__quantity" aria-label="Quantity for {{ item.product.title | escape }}">
+                    <div class="customhouse-cart__quantity" aria-label="{{ 'customhouse.quantity_for' | t: title: item.product.title | escape }}">
                       <a
                         class="customhouse-cart__quantity-button"
                         href="{{ routes.cart_change_url }}?line={{ line_index }}&quantity={{ previous_quantity }}"
                         data-customhouse-cart-action="quantity"
                         data-quantity="{{ previous_quantity }}"
-                        aria-label="Decrease quantity for {{ item.product.title | escape }}"
+                        aria-label="{{ 'customhouse.decrease_quantity_for' | t: title: item.product.title | escape }}"
                       >
                         -
                       </a>
@@ -1154,7 +1154,7 @@
                         href="{{ routes.cart_change_url }}?line={{ line_index }}&quantity={{ next_quantity }}"
                         data-customhouse-cart-action="quantity"
                         data-quantity="{{ next_quantity }}"
-                        aria-label="Increase quantity for {{ item.product.title | escape }}"
+                        aria-label="{{ 'customhouse.increase_quantity_for' | t: title: item.product.title | escape }}"
                       >
                         +
                       </a>
@@ -1165,7 +1165,7 @@
                       href="{{ item.url_to_remove }}"
                       data-customhouse-cart-action="remove"
                       data-quantity="0"
-                      aria-label="Remove {{ item.product.title | escape }}"
+                      aria-label="{{ 'customhouse.remove_product' | t: title: item.product.title | escape }}"
                     >
                       <svg class="customhouse-cart__remove-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="M3 6h18"></path>
@@ -1223,7 +1223,7 @@
               </div>
             {% endif %}
 
-            <ul class="customhouse-cart__trust-list" aria-label="Checkout benefits">
+            <ul class="customhouse-cart__trust-list" aria-label="{{ 'customhouse.checkout_benefits' | t | escape }}">
               {% if section.settings.trust_note_1 != blank %}
                 <li class="customhouse-cart__trust-item">{{ section.settings.trust_note_1 | escape }}</li>
               {% endif %}
