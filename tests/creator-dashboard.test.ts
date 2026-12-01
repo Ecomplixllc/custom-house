@@ -14,6 +14,7 @@ import {
   completeCreatorFinalSubmission,
   configureCreatorPitchPrintLabels,
   createCreatorDraftAutosaveController,
+  loadCreatorPitchPrintLocalization,
   loadDashboardState,
   normalizePitchPrintLocale,
   normalizeCreatorSetupEvent,
@@ -195,29 +196,70 @@ test("creator dashboard does not retry authentication failures", async () => {
   assert.equal(requests, 1);
 });
 
-test("creator PitchPrint labels use Swedish by default and preserve explicit English", () => {
-  const clientGlobal = {
+test("creator PitchPrint loads the shared catalog and applies Swedish before preserving explicit English", async () => {
+  const root = {
+    dataset: {
+      pitchprintLocalizationSrc: new URL(
+        "../extensions/customhouse-creator-storefront/assets/customhouse-pitchprint-language.js",
+        import.meta.url,
+      ).href,
+    },
+  } as unknown as HTMLElement;
+  const localization = await loadCreatorPitchPrintLocalization(root);
+  const clientGlobal: any = {
     langEdits: {
       button_label_cancel: "Keep editing",
       confirm: "Old label",
+      modules: { merchant: { enabled: true } },
     },
   };
 
-  configureCreatorPitchPrintLabels(clientGlobal);
+  configureCreatorPitchPrintLabels(clientGlobal, "sv-SE", localization);
 
-  assert.deepEqual(clientGlobal.langEdits, {
-    button_label_cancel: "Keep editing",
-    submit_tip: "SKICKA IN DESIGN",
-    finish_message: "Så här kommer din design att se ut. Vill du skicka in den för granskning nu?",
-    confirm_design: "Skicka in design",
-    confirm: "Skicka in design",
-  });
-  configureCreatorPitchPrintLabels(clientGlobal, "en-US");
-  assert.equal(clientGlobal.langEdits.submit_tip, "SUBMIT DESIGN");
-  assert.equal(clientGlobal.langEdits.confirm, "Submit Design");
+  assert.equal(clientGlobal.langCode, "sv");
+  assert.equal(clientGlobal.langEdits.button_label_cancel, "Avbryt");
+  assert.equal(clientGlobal.langEdits.preview, "Förhandsgranska");
+  assert.equal(clientGlobal.langEdits.upload_computer, "Dator");
+  assert.equal(clientGlobal.langEdits.modules.merchant.enabled, true);
+  assert.equal(clientGlobal.langEdits.submit_tip, "SKICKA IN DESIGN");
+  assert.equal(
+    clientGlobal.langEdits.finish_message,
+    "Så här kommer din design att se ut. Vill du skicka in den för granskning nu?",
+  );
+  assert.equal(clientGlobal.langEdits.confirm_design, "Skicka in design");
+  assert.equal(clientGlobal.langEdits.confirm, "Skicka in design");
+
+  const englishClient: any = { langEdits: { merchant_label: "Keep me" } };
+  configureCreatorPitchPrintLabels(englishClient, "en-US", localization);
+  assert.equal(englishClient.langCode, "en");
+  assert.equal(englishClient.langEdits.merchant_label, "Keep me");
+  assert.equal(englishClient.langEdits.preview, undefined);
+  assert.equal(englishClient.langEdits.submit_tip, "SUBMIT DESIGN");
+  assert.equal(englishClient.langEdits.confirm, "Submit Design");
+
   assert.equal(normalizePitchPrintLocale("sv-SE"), "sv");
   assert.equal(normalizePitchPrintLocale("en_GB"), "en");
   assert.equal(normalizePitchPrintLocale("de-DE"), "sv");
+});
+
+test("creator PitchPrint Liquid provides the exact language asset and loads it before client construction", () => {
+  assert.match(
+    block,
+    /assign creator_pitchprint_localization_url = 'customhouse-pitchprint-language\.js' \| asset_url/,
+  );
+  assert.match(
+    block,
+    /data-pitchprint-localization-src="\{\{ creator_pitchprint_localization_url \}\}"/,
+  );
+  const loadIndex = script.indexOf("loadCreatorPitchPrintLocalization(root)");
+  const configureMatch = script.match(
+    /configureCreatorPitchPrintLabels\(\s*window\.PPCLIENT,\s*document\.documentElement\.lang,\s*pitchPrintLocalization,?\s*\)/,
+  );
+  const configureIndex = configureMatch?.index ?? -1;
+  const constructIndex = script.indexOf("const client = new Client({");
+  assert.ok(loadIndex >= 0);
+  assert.ok(configureIndex > loadIndex);
+  assert.ok(constructIndex > configureIndex);
 });
 
 function cssMediaBlockAfterComment(
@@ -748,7 +790,10 @@ test("creator dashboard submits final designs and confirms refreshed My Products
   assert.match(script, /openSubmitFeedbackModal\(root, \{ success: true \}\)/);
   assert.match(script, /openSubmitFeedbackModal\(root, \{ success: false, message \}\)/);
   assert.match(script, /if \(!hasFinalSubmitIntent\(product, token\)\) \{[\s\S]*handlePitchPrintDraftSessionSaved[\s\S]*return;/s);
-  assert.match(script, /configureCreatorPitchPrintLabels\(window\.PPCLIENT, document\.documentElement\.lang\)/);
+  assert.match(
+    script,
+    /configureCreatorPitchPrintLabels\(\s*window\.PPCLIENT,\s*document\.documentElement\.lang,\s*pitchPrintLocalization,?\s*\)/,
+  );
   assert.match(script, /submit_tip: language === "en" \? dashboardTranslate\("creator_dashboard_extended\.design_tool_submit_design_/);
   assert.match(script, /confirm_design: language === "en" \? dashboardTranslate\("creator_dashboard_extended\.design_review_submit_design_/);
   assert.match(script, /confirm: language === "en" \? dashboardTranslate\("creator_dashboard_extended\.design_review_submit_design_/);

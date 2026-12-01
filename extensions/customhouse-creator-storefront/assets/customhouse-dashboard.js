@@ -2763,9 +2763,55 @@ export function normalizePitchPrintLocale(value) {
     : "sv";
 }
 
-export function configureCreatorPitchPrintLabels(clientGlobal, locale = "sv") {
+let creatorPitchPrintLocalizationPromise = null;
+let creatorPitchPrintLocalizationUrl = null;
+
+export async function loadCreatorPitchPrintLocalization(root) {
+  const configuredUrl = root?.dataset?.pitchprintLocalizationSrc;
+  if (!configuredUrl) {
+    throw new Error("PitchPrint localization asset URL is missing.");
+  }
+  const baseUrl =
+    typeof document !== "undefined" && document.baseURI
+      ? document.baseURI
+      : import.meta.url;
+  const resolvedUrl = new URL(configuredUrl, baseUrl).href;
+  if (
+    creatorPitchPrintLocalizationPromise &&
+    creatorPitchPrintLocalizationUrl === resolvedUrl
+  ) {
+    return creatorPitchPrintLocalizationPromise;
+  }
+  creatorPitchPrintLocalizationUrl = resolvedUrl;
+  creatorPitchPrintLocalizationPromise = import(resolvedUrl).then(() => {
+    const host = typeof window !== "undefined" ? window : globalThis;
+    const localization = host.CustomHousePitchPrintLocalization;
+    if (
+      !localization ||
+      typeof localization.apply !== "function" ||
+      typeof localization.normalizeLocale !== "function"
+    ) {
+      throw new Error("PitchPrint localization asset is invalid.");
+    }
+    return localization;
+  });
+  return creatorPitchPrintLocalizationPromise;
+}
+
+export function configureCreatorPitchPrintLabels(
+  clientGlobal,
+  locale = "sv",
+  localization = null,
+) {
   if (!clientGlobal || typeof clientGlobal !== "object") return;
   const language = normalizePitchPrintLocale(locale);
+  const host = typeof window !== "undefined" ? window : globalThis;
+  const localizationApi = localization || host.CustomHousePitchPrintLocalization;
+  if (localizationApi && typeof localizationApi.apply === "function") {
+    localizationApi.apply(clientGlobal, language);
+  } else {
+    clientGlobal.langCode = language;
+  }
   const existing = clientGlobal.langEdits && typeof clientGlobal.langEdits === "object"
     ? clientGlobal.langEdits
     : {};
@@ -3541,9 +3587,10 @@ function bindPitchPrintManager(root) {
         projectIdLength: projectId.length,
         mode,
       });
-      const [Client, identity] = await Promise.all([
+      const [Client, identity, pitchPrintLocalization] = await Promise.all([
         loadPitchPrintClient(root),
         requestPitchPrintIdentity(),
+        loadCreatorPitchPrintLocalization(root),
         ensurePitchPrintBaseProductConfig(root, product),
       ]);
       if (token !== manager.token) return;
@@ -3559,7 +3606,11 @@ function bindPitchPrintManager(root) {
       });
       window.PPCLIENT ||= {};
       window.PPCLIENT.userAccountPath = "/pages/creator-dashboard";
-      configureCreatorPitchPrintLabels(window.PPCLIENT, document.documentElement.lang);
+      configureCreatorPitchPrintLabels(
+        window.PPCLIENT,
+        document.documentElement.lang,
+        pitchPrintLocalization,
+      );
       bindCreatorSetupWindowEvents(product, token);
       const client = new Client({
         ...clientOptions,
