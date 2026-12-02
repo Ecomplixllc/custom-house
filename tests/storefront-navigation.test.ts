@@ -27,6 +27,11 @@ test("published theme owns storefront header navigation and footer", () => {
   assert.match(navigation, /for link in navigation_links/);
   assert.match(navigation, /link\.title/);
   assert.match(navigation, /link\.url/);
+  assert.doesNotMatch(navigation, /item_translation_key|item_label/);
+  assert.match(
+    navigation,
+    /<span>{{ link\.title }}<\/span>[\s\S]*>{{ link\.title }}<\/a>/,
+  );
   assert.match(footer, /section\.blocks/);
 });
 

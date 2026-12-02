@@ -18,7 +18,6 @@
     assign item_url = link.url
     assign item_key = link.handle
     assign is_current = link.current | default: link.active
-    assign item_translation_key = blank
 
     if item_url == routes.root_url or item_url == '/'
       assign item_key = 'home'
@@ -41,32 +40,6 @@
       assign item_key = 'contact'
     elsif item_url contains '/pages/become-a-creator'
       assign item_key = 'become-creator'
-    endif
-
-    case item_key
-      when 'home'
-        assign item_translation_key = 'customhouse.nav_home'
-      when 'creator-content', 'creator-community'
-        assign item_translation_key = 'customhouse.nav_creator_community'
-      when 't-shirts'
-        assign item_translation_key = 'customhouse.nav_t_shirts'
-      when 'hoodies'
-        assign item_translation_key = 'customhouse.nav_hoodies'
-      when 'design-selv'
-        assign item_translation_key = 'customhouse.nav_design_self'
-      when 'inspiration'
-        assign item_translation_key = 'customhouse.nav_inspiration'
-      when 'design-your-own'
-        assign item_translation_key = 'customhouse.nav_design_your_own'
-      when 'contact'
-        assign item_translation_key = 'customhouse.nav_contact'
-      when 'become-creator', 'become-a-creator', 'bli-en-creator'
-        assign item_translation_key = 'customhouse.nav_become_creator'
-    endcase
-
-    assign item_label = link.title
-    if item_translation_key != blank
-      assign item_label = item_translation_key | t
     endif
   %}
   {% if variant == 'mobile' %}
@@ -105,9 +78,9 @@
           {% endcase %}
         </svg>
       </span>
-      <span>{{ item_label }}</span>
+      <span>{{ link.title }}</span>
     </a>
   {% else %}
-    <a href="{{ item_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item_label }}</a>
+    <a href="{{ item_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ link.title }}</a>
   {% endif %}
 {% endfor %}
