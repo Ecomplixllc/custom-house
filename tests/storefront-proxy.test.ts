@@ -196,6 +196,9 @@ test("public creator collection exposes basic share controls without Instagram d
   assert.match(source, /data-customhouse-share-platform="linkedin"/);
   assert.match(source, /copyLink: "Copy link"/);
   assert.match(source, /copyLink: "Kopiera länk"/);
+  assert.match(source, /premiumQualityText: "Utvalda produkter med högkvalitativa tryck\."/);
+  assert.match(source, /worldwideShipping: "Säkra leveranser"/);
+  assert.match(source, /customMadeText: "För dig, 100%du\."/);
   assert.match(source, /data-customhouse-share-instagram-copy/);
   assert.match(source, /navigator\.share/);
   assert.match(source, /\.customhouse-public-hero\{position:relative;z-index:2;[^}]*overflow:visible/);

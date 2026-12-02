@@ -108,6 +108,50 @@ test("Creator Dashboard locale dictionaries have exact semantic-key parity", () 
   );
 });
 
+test("Creator Dashboard uses the client-approved Swedish wording", () => {
+  const catalogs = readDashboardCatalogs();
+  const swedish = catalogs.sv as Record<string, string>;
+  const expected = {
+    "creator_dashboard.dashboard": "Kontrolpanel",
+    "creator_dashboard.referrals": "Värvningar",
+    "creator_dashboard.cta_description":
+      "Förvandla dina idéer till fantastiska produkter och få ersättning på varje försäljning.",
+    "creator_dashboard_extended.navigation_and_access_dashboard_94c32e":
+      "Kontrolpanel",
+    "creator_dashboard_extended.navigation_and_access_referrals_53b1ed":
+      "Värvningar",
+    "creator_dashboard_extended.navigation_and_access_turn_your_ideas_into_amazing_products_and_earn_2e79da":
+      "Förvandla dina idéer till fantastiska produkter och få ersättning på varje försäljning.",
+    "creator_dashboard_extended.dashboard_overview_invite_creators_and_earn_a_2_referral_bonus_a2b2a0":
+      "Bjud in Creators och tjäna en Värvningsbonus på 2 %",
+    "creator_dashboard_extended.dashboard_overview_share_your_referral_link_and_earn_2_of_141c4c":
+      "Dela din värvningslänk och tjäna 2 % av kvalificerade intäkter från värvade Creators.",
+    "creator_dashboard_extended.notifications_banner_and_sharing_copy_the_referral_link_manually_fc8de2":
+      "Kopiera värvningslänken manuellt.",
+    "creator_dashboard_extended.products_manage_your_designs_review_status_and_published_products_f679fe":
+      "Hantera dina designs, granska status och publicerade produkter.",
+    "creator_dashboard_extended.referrals_referrals_62ead6": "Värvningar",
+    "creator_dashboard_extended.referrals_share_your_referral_link_and_earn_2_of_c33d73":
+      "Dela din värvningslänk och tjäna 2 % av kvalificerade intäkter från värvade Creators.",
+    "creator_dashboard_extended.referrals_invite_creators_and_earn_a_2_referral_bonus_a02a16":
+      "Bjud in Creators och tjäna en värvningsbonus på 2 %",
+    "creator_dashboard_extended.referrals_referred_creators_1f662b":
+      "värvade Creators",
+    "creator_dashboard_extended.referrals_no_referred_creators_have_generated_referral_earnings_yet_015f6a":
+      "Inga värvade Creators har genererat hänvisningsintäkter ännu.",
+    "creator_dashboard_extended.referrals_earning_history_7a538d":
+      "Ersättningshistoria",
+    "creator_dashboard_extended.sales_and_earnings_track_your_all_time_sales_earnings_orders_and_6f51df":
+      "Spåra din försäljningshistoria, intäkter, beställningar och senaste aktivitet.",
+    "creator_dashboard_extended.sales_and_earnings_all_time_6436f1":
+      "Full historik",
+  };
+
+  for (const [key, value] of Object.entries(expected)) {
+    assert.equal(swedish[key], value, key);
+  }
+});
+
 test("Creator Dashboard localization stays within Shopify extension limits", () => {
   const extensionRoot = new URL(
     "../extensions/customhouse-creator-storefront/",
@@ -312,9 +356,9 @@ test("custom Shopify theme locale dictionaries have exact key parity", () => {
     Object.keys(english.customhouse).sort(),
   );
 
-  assert.equal(swedish.customhouse.nav_creator_community, "Kreatörsgemenskap");
-  assert.equal(swedish.customhouse.nav_become_creator, "Bli kreatör");
-  assert.equal(swedish.customhouse.creator_dashboard, "Kreatörspanel");
+  assert.equal(swedish.customhouse.nav_creator_community, "Creator Community");
+  assert.equal(swedish.customhouse.nav_become_creator, "Bli Creator");
+  assert.equal(swedish.customhouse.creator_dashboard, "CREATORPANEL");
   assert.equal(swedish.customhouse.related_heading, "Mer från|Custom House");
   assert.equal(
     swedish.customhouse.related_subheading,
