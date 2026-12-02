@@ -830,7 +830,8 @@ test("Creator Content is added to theme navigation without duplicating merchant 
   assert.match(primaryNavigation, /variant == 'mobile'/);
   assert.match(primaryNavigation, /request_path contains '\/apps\/customhouse\/creators\/'/);
   assert.match(customHeader, /gap:\s*clamp\(14px, 1\.8vw, 28px\)/);
-  assert.match(customHeader, /font-size:\s*clamp\(11px, 0\.72vw, 13px\)/);
+  assert.match(customHeader, /font-size:\s*clamp\(14px, 1\.25vw, 19px\)/);
+  assert.match(customHeader, /font-weight:\s*900/);
   assert.match(desktopHeader, /font-size:\s*min\(var\(--menu-top-level-font-size-desktop\), 13px\)/);
 });
 
