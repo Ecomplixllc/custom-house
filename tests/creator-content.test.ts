@@ -1082,6 +1082,30 @@ test("Creator Content renderer provides responsive real-data discovery without c
   assert.match(markup, /data-creator-content-page-prev/);
   assert.match(markup, /data-creator-content-page-next/);
   assert.match(markup, /data-creator-content-page-status[^>]*aria-live="polite"/);
+  assert.match(
+    markup,
+    /customhouse-creator-content__pagination-pages is-single-page/,
+  );
+  assert.match(
+    markup,
+    /paginationPages\.classList\.toggle\("is-single-page", model\.pageCount <= 1\)/,
+  );
+  assert.match(
+    markup,
+    /@media\(max-width:767px\)\{\.customhouse-creator-content__pagination\{grid-template-columns:44px minmax\(0,1fr\) 44px;[^}]*border-radius:14px/,
+  );
+  assert.match(
+    markup,
+    /\.customhouse-creator-content__pagination-pages\.is-single-page\{display:none\}/,
+  );
+  assert.match(
+    markup,
+    /\.customhouse-creator-content__pagination-status\{display:flex;grid-column:2;grid-row:1;[^}]*height:44px;[^}]*border-radius:11px/,
+  );
+  assert.match(
+    markup,
+    /\.customhouse-creator-content__pagination>\[data-creator-content-page-prev\],\.customhouse-creator-content__pagination>\[data-creator-content-page-next\]\{[^}]*width:44px;[^}]*font-size:0\}/,
+  );
   assert.doesNotMatch(markup, /data-creator-content-load-more|>LOAD MORE</);
   assert.match(markup, /new DOMParser\(\)/);
   assert.match(markup, /fetch\(pageUrl\.toString\(\)/);
