@@ -244,6 +244,13 @@ function storefrontCopy(locale: AppLocale) {
         collectionControls: "Collection controls",
         price: "Price",
         allPrices: "All prices",
+        filter: "Filters",
+        productType: "Product type",
+        allProducts: "All products",
+        clearFilters: "Clear all",
+        priceLowHigh: "Price: Low to high",
+        priceHighLow: "Price: High to low",
+        noMatchingProducts: "No products match this filter.",
         mostRelevant: "Most relevant",
         instagramCopy: "for Instagram",
         shareFallback: "Shop this CustomHouse Creator collection.",
@@ -310,6 +317,13 @@ function storefrontCopy(locale: AppLocale) {
         collectionControls: "Kontroller för kollektionen",
         price: "Pris",
         allPrices: "Alla priser",
+        filter: "Filter",
+        productType: "Produkttyp",
+        allProducts: "Alla produkter",
+        clearFilters: "Rensa alla",
+        priceLowHigh: "Pris: Lågt till högt",
+        priceHighLow: "Pris: Högt till lågt",
+        noMatchingProducts: "Inga produkter matchar det här filtret.",
         mostRelevant: "Mest relevant",
         instagramCopy: "för Instagram",
         shareFallback: "Upptäck denna CustomHouse Creator-kollektion.",
@@ -745,16 +759,32 @@ function publicCss() {
     .customhouse-public-service strong{display:block;color:#fff;font-size:.78rem;text-transform:uppercase}
     .customhouse-public-service span{display:block;color:var(--ch-muted);font-size:.83rem;margin-top:.18rem}
     .customhouse-public-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.1rem}
-    .customhouse-public-filter,.customhouse-public-sort{min-width:132px;border:1px solid var(--ch-border);border-radius:8px;background:rgba(255,255,255,.045);padding:.78rem .95rem;color:#fff;font-weight:850}
-    .customhouse-public-filter small{display:block;color:#fff;font-size:.66rem;text-transform:uppercase}
-    .customhouse-public-filter span{display:flex;justify-content:space-between;color:var(--ch-muted);font-size:.86rem;margin-top:.25rem}
+    .customhouse-public-filter,.customhouse-public-sort{min-width:132px;border:1px solid var(--ch-border);border-radius:8px;background:rgba(255,255,255,.045);color:#fff;font-weight:850}
+    .customhouse-public-filter{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.7rem .9rem;cursor:pointer}
+    .customhouse-public-filter:hover,.customhouse-public-filter[aria-expanded=true]{border-color:var(--ch-service);background:rgba(200,255,0,.07)}
+    .customhouse-public-filter .material-symbols-outlined{color:var(--ch-service);font-size:1.15rem}
+    .customhouse-public-filter-count{display:grid;min-width:20px;height:20px;place-items:center;border-radius:999px;background:var(--ch-primary);color:#fff;font-size:.68rem}
+    .customhouse-public-filter-count[hidden]{display:none}
     .customhouse-public-toolbar-right{display:flex;align-items:center;gap:.65rem}
-    .customhouse-public-sort{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:180px}
+    .customhouse-public-sort{position:relative;display:flex;align-items:center;min-width:210px;min-height:46px;padding:0}
+    .customhouse-public-sort select{width:100%;height:44px;appearance:none;border:0;outline:0;background:transparent;color:#fff;padding:0 2.6rem 0 .95rem;font:inherit;cursor:pointer}
+    .customhouse-public-sort select option{background:#111216;color:#fff}
+    .customhouse-public-sort .material-symbols-outlined{position:absolute;right:.75rem;color:var(--ch-service);pointer-events:none}
     .customhouse-public-view{display:flex;border:1px solid var(--ch-border);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.04)}
     .customhouse-public-view span{display:grid;place-items:center;width:44px;height:44px;color:#b9bdc8}
     .customhouse-public-view span:first-child{background:var(--ch-primary);color:#fff}
+    .customhouse-public-filter-panel{display:grid;gap:.8rem;margin:-.25rem 0 1rem;padding:1rem;border:1px solid var(--ch-border);border-radius:8px;background:#111216}
+    .customhouse-public-filter-panel[hidden]{display:none}
+    .customhouse-public-filter-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .customhouse-public-filter-head strong{font-size:.76rem;text-transform:uppercase}
+    .customhouse-public-filter-clear{border:0;background:transparent;color:var(--ch-service);font-size:.7rem;font-weight:900;cursor:pointer}
+    .customhouse-public-filter-options{display:flex;flex-wrap:wrap;gap:.5rem}
+    .customhouse-public-filter-options button{min-height:34px;border:1px solid var(--ch-border);border-radius:999px;background:#17181d;color:#fff;padding:.45rem .8rem;font-size:.72rem;font-weight:850;cursor:pointer}
+    .customhouse-public-filter-options button:hover,.customhouse-public-filter-options button[aria-pressed=true]{border-color:var(--ch-service);background:rgba(200,255,0,.08);color:var(--ch-service)}
     .customhouse-public-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .customhouse-public-grid>.customhouse-public-empty--filtered{grid-column:1/-1;padding:2rem 1rem;text-align:center}
     .customhouse-public-card{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid rgba(255,255,255,.11);border-radius:8px;background:linear-gradient(150deg,rgba(255,255,255,.04),rgba(0,0,0,.92));overflow:hidden;text-decoration:none;color:#fff;min-width:0}
+    .customhouse-public-card[hidden]{display:none}
     .customhouse-public-card-favorite{position:absolute;right:.8rem;top:.8rem;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(138,44,255,.8);border-radius:999px;background:rgba(0,0,0,.5);color:var(--ch-primary);z-index:1}
     .customhouse-public-card-media{display:grid;place-items:center;aspect-ratio:1/1;background:linear-gradient(145deg,rgba(255,255,255,.08),#101012 46%,#080809);overflow:hidden}
     .customhouse-public-card img,.customhouse-product-media img{width:100%;height:100%;object-fit:cover}
@@ -832,6 +862,7 @@ function publicCss() {
     @media(max-width:1100px){.customhouse-public-grid,.customhouse-more__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.customhouse-public-services{grid-template-columns:repeat(2,minmax(0,1fr))}.customhouse-public-service:nth-child(3){border-left:0;border-top:1px solid var(--ch-border)}.customhouse-public-service:nth-child(4){border-top:1px solid var(--ch-border)}}
     @media(max-width:900px){.customhouse-header{--customhouse-header-height:82px;--customhouse-header-pad-x:clamp(14px,4vw,34px)}.customhouse-header__inner{grid-template-columns:1fr auto;min-height:var(--customhouse-header-height)}.customhouse-header__nav,.customhouse-header__profile-link{display:none}.customhouse-header__menu-button{display:inline-grid}.customhouse-header__mark{width:58px;height:36px}.customhouse-header__wordmark{font-size:clamp(1.28rem,5vw,1.7rem)}.customhouse-header__icon{width:32px;height:32px}.customhouse-header__icon svg{width:26px;height:26px}.customhouse-public-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.customhouse-product-layout{grid-template-columns:1fr;gap:1.5rem}.customhouse-product-page{padding:1rem 0 2rem}.customhouse-product-gallery{display:flex;flex-direction:column-reverse;gap:.75rem}.customhouse-product-thumbs{display:flex;gap:.65rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.15rem}.customhouse-product-thumb{width:76px;min-width:76px;scroll-snap-align:start}.customhouse-service-row{grid-template-columns:1fr}.customhouse-service-row span+span{border-left:0;border-top:1px solid var(--ch-border)}.customhouse-more__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.customhouse-more__controls{gap:4rem}.customhouse-global-footer__inner{align-items:flex-start;flex-direction:column}.customhouse-global-footer__links{gap:10px 0}.customhouse-global-footer__links a{font-size:.86rem}.customhouse-global-footer__links a+a::before{margin:0 10px}}
     @media(max-width:760px){.customhouse-public-page,.customhouse-product-page{width:min(100vw - 1rem,1180px)}.customhouse-public-hero{min-height:auto;padding:1.35rem 1rem 1.5rem;border-radius:0 0 10px 10px}.customhouse-public-hero h1{font-size:clamp(2.5rem,15vw,4rem)}.customhouse-public-socials{gap:.45rem}.customhouse-public-social{width:36px;height:36px}.customhouse-public-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.customhouse-public-stat{min-width:0;padding:.6rem .58rem;gap:.45rem}.customhouse-public-stat-icon.material-symbols-outlined{font-size:1.6rem}.customhouse-public-share{align-items:stretch;flex-direction:column}.customhouse-public-share-toggle,.customhouse-public-share-copy{width:100%}.customhouse-public-share-menu{position:static;width:100%;margin-top:-.2rem}.customhouse-public-services{grid-template-columns:1fr}.customhouse-public-service+.customhouse-public-service{border-left:0;border-top:1px solid var(--ch-border)}.customhouse-public-service{padding:1.05rem}.customhouse-public-service-icon.material-symbols-outlined{font-size:1.7rem}.customhouse-public-toolbar{align-items:stretch;flex-direction:column}.customhouse-public-toolbar-right{width:100%;justify-content:space-between}.customhouse-public-filter,.customhouse-public-sort{width:100%;min-width:0}.customhouse-public-view{flex:0 0 auto}.customhouse-public-grid{grid-template-columns:1fr}.customhouse-product-panel h1{font-size:clamp(1.9rem,10vw,2.8rem)}.customhouse-product-media img{padding:1rem}.customhouse-option-pill{flex:1 1 auto}.customhouse-field--color .customhouse-option-pill{flex:0 1 calc(50% - .4rem)}.customhouse-more{padding:1.5rem .8rem 1rem}.customhouse-more__title::before,.customhouse-more__title::after{width:28px}.customhouse-more__grid{grid-template-columns:1fr}.customhouse-more__image{max-height:170px}.customhouse-more__card h3{font-size:.9rem}.customhouse-more__button{min-height:32px}}
+    @media(max-width:760px){.customhouse-public-hero{padding:1.1rem .85rem 1.2rem}.customhouse-public-share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.customhouse-public-share-toggle,.customhouse-public-share-copy{min-width:0;min-height:35px;padding:.5rem .55rem;font-size:.66rem}.customhouse-public-share-menu,.customhouse-public-share-status{grid-column:1/-1}.customhouse-public-services{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1rem}.customhouse-public-service+.customhouse-public-service{border-left:0;border-top:0}.customhouse-public-service:nth-child(even){border-left:1px solid var(--ch-border)}.customhouse-public-service:nth-child(n+3){border-top:1px solid var(--ch-border)}.customhouse-public-service{justify-content:flex-start;min-height:68px;gap:.5rem;padding:.65rem .55rem}.customhouse-public-service-icon.material-symbols-outlined{font-size:1.28rem}.customhouse-public-service strong{font-size:.62rem;line-height:1.15}.customhouse-public-service span{font-size:.66rem;line-height:1.2}.customhouse-public-toolbar{align-items:center;flex-direction:row;gap:.5rem;margin-bottom:.75rem}.customhouse-public-filter{width:auto;min-width:0;min-height:40px;flex:1;padding:.55rem .65rem;font-size:.72rem}.customhouse-public-toolbar-right{width:auto;min-width:0;flex:1}.customhouse-public-sort{width:100%;min-width:0;min-height:40px}.customhouse-public-sort select{height:38px;padding-left:.65rem;padding-right:2rem;font-size:.68rem}.customhouse-public-sort .material-symbols-outlined{right:.5rem;font-size:1rem}.customhouse-public-view{display:none}.customhouse-public-filter-panel{margin:-.15rem 0 .75rem;padding:.75rem}.customhouse-public-filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.customhouse-public-filter-options button{min-width:0;padding:.4rem .45rem;font-size:.65rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.customhouse-public-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.customhouse-public-card-favorite{right:.45rem;top:.45rem;width:28px;height:28px;font-size:1rem}.customhouse-public-card-media img{padding:.2rem}.customhouse-public-card-body{gap:.35rem;padding:.55rem}.customhouse-public-card h3{font-size:.78rem}.customhouse-public-card p{font-size:.68rem}.customhouse-public-card strong{font-size:.8rem}.customhouse-public-button{min-height:31px;font-size:.62rem}.customhouse-public-grid>.customhouse-public-empty--filtered{padding:1.25rem .5rem}}
     .customhouse-header{--customhouse-header-content-width:1600px;--customhouse-logo-width-desktop:390px;--customhouse-logo-mark-width-desktop:133px;--customhouse-logo-mark-height-desktop:47px;--customhouse-logo-wordmark-size-desktop:42px;--customhouse-logo-width-mobile:160px;--customhouse-logo-mark-width-mobile:54px;--customhouse-logo-mark-height-mobile:19px;--customhouse-logo-wordmark-size-mobile:17px;--customhouse-drawer-logo-width:170px;--customhouse-drawer-logo-mark-width:58px;--customhouse-drawer-logo-mark-height:20px;--customhouse-drawer-logo-wordmark-size:18px;--customhouse-drawer-menu-font-size:14px;--customhouse-header-height:132px;--customhouse-header-pad-x:clamp(24px,4.4vw,58px);--customhouse-header-text:#fff;position:relative;z-index:50;display:block;width:100%;color:var(--customhouse-header-text);background:#050505}
     .customhouse-header__inner{box-sizing:border-box;width:min(100%,var(--customhouse-header-content-width));margin-inline:auto;min-height:var(--customhouse-header-height);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(28px,4vw,54px);padding:22px var(--customhouse-header-pad-x) 12px}
     .customhouse-header__logo{--customhouse-logo-width:var(--customhouse-logo-width-desktop);--customhouse-logo-mark-width:var(--customhouse-logo-mark-width-desktop);--customhouse-logo-mark-height:var(--customhouse-logo-mark-height-desktop);--customhouse-logo-wordmark-size:var(--customhouse-logo-wordmark-size-desktop);display:inline-flex;align-items:center;gap:8px;width:var(--customhouse-logo-width);max-width:100%;min-width:0;line-height:1;filter:drop-shadow(0 2px 4px rgb(0 0 0 / .35))}
@@ -1742,9 +1773,22 @@ export function collectionHtml(input: {
     ? `Shop ${collectionName} on CustomHouse.`
     : `Upptäck ${collectionName} på CustomHouse.`;
   const shareTargets = collectionShareTargets(collectionPath, shareText);
+  const productTypes = Array.from(
+    new Set(
+      input.products
+        .map((product) => product.baseProductTitle.trim())
+        .filter(Boolean),
+    ),
+  ).sort((a, b) => a.localeCompare(b, locale));
+  const productTypeFilters = productTypes
+    .map(
+      (productType) =>
+        `<button type="button" data-customhouse-product-type="${escapeHtml(productType)}" aria-pressed="false">${escapeHtml(productType)}</button>`,
+    )
+    .join("");
   const cards = input.products.length
     ? input.products
-        .map((product) => {
+        .map((product, index) => {
           const price = product.baseProduct?.priceRange.minVariantPrice;
           const max = product.baseProduct?.priceRange.maxVariantPrice;
           const priceLabel = price
@@ -1757,7 +1801,8 @@ export function collectionHtml(input: {
             locale,
           );
           const preview = productPreviewImages(product)[0] || product.previewUrl;
-          return `<a class="customhouse-public-card" href="${href}">
+          const priceValue = Number(price?.amount);
+          return `<a class="customhouse-public-card" href="${href}" data-customhouse-product-card data-product-type="${escapeHtml(product.baseProductTitle)}" data-product-price="${Number.isFinite(priceValue) ? priceValue : 0}" data-original-index="${index}">
             <span class="customhouse-public-card-favorite material-symbols-outlined" aria-hidden="true">favorite</span>
             <span class="customhouse-public-card-media">
               ${
@@ -1833,13 +1878,31 @@ export function collectionHtml(input: {
             <div class="customhouse-public-service"><span class="customhouse-public-service-icon material-symbols-outlined" aria-hidden="true">edit</span><span><strong>${copy.customMade}</strong><span>${copy.customMadeText}</span></span></div>
           </section>
           <div class="customhouse-public-toolbar" aria-label="${copy.collectionControls}">
-            <div class="customhouse-public-filter"><small>${copy.price}</small><span>${copy.allPrices} <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></span></div>
+            <button class="customhouse-public-filter" type="button" data-customhouse-filter-toggle aria-controls="CustomHouseCollectionFilters" aria-expanded="false">
+              <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+              <span>${copy.filter}</span>
+              <span class="customhouse-public-filter-count" data-customhouse-filter-count hidden>0</span>
+            </button>
             <div class="customhouse-public-toolbar-right">
-              <div class="customhouse-public-sort">${copy.mostRelevant} <span class="material-symbols-outlined" aria-hidden="true">expand_more</span></div>
+              <label class="customhouse-public-sort">
+                <select data-customhouse-product-sort aria-label="${copy.collectionControls}">
+                  <option value="relevant">${copy.mostRelevant}</option>
+                  <option value="price-asc">${copy.priceLowHigh}</option>
+                  <option value="price-desc">${copy.priceHighLow}</option>
+                </select>
+                <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+              </label>
               <div class="customhouse-public-view" aria-hidden="true"><span class="material-symbols-outlined">grid_view</span><span class="material-symbols-outlined">view_list</span></div>
             </div>
           </div>
-          <section class="customhouse-public-grid">${cards}</section>
+          <section id="CustomHouseCollectionFilters" class="customhouse-public-filter-panel" data-customhouse-filter-panel aria-label="${copy.filter}" hidden>
+            <div class="customhouse-public-filter-head"><strong>${copy.productType}</strong><button class="customhouse-public-filter-clear" type="button" data-customhouse-filter-clear>${copy.clearFilters}</button></div>
+            <div class="customhouse-public-filter-options">
+              <button type="button" data-customhouse-product-type="all" aria-pressed="true">${copy.allProducts}</button>
+              ${productTypeFilters}
+            </div>
+          </section>
+          <section class="customhouse-public-grid" data-customhouse-product-grid>${cards}<div class="customhouse-public-empty customhouse-public-empty--filtered" data-customhouse-filter-empty hidden>${copy.noMatchingProducts}</div></section>
         </main>
         <script>
           (() => {
@@ -1909,6 +1972,69 @@ export function collectionHtml(input: {
                 toggle?.setAttribute("aria-expanded", "false");
               });
             });
+          })();
+          (() => {
+            const grid = document.querySelector("[data-customhouse-product-grid]");
+            const cards = grid ? Array.from(grid.querySelectorAll("[data-customhouse-product-card]")) : [];
+            if (!grid || !cards.length) return;
+            const toggle = document.querySelector("[data-customhouse-filter-toggle]");
+            const panel = document.querySelector("[data-customhouse-filter-panel]");
+            const clear = document.querySelector("[data-customhouse-filter-clear]");
+            const count = document.querySelector("[data-customhouse-filter-count]");
+            const empty = grid.querySelector("[data-customhouse-filter-empty]");
+            const sort = document.querySelector("[data-customhouse-product-sort]");
+            const typeButtons = Array.from(document.querySelectorAll("[data-customhouse-product-type]"));
+            let selectedType = "all";
+
+            const setPanel = (open) => {
+              if (!panel || !toggle) return;
+              panel.hidden = !open;
+              toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            };
+            const compareCards = (left, right) => {
+              if (sort?.value === "price-asc") {
+                return Number(left.dataset.productPrice || 0) - Number(right.dataset.productPrice || 0);
+              }
+              if (sort?.value === "price-desc") {
+                return Number(right.dataset.productPrice || 0) - Number(left.dataset.productPrice || 0);
+              }
+              return Number(left.dataset.originalIndex || 0) - Number(right.dataset.originalIndex || 0);
+            };
+            const updateProducts = () => {
+              let visibleCount = 0;
+              cards.sort(compareCards).forEach((card) => {
+                const visible = selectedType === "all" || card.dataset.productType === selectedType;
+                card.hidden = !visible;
+                if (visible) visibleCount += 1;
+                grid.insertBefore(card, empty || null);
+              });
+              typeButtons.forEach((button) => {
+                button.setAttribute("aria-pressed", button.dataset.customhouseProductType === selectedType ? "true" : "false");
+              });
+              if (count) {
+                count.hidden = selectedType === "all";
+                count.textContent = selectedType === "all" ? "0" : "1";
+              }
+              if (empty) empty.hidden = visibleCount > 0;
+            };
+
+            toggle?.addEventListener("click", () => setPanel(panel?.hidden ?? true));
+            clear?.addEventListener("click", () => {
+              selectedType = "all";
+              updateProducts();
+            });
+            typeButtons.forEach((button) => {
+              button.addEventListener("click", () => {
+                selectedType = button.dataset.customhouseProductType || "all";
+                updateProducts();
+                if (window.matchMedia("(max-width: 760px)").matches) setPanel(false);
+              });
+            });
+            sort?.addEventListener("change", updateProducts);
+            document.addEventListener("keydown", (event) => {
+              if (event.key === "Escape") setPanel(false);
+            });
+            updateProducts();
           })();
         </script>
       </body>

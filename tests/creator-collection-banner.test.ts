@@ -744,6 +744,49 @@ test("public creator collection products still render with hero changes", async 
   assert.match(markup, /Spana in/);
 });
 
+test("public creator collection uses compact mobile discovery controls", async () => {
+  const markup = await publicCollectionMarkup({
+    products: [
+      {
+        id: "product-one",
+        title: "Creator Hoodie",
+        baseProductTitle: "Premium Hoodie",
+        baseProduct: {
+          priceRange: {
+            minVariantPrice: { amount: "499.00", currencyCode: "SEK" },
+            maxVariantPrice: { amount: "499.00", currencyCode: "SEK" },
+          },
+        },
+      },
+      {
+        id: "product-two",
+        title: "Creator Tee",
+        baseProductTitle: "T-Shirt",
+        baseProduct: {
+          priceRange: {
+            minVariantPrice: { amount: "299.00", currencyCode: "SEK" },
+            maxVariantPrice: { amount: "299.00", currencyCode: "SEK" },
+          },
+        },
+      },
+    ],
+  });
+  const storefront = readFileSync(
+    "app/services/storefront-proxy.server.ts",
+    "utf8",
+  );
+
+  assert.match(markup, /data-customhouse-filter-toggle/);
+  assert.match(markup, /data-customhouse-product-sort/);
+  assert.match(markup, /data-customhouse-product-type="Premium Hoodie"/);
+  assert.match(markup, /data-customhouse-product-type="T-Shirt"/);
+  assert.match(markup, /data-product-type="Premium Hoodie"/);
+  assert.match(markup, /data-product-price="499"/);
+  assert.match(markup, /Pris: Lågt till högt/);
+  assert.match(storefront, /\.customhouse-public-services\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);margin-bottom:1rem\}/);
+  assert.match(storefront, /\.customhouse-public-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:\.5rem\}/);
+});
+
 test("admin creator list and detail expose read-only collection banner status", () => {
   const route = readFileSync("app/routes/app.creators.tsx", "utf8");
   const styles = readFileSync("app/styles/admin.css", "utf8");
