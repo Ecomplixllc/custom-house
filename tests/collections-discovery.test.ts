@@ -106,6 +106,17 @@ test("Collections discovery localizes hero, filters, sorting, and product action
   }
 });
 
+test("Collections discovery keeps the Swedish breadcrumb and mobile content inside the viewport", () => {
+  const section = readFileSync("theme-live-cart/sections/customhouse-collections-discovery.liquid", "utf8");
+
+  assert.match(section, /assign breadcrumb_home_label = 'Hem'/);
+  assert.match(section, /assign breadcrumb_collections_label = 'Kollektioner'/);
+  assert.match(section, /assign breadcrumb_base_products_label = 'Basprodukter'/);
+  assert.match(section, /request\.locale\.iso_code == 'en'[\s\S]*?assign breadcrumb_home_label = 'Home'/);
+  assert.match(section, /@media \(max-width: 767px\) \{[\s\S]*?\.chd-hero h1 \{[^}]*font-size: clamp\(36px, 12vw, 52px\)[^}]*transform-origin: left center/);
+  assert.match(section, /\.chd-categories__track \{[^}]*grid-auto-columns: calc\(\(100% - 8px\) \/ 2\)[^}]*overflow-x: auto[^}]*scroll-snap-type: x mandatory/);
+});
+
 test("global header adds one duplicate-safe Collections discovery link without replacing menu links", () => {
   const desktop = readFileSync("theme-live-cart/blocks/_header-menu.liquid", "utf8");
   const drawer = readFileSync("theme-live-cart/snippets/header-drawer.liquid", "utf8");

@@ -36,6 +36,9 @@
   assign empty_results_label = 'Inga basprodukter matchar dessa filter.'
   assign min_price_label = 'Lägsta pris'
   assign max_price_label = 'Högsta pris'
+  assign breadcrumb_home_label = 'Hem'
+  assign breadcrumb_collections_label = 'Kollektioner'
+  assign breadcrumb_base_products_label = 'Basprodukter'
 
   if request.locale.iso_code == 'en'
     assign hero_usp_titles = 'Premium quality||Your design||Worldwide shipping' | split: '||'
@@ -54,6 +57,9 @@
     assign empty_results_label = 'No base products match these filters.'
     assign min_price_label = 'Min price'
     assign max_price_label = 'Max price'
+    assign breadcrumb_home_label = 'Home'
+    assign breadcrumb_collections_label = 'Collections'
+    assign breadcrumb_base_products_label = 'Base products'
   endif
 %}
 
@@ -72,7 +78,7 @@
 >
   <div class="chd-container">
     <nav class="chd-breadcrumb" aria-label="{{ 'customhouse.breadcrumb' | t | escape }}">
-      <a href="{{ routes.root_url }}">{{ 'customhouse.home' | t }}</a><span aria-hidden="true">›</span><span>{{ 'customhouse.collections' | t }}</span><span aria-hidden="true">›</span><strong>{{ 'customhouse.base_products' | t }}</strong>
+      <a href="{{ routes.root_url }}">{{ breadcrumb_home_label | escape }}</a><span aria-hidden="true">›</span><span>{{ breadcrumb_collections_label | escape }}</span><span aria-hidden="true">›</span><strong>{{ breadcrumb_base_products_label | escape }}</strong>
     </nav>
 
     <header class="chd-hero">
@@ -418,13 +424,14 @@
   .customhouse-collections-discovery .chd-breadcrumb { min-height: 34px; overflow: hidden; white-space: nowrap; }
   .customhouse-collections-discovery .chd-hero { grid-template-columns: 1fr; }
   .customhouse-collections-discovery .chd-hero__content { padding: 24px 18px 20px; }
-  .customhouse-collections-discovery .chd-hero h1 { font-size: clamp(42px, 14vw, 64px); }
-  .customhouse-collections-discovery .chd-hero h1 span { white-space: normal; }
+  .customhouse-collections-discovery .chd-hero h1 { max-width: 100%; font-size: clamp(36px, 12vw, 52px); line-height: .9; transform-origin: left center; }
+  .customhouse-collections-discovery .chd-hero h1 span { white-space: nowrap; }
   .customhouse-collections-discovery .chd-value-list { grid-template-columns: 1fr; gap: 10px; }
   .customhouse-collections-discovery .chd-hero__art { min-height: 0; }
   .customhouse-collections-discovery .chd-hero__image, .customhouse-collections-discovery .chd-hero__fallback { width: 100%; min-height: 0; margin-left: 0; mask-image: linear-gradient(180deg, transparent, #000 18%); }
-  .customhouse-collections-discovery .chd-categories__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .customhouse-collections-discovery .chd-category { flex: 0 0 190px; scroll-snap-align: start; }
+  .customhouse-collections-discovery .chd-categories__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 8px) / 2); grid-template-columns: none; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .customhouse-collections-discovery .chd-categories__track::-webkit-scrollbar { display: none; }
+  .customhouse-collections-discovery .chd-category { width: 100%; min-width: 0; scroll-snap-align: start; }
   .customhouse-collections-discovery .chd-filter-panel { display: none; width: 100%; flex-wrap: wrap; }
   .customhouse-collections-discovery .chd-filter-panel.is-open { display: flex; }
   .customhouse-collections-discovery .chd-filter { flex: 1 1 calc(50% - 8px); }
