@@ -174,6 +174,11 @@ test("app managed creator cart uses base variants and signed attribution", () =>
   assert.match(products, /items: \[/);
   assert.match(proxy, /class CustomHouseCartError extends Error/);
   assert.match(proxy, /fetchStage\("PREPARE_CART"/);
+  assert.match(
+    proxy,
+    /const postUrl = urlWithLocale\(`\$\{productPath\}\/prepare-cart`, locale\);/,
+  );
+  assert.doesNotMatch(proxy, /const postUrl = `\$\{productUrl\}\/prepare-cart`/);
   assert.match(proxy, /fetchStage\("SHOPIFY_CART_ADD"/);
   assert.match(proxy, /readPrepareCartResponse/);
   assert.match(proxy, /readShopifyAjaxResponse/);

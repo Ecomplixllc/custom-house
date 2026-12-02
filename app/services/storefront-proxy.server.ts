@@ -2245,11 +2245,9 @@ function productHtml(input: {
           <button class="customhouse-option-pill" type="button" disabled><span>${copy.unavailable}</span></button>
         </span>
       </label>`;
-  const productUrl = urlWithLocale(
-    getCreatorProductStorefrontUrl(input.collection, input) || "",
-    locale,
-  );
-  const postUrl = `${productUrl}/prepare-cart`;
+  const productPath =
+    getCreatorProductStorefrontUrl(input.collection, input) || "";
+  const postUrl = urlWithLocale(`${productPath}/prepare-cart`, locale);
   const collectionUrl = urlWithLocale(
     getCreatorCollectionStorefrontUrl(input.collection) || "/",
     locale,
