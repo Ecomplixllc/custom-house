@@ -24,6 +24,12 @@ test("published theme owns storefront header navigation and footer", () => {
     header,
     /\.customhouse-mobile-drawer__nav a \{[\s\S]*font-family: var\(--font-heading--family, Impact,[\s\S]*font-weight: 900;[\s\S]*letter-spacing: normal;[\s\S]*line-height: 0\.95;/,
   );
+  assert.match(
+    header,
+    /@media screen and \(min-width: 1281px\) and \(max-width: 1599px\) \{[\s\S]*\.customhouse-header__nav \{ gap: 12px; \}[\s\S]*\.customhouse-header__nav a \{ font-size: 14px; \}/,
+  );
+  assert.match(header, /@media screen and \(max-width: 1280px\)/);
+  assert.match(header, /window\.matchMedia\('\(max-width: 1280px\)'\)/);
   assert.match(navigation, /for link in navigation_links/);
   assert.match(navigation, /link\.title/);
   assert.match(navigation, /link\.url/);

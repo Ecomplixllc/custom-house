@@ -920,7 +920,13 @@
     margin-top: 0;
   }
 
-  @media screen and (max-width: 1180px) {
+  @media screen and (min-width: 1281px) and (max-width: 1599px) {
+    .customhouse-header__nav { gap: 12px; }
+
+    .customhouse-header__nav a { font-size: 14px; }
+  }
+
+  @media screen and (max-width: 1280px) {
     .customhouse-header {
       --customhouse-header-height: clamp(74px, 10vw, 94px);
       --customhouse-header-pad-x: clamp(14px, 4vw, 34px);
@@ -1226,7 +1232,7 @@
     if (!openButton || !overlay) return;
 
     drawer.dataset.customhouseReady = 'true';
-    const drawerQuery = window.matchMedia('(max-width: 1180px)');
+    const drawerQuery = window.matchMedia('(max-width: 1280px)');
     let closeTimer;
 
     const openDrawer = () => {
