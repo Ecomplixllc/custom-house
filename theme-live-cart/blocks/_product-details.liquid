@@ -29,32 +29,40 @@
       assign force_allow_purchase = section.settings.force_allow_purchase
       assign product_type = product.metafields.customhouse.product_type.value | downcase
       assign pitchprint_enabled = product.metafields.customhouse.pitchprint_enabled.value
+      assign product_origin = product.metafields.customhouse.product_origin.value | downcase
+      assign design_mode = product.metafields.customhouse.design_mode.value | downcase
       assign is_creator_fixed_product = false
+      assign has_pitchprint_signal = false
+      assign is_public_customizable_product = false
       assign is_pitchprint_designlab_product = false
       assign is_pitchprint_required_product = false
       assign size_option = blank
       assign size_option_name = 'Size'
-      assign size_option_position = 1
-      assign selected_size_value = selected_variant.option1
+      assign size_option_position = 0
+      assign selected_size_value = blank
       assign color_option = blank
       assign color_option_name = 'Color'
       assign color_option_position = 0
       assign selected_color_value = blank
       assign production_method_pricing = product.metafields.customhouse.production_method_pricing.value
 
-      if product_type == 'creator_fixed' or product.tags contains 'creator-fixed'
+      if product_type == 'creator_fixed' or product.tags contains 'creator-fixed' or product_origin == 'creator' or design_mode == 'buy_only'
         assign is_creator_fixed_product = true
       endif
 
-      unless is_creator_fixed_product
-        if product_type == 'global_customizable' and pitchprint_enabled == true
-          assign is_pitchprint_designlab_product = true
-        elsif product.tags contains 'pitchprint' or product.tags contains 'pitchprint-enabled'
-          assign is_pitchprint_designlab_product = true
-        elsif product.tags contains 'pitchprint-designlab' or product.tags contains 'pitchprint-options'
-          assign is_pitchprint_designlab_product = true
-        endif
-      endunless
+      if pitchprint_enabled == true or product.tags contains 'pitchprint' or product.tags contains 'pitchprint-enabled' or product.tags contains 'pitchprint-designlab' or product.tags contains 'pitchprint-options'
+        assign has_pitchprint_signal = true
+      endif
+
+      if product_type == 'global_customizable'
+        assign is_public_customizable_product = true
+      elsif product_origin == 'global' and design_mode == 'customizable'
+        assign is_public_customizable_product = true
+      endif
+
+      if is_creator_fixed_product == false and is_public_customizable_product and has_pitchprint_signal
+        assign is_pitchprint_designlab_product = true
+      endif
 
       if is_pitchprint_designlab_product and product.tags contains 'pitchprint-required'
         assign is_pitchprint_required_product = true
@@ -82,14 +90,16 @@
         endif
       endfor
 
-      case size_option_position
-        when 2
-          assign selected_size_value = selected_variant.option2
-        when 3
-          assign selected_size_value = selected_variant.option3
-        else
-          assign selected_size_value = selected_variant.option1
-      endcase
+      if size_option != blank
+        case size_option_position
+          when 2
+            assign selected_size_value = selected_variant.option2
+          when 3
+            assign selected_size_value = selected_variant.option3
+          else
+            assign selected_size_value = selected_variant.option1
+        endcase
+      endif
 
       case color_option_position
         when 1

@@ -138,6 +138,36 @@ test("public config variant matrix preserves every Shopify variant and semantic 
   );
 });
 
+test("color-only products keep one-size display text out of the variant contract", () => {
+  const api = loadContract();
+  const matrix = api.buildVariantMatrix({
+    variants: [
+      { id: 201, title: "Black", available: true, price: 12900, options: ["Black"] },
+      { id: 202, title: "Navy", available: true, price: 12900, options: ["Navy"] },
+    ],
+    optionNames: ["Color"],
+    colorPosition: 1,
+    sizePosition: 0,
+    currency: "SEK",
+  });
+
+  assert.deepEqual(matrix.map(({ color, size }) => ({ color, size })), [
+    { color: "Black", size: "" },
+    { color: "Navy", size: "" },
+  ]);
+
+  const contract = api.buildCartSelectionContract({
+    config: { variants: matrix },
+    value: { variantSelections: [{ variantId: "201", color: "Black", size: "One Size", quantity: 1 }] },
+  });
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(
+      contract.selections.map(({ variantId, color, size, quantity }) => ({ variantId, color, size, quantity })),
+    )),
+    [{ variantId: "201", color: "Black", size: "", quantity: 1 }],
+  );
+});
+
 test("public cart selections do not double count mirrored source payloads", () => {
   const api = loadContract();
   const config = {
@@ -318,6 +348,9 @@ test("public handoff carries subtype prices, integration settings, acknowledgeme
   );
 
   assert.match(productDetails, /data-product-option-names/);
+  assert.match(productDetails, /assign size_option_position = 0/);
+  assert.match(productDetails, /assign selected_size_value = blank/);
+  assert.match(productDetails, /is_public_customizable_product and has_pitchprint_signal/);
   assert.match(source, /integrationSettings/);
   assert.match(source, /CUSTOMHOUSE_PP_ORDER_CONFIG_ACK/);
   assert.match(source, /PUBLIC_CONFIG_REVISION/);
@@ -341,6 +374,8 @@ test("public handoff carries subtype prices, integration settings, acknowledgeme
   assert.match(source, /IMAGE_OR_LOGO/);
   assert.match(source, /variantSelections/);
   assert.match(source, /buildCartSelectionContract/);
+  assert.match(source, /Det gick inte att lägga till din anpassade produkt i varukorgen\. Försök igen\./);
+  assert.match(source, /Unable to add this customization to your cart\. Please try again\./);
   assert.match(contract, /variantGid/);
   assert.match(contract, /color/);
   assert.match(contract, /size/);

@@ -50,6 +50,9 @@ function isPublicCustomizableProduct(product: {
   const isLegacyGlobalCustomizable =
     product.origin?.value === "global" &&
     product.mode?.value === "customizable";
+  const hasPublicCustomizableIdentity =
+    isLegacyGlobalCustomizable ||
+    product.productType?.value === "global_customizable";
   const hasPitchPrintSignal =
     product.pitchprintEnabled?.value === "true" ||
     tags.has("pitchprint") ||
@@ -58,10 +61,8 @@ function isPublicCustomizableProduct(product: {
     tags.has("pitchprint-options");
   return (
     !isCreatorFixed &&
-    (isLegacyGlobalCustomizable ||
-      (product.productType?.value === "global_customizable" &&
-        hasPitchPrintSignal) ||
-      hasPitchPrintSignal)
+    hasPublicCustomizableIdentity &&
+    hasPitchPrintSignal
   );
 }
 
