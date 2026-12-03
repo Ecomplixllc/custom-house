@@ -47,13 +47,6 @@
             "link_url": "/pages/cookie-policy"
           }
         },
-        "accessibility": {
-          "type": "navigation_link",
-          "settings": {
-            "label": "Accessibility",
-            "link_url": "/pages/accessibility"
-          }
-        },
         "creator_terms": {
           "type": "navigation_link",
           "settings": {
@@ -68,7 +61,6 @@
         "refund_policy",
         "shipping_policy",
         "cookie_policy",
-        "accessibility",
         "creator_terms"
       ],
       "settings": {

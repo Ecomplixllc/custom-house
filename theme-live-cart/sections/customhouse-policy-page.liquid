@@ -5,7 +5,56 @@
   assign bottom_padding = section.settings.bottom_padding | default: 96
   assign current_url = page.url | default: request.path
   assign policy_title = page.title | downcase
+  assign policy_display_title = page.title
+  assign policy_page_content = page.content
   assign policy_icon = 'document'
+  assign eyebrow_text = section.settings.eyebrow_text
+  assign cta_heading = section.settings.cta_heading
+  assign cta_text = section.settings.cta_text
+  assign cta_button_text = section.settings.cta_button_text
+
+  if eyebrow_text == blank or eyebrow_text == 'POLICY CENTER'
+    assign eyebrow_text = 'customhouse.policy_center' | t
+  endif
+
+  if cta_heading == blank or cta_heading == 'Need Help Understanding This Policy?'
+    assign cta_heading = 'customhouse.policy_cta_heading' | t
+  endif
+
+  if cta_text == blank or cta_text == 'Our team can help with questions about orders, customization, creator partnerships, and support.'
+    assign cta_text = 'customhouse.policy_cta_text' | t
+  endif
+
+  if cta_button_text == blank or cta_button_text == 'Contact Support'
+    assign cta_button_text = 'customhouse.policy_cta_button' | t
+  endif
+
+  case page.handle
+    when 'privacy-policy'
+      assign policy_display_title = 'customhouse.policy_privacy' | t
+      if shop.privacy_policy.body != blank
+        assign policy_page_content = shop.privacy_policy.body
+      endif
+    when 'terms-of-service'
+      assign policy_display_title = 'customhouse.policy_terms_of_service' | t
+      if shop.terms_of_service.body != blank
+        assign policy_page_content = shop.terms_of_service.body
+      endif
+    when 'refund-policy'
+      assign policy_display_title = 'customhouse.policy_refund' | t
+      if shop.refund_policy.body != blank
+        assign policy_page_content = shop.refund_policy.body
+      endif
+    when 'shipping-policy'
+      assign policy_display_title = 'customhouse.policy_shipping' | t
+      if shop.shipping_policy.body != blank
+        assign policy_page_content = shop.shipping_policy.body
+      endif
+    when 'cookie-policy'
+      assign policy_display_title = 'customhouse.policy_cookie' | t
+    when 'creator-terms'
+      assign policy_display_title = 'customhouse.policy_creator_terms' | t
+  endcase
 
   if policy_title contains 'privacy'
     assign policy_icon = 'shield'
@@ -634,12 +683,12 @@
   <div class="customhouse-policy__container">
     <header class="customhouse-policy__hero">
       <div class="customhouse-policy__hero-copy">
-        {% if section.settings.eyebrow_text != blank %}
-          <span class="customhouse-policy__eyebrow">{{ section.settings.eyebrow_text | escape }}</span>
+        {% if eyebrow_text != blank %}
+          <span class="customhouse-policy__eyebrow">{{ eyebrow_text | escape }}</span>
           <span class="customhouse-policy__mark" aria-hidden="true"></span>
         {% endif %}
 
-        <h1 id="{{ section_id }}-heading" class="customhouse-policy__heading">{{ page.title | escape }}</h1>
+        <h1 id="{{ section_id }}-heading" class="customhouse-policy__heading">{{ policy_display_title | escape }}</h1>
       </div>
 
       <div class="customhouse-policy__hero-side" aria-hidden="true">
@@ -713,29 +762,52 @@
 
     <div class="customhouse-policy__layout{% unless section.settings.show_policy_navigation %} customhouse-policy__layout--single{% endunless %}">
       {% if section.settings.show_policy_navigation %}
-        <aside class="customhouse-policy__sidebar" aria-label="Policy navigation">
+        <aside class="customhouse-policy__sidebar" aria-label="{{ 'customhouse.policy_navigation' | t | escape }}">
           <nav class="customhouse-policy__nav">
-            <h2 class="customhouse-policy__nav-title">Policies</h2>
+            <h2 class="customhouse-policy__nav-title">{{ 'customhouse.policies' | t | escape }}</h2>
 
             <ul class="customhouse-policy__nav-list">
               {% for block in section.blocks %}
                 {% if block.type == 'navigation_link' and block.settings.label != blank %}
                   {% liquid
                     assign nav_url = block.settings.link_url
+                    assign nav_label = block.settings.label
+                    assign nav_url_downcase = nav_url | downcase
+                    assign nav_label_downcase = nav_label | downcase
+                    assign hide_navigation_link = false
                     assign is_active = false
+
+                    if nav_url_downcase contains '/accessibility' or nav_label_downcase == 'accessibility'
+                      assign hide_navigation_link = true
+                    elsif nav_url_downcase contains '/privacy-policy'
+                      assign nav_label = 'customhouse.policy_privacy' | t
+                    elsif nav_url_downcase contains '/terms-of-service'
+                      assign nav_label = 'customhouse.policy_terms_of_service' | t
+                    elsif nav_url_downcase contains '/refund-policy'
+                      assign nav_label = 'customhouse.policy_refund' | t
+                    elsif nav_url_downcase contains '/shipping-policy'
+                      assign nav_label = 'customhouse.policy_shipping' | t
+                    elsif nav_url_downcase contains '/cookie-policy'
+                      assign nav_label = 'customhouse.policy_cookie' | t
+                    elsif nav_url_downcase contains '/creator-terms'
+                      assign nav_label = 'customhouse.policy_creator_terms' | t
+                    endif
+
                     if nav_url == current_url or nav_url == request.path
                       assign is_active = true
                     endif
                   %}
-                  <li class="customhouse-policy__nav-item" {{ block.shopify_attributes }}>
-                    <a
-                      class="customhouse-policy__nav-link{% if is_active %} is-active{% endif %}"
-                      href="{{ nav_url | default: '#' }}"
-                      {% if is_active %}aria-current="page"{% endif %}
-                    >
-                      {{ block.settings.label | escape }}
-                    </a>
-                  </li>
+                  {% unless hide_navigation_link %}
+                    <li class="customhouse-policy__nav-item" {{ block.shopify_attributes }}>
+                      <a
+                        class="customhouse-policy__nav-link{% if is_active %} is-active{% endif %}"
+                        href="{{ nav_url | default: '#' }}"
+                        {% if is_active %}aria-current="page"{% endif %}
+                      >
+                        {{ nav_label | escape }}
+                      </a>
+                    </li>
+                  {% endunless %}
                 {% endif %}
               {% endfor %}
             </ul>
@@ -746,29 +818,29 @@
       <main class="customhouse-policy__main">
         <article class="customhouse-policy__content-card">
           <div class="customhouse-policy__rte rte">
-            {% if page.content != blank %}
-              {{ page.content }}
+            {% if policy_page_content != blank %}
+              {{ policy_page_content }}
             {% elsif request.design_mode %}
-              <p class="customhouse-policy__empty">Add this policy's content in Shopify Pages. The template will render it here automatically.</p>
+              <p class="customhouse-policy__empty">{{ 'customhouse.policy_empty' | t | escape }}</p>
             {% endif %}
           </div>
         </article>
 
         {% if section.settings.show_bottom_cta %}
-          <aside class="customhouse-policy__cta" aria-label="Policy support">
+          <aside class="customhouse-policy__cta" aria-label="{{ 'customhouse.policy_support' | t | escape }}">
             <div class="customhouse-policy__cta-copy">
-              {% if section.settings.cta_heading != blank %}
-                <h2 class="customhouse-policy__cta-heading">{{ section.settings.cta_heading | escape }}</h2>
+              {% if cta_heading != blank %}
+                <h2 class="customhouse-policy__cta-heading">{{ cta_heading | escape }}</h2>
               {% endif %}
 
-              {% if section.settings.cta_text != blank %}
-                <p class="customhouse-policy__cta-text">{{ section.settings.cta_text | escape }}</p>
+              {% if cta_text != blank %}
+                <p class="customhouse-policy__cta-text">{{ cta_text | escape }}</p>
               {% endif %}
             </div>
 
-            {% if section.settings.cta_button_text != blank %}
+            {% if cta_button_text != blank %}
               <a class="customhouse-policy__cta-button" href="{{ section.settings.cta_button_link | default: routes.root_url }}">
-                {{ section.settings.cta_button_text | escape }}
+                {{ cta_button_text | escape }}
               </a>
             {% endif %}
           </aside>
@@ -1004,13 +1076,6 @@
           "settings": {
             "label": "Cookie Policy",
             "link_url": "/pages/cookie-policy"
-          }
-        },
-        {
-          "type": "navigation_link",
-          "settings": {
-            "label": "Accessibility",
-            "link_url": "/pages/accessibility"
           }
         },
         {
