@@ -95,6 +95,15 @@
     status.hidden = !message;
   };
 
+  const cartFailureMessage = () => {
+    const locale = String(
+      document.documentElement?.lang || window.Shopify?.locale || '',
+    ).trim().toLowerCase();
+    return locale === 'sv' || locale.startsWith('sv-') || locale.startsWith('sv_')
+      ? 'Det gick inte att lägga till din anpassade produkt i varukorgen. Försök igen.'
+      : 'Unable to add this customization to your cart. Please try again.';
+  };
+
   const validUrl = (value) => {
     const url = String(value || '').trim();
     if (!/^https?:\/\//i.test(url)) return '';
@@ -775,7 +784,7 @@
 
     if (!selectionContract.selectionCount || totalQuantity < 1) {
       warn('Invalid variants');
-      setStatus(root, 'Unable to add this customization to your cart. Please try again.', true);
+      setStatus(root, cartFailureMessage(), true);
       return;
     }
 
@@ -791,13 +800,13 @@
 
     if (!productionMethod || !configuredMethod) {
       warn('Missing production method');
-      setStatus(root, 'Unable to add this customization to your cart. Please try again.', true);
+      setStatus(root, cartFailureMessage(), true);
       return;
     }
 
     if (productionMethod === 'EMBROIDERY' && !embroiderySubtype) {
       warn('Missing embroidery artwork type');
-      setStatus(root, 'Unable to add this customization to your cart. Please try again.', true);
+      setStatus(root, cartFailureMessage(), true);
       return;
     }
 
@@ -807,7 +816,7 @@
       (Number(configuredRate.surchargeMinor || 0) > 0 && !configuredRate.feeVariantId)
     ) {
       warn('Missing production fee variant');
-      setStatus(root, 'Unable to add this customization to your cart. Please try again.', true);
+      setStatus(root, cartFailureMessage(), true);
       return;
     }
 
@@ -916,9 +925,9 @@
       sendCartFailureAcknowledgement(
         acknowledgement,
         safeCode,
-        'Unable to add this customization to your cart. Please try again.'
+        cartFailureMessage()
       );
-      setStatus(root, 'Unable to add this customization to your cart. Please try again.', true);
+      setStatus(root, cartFailureMessage(), true);
       return;
     }
 

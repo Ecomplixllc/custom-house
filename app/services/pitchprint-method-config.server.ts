@@ -1,5 +1,4 @@
 import { DomainError } from "./domain.ts";
-import { inkyBayProductContract } from "./inkybay/inkybay-product.server.ts";
 import { getProductionPricingBridgeForProduct } from "./production-method-pricing.server.ts";
 import type { ShopifyGraphqlClient } from "./shopify-graphql.server.ts";
 
@@ -33,14 +32,23 @@ export async function publicPitchPrintMethodConfig(
   }`, { id: productId });
   const legacyGlobal = product?.legacyOrigin?.value === "global" &&
     product.legacyMode?.value === "customizable";
-  const contract = product && inkyBayProductContract({
-    productType: legacyGlobal ? "global_customizable" : product.productType?.value || null,
-    pitchPrintEnabled: legacyGlobal || product.pitchprintEnabled?.value === "true",
-    inkyBayEnabled: false,
-    creatorPublishingEnabled: false,
-    tags: product.tags,
-  });
-  if (!product || product.status !== "ACTIVE" || !contract?.isGlobalCustomizable) {
+  const tags = new Set(
+    (product?.tags || []).map((tag) => tag.trim().toLowerCase()),
+  );
+  const hasPublicCustomizableIdentity =
+    legacyGlobal || product?.productType?.value === "global_customizable";
+  const hasPitchPrintSignal =
+    product?.pitchprintEnabled?.value === "true" ||
+    tags.has("pitchprint") ||
+    tags.has("pitchprint-enabled") ||
+    tags.has("pitchprint-designlab") ||
+    tags.has("pitchprint-options");
+  if (
+    !product ||
+    product.status !== "ACTIVE" ||
+    !hasPublicCustomizableIdentity ||
+    !hasPitchPrintSignal
+  ) {
     throw new DomainError("PRODUCT_NOT_AVAILABLE", "This product cannot be customized.", 404);
   }
   const pricing = await getProductionPricingBridgeForProduct(shop, productId, database);

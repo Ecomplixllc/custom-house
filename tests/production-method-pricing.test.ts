@@ -509,6 +509,7 @@ test("admin products page exposes pricing only for public customizable products"
   assert.match(source, /global_customizable/);
   assert.match(source, /pitchprint-options/);
   assert.match(source, /isLegacyGlobalCustomizable/);
+  assert.match(source, /hasPublicCustomizableIdentity &&\s*hasPitchPrintSignal/);
   assert.match(source, /admin\.generated\.products\.production_pricing_450d071/);
   assert.match(source, /listProductionMethodDefinitions/);
   assert.match(source, /productProductionConfiguration/);

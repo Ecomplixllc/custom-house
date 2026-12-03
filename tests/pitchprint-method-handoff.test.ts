@@ -72,7 +72,7 @@ test("Public and Creator receive the same canonical base-product methods", async
   };
   const client = { async request() { return { shop: { currencyCode: "SEK" }, product: {
     id: productId, status: "ACTIVE", handle: "t-shirt", tags: ["pitchprint"],
-    productType: null, legacyOrigin: null, legacyMode: null, pitchprintEnabled: { value: "true" },
+    productType: { value: "global_customizable" }, legacyOrigin: null, legacyMode: null, pitchprintEnabled: { value: "true" },
   } }; } };
   const config = await publicPitchPrintMethodConfig("shop.test", productId, client as never, database as never);
   const globalObject = globalThis as unknown as { window?: Record<string, unknown> };
@@ -92,4 +92,15 @@ test("public config rejects malformed IDs and non-customizable products", async 
   const client = { async request() { return { shop: { currencyCode: "SEK" }, product: null }; } };
   await assert.rejects(publicPitchPrintMethodConfig("shop.test", "wrong", client as never), { code: "INVALID_PRODUCT" });
   await assert.rejects(publicPitchPrintMethodConfig("shop.test", productId, client as never), { code: "PRODUCT_NOT_AVAILABLE" });
+});
+
+test("public config rejects a PitchPrint-tagged product without Global Product identity", async () => {
+  const client = { async request() { return { shop: { currencyCode: "SEK" }, product: {
+    id: productId, status: "ACTIVE", handle: "beanie", tags: ["pitchprint", "customizable"],
+    productType: null, legacyOrigin: null, legacyMode: null, pitchprintEnabled: null,
+  } }; } };
+  await assert.rejects(
+    publicPitchPrintMethodConfig("shop.test", productId, client as never),
+    { code: "PRODUCT_NOT_AVAILABLE" },
+  );
 });
