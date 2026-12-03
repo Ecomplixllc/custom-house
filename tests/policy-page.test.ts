@@ -10,6 +10,10 @@ const templatePath = new URL(
   "../theme-live-cart/templates/page.customhouse-policy.json",
   import.meta.url,
 );
+const metaTagsPath = new URL(
+  "../theme-live-cart/snippets/meta-tags.liquid",
+  import.meta.url,
+);
 
 test("policy pages render Shopify policy bodies inside the custom layout", async () => {
   const source = await readFile(sectionPath, "utf8");
@@ -38,4 +42,14 @@ test("policy navigation is localized and excludes Accessibility", async () => {
   assert.match(source, /hide_navigation_link = true/);
   assert.equal("accessibility" in template.sections.main.blocks, false);
   assert.equal(template.sections.main.block_order.includes("accessibility"), false);
+});
+
+test("policy metadata uses the localized policy title", async () => {
+  const source = await readFile(metaTagsPath, "utf8");
+
+  assert.match(source, /when 'privacy-policy'/);
+  assert.match(source, /when 'terms-of-service'/);
+  assert.match(source, /assign seo_title = 'customhouse\.policy_privacy' \| t/);
+  assert.match(source, /\{\{ seo_title \}\}/);
+  assert.match(source, /assign og_title = seo_title/);
 });

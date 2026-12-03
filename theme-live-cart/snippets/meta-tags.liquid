@@ -23,7 +23,26 @@
 >
 
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign seo_title = page_title | default: shop.name
+
+  if request.page_type == 'page'
+    case page.handle
+      when 'privacy-policy'
+        assign seo_title = 'customhouse.policy_privacy' | t
+      when 'terms-of-service'
+        assign seo_title = 'customhouse.policy_terms_of_service' | t
+      when 'refund-policy'
+        assign seo_title = 'customhouse.policy_refund' | t
+      when 'shipping-policy'
+        assign seo_title = 'customhouse.policy_shipping' | t
+      when 'cookie-policy'
+        assign seo_title = 'customhouse.policy_cookie' | t
+      when 'creator-terms'
+        assign seo_title = 'customhouse.policy_creator_terms' | t
+    endcase
+  endif
+
+  assign og_title = seo_title
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
@@ -108,10 +127,10 @@
 >
 
 <title>
-  {{ page_title }}
+  {{ seo_title }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- unless seo_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
 </title>
 
 <link
