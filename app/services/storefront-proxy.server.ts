@@ -999,6 +999,17 @@ export function creatorContentPaginationModel(
   };
 }
 
+export function creatorContentCombinedMatch(input: {
+  hasQuery: boolean;
+  hasActiveFilters: boolean;
+  searchMatch: boolean;
+  filterMatch: boolean;
+}) {
+  return input.hasQuery && input.hasActiveFilters
+    ? input.searchMatch || input.filterMatch
+    : input.searchMatch && input.filterMatch;
+}
+
 export function creatorContentHtml(
   input: Awaited<ReturnType<typeof loadPublicCreatorContent>>,
   options: { assetOrigin?: string; locale?: AppLocale } = {},
@@ -1299,6 +1310,7 @@ export function creatorContentHtml(
             const pageSize = 12;
             const filterOptionPageSize = 6;
             const paginationModel = ${creatorContentPaginationModel.toString()};
+            const combinedMatch = ${creatorContentCombinedMatch.toString()};
             let timer = 0;
             let lastDrawerFocus = null;
             const syncFilterOptionGroup = (group, resetPage = false) => {
@@ -1499,11 +1511,14 @@ export function creatorContentHtml(
               const maxValue = root.querySelector("[data-creator-content-price-max]")?.value || "";
               const min = minValue ? Number(minValue) : Number.NaN;
               const max = maxValue ? Number(maxValue) : Number.NaN;
+              const hasActiveFilters = activeCategory !== "all" || creators.length > 0 || tags.length > 0 || productTypes.length > 0 || sizes.length > 0 || colors.length > 0 || availability.length > 0 || Number.isFinite(min) || Number.isFinite(max);
               const matching = cards.filter((card) => {
                 const categoryMatch = activeCategory === "all" || values(card, "tags").includes(activeCategory.toLocaleLowerCase());
                 const available = card.dataset.available === "true";
                 const availabilityMatch = !availability.length || (available && availability.includes("available")) || (!available && availability.includes("unavailable"));
-                return (!query || String(card.dataset.search || "").includes(query)) && categoryMatch && intersects(creators, [card.dataset.creator || ""]) && intersects(tags, values(card, "tags")) && intersects(productTypes, [card.dataset.productType || ""]) && intersects(sizes, values(card, "sizes")) && intersects(colors, values(card, "colors")) && availabilityMatch && (!Number.isFinite(min) || Number(card.dataset.priceMax) >= min) && (!Number.isFinite(max) || Number(card.dataset.priceMin) <= max);
+                const searchMatch = !query || String(card.dataset.search || "").includes(query);
+                const filterMatch = categoryMatch && intersects(creators, [card.dataset.creator || ""]) && intersects(tags, values(card, "tags")) && intersects(productTypes, [card.dataset.productType || ""]) && intersects(sizes, values(card, "sizes")) && intersects(colors, values(card, "colors")) && availabilityMatch && (!Number.isFinite(min) || Number(card.dataset.priceMax) >= min) && (!Number.isFinite(max) || Number(card.dataset.priceMin) <= max);
+                return combinedMatch({ hasQuery: Boolean(query), hasActiveFilters, searchMatch, filterMatch });
               });
               matching.sort((left, right) => {
                 if (sort?.value === "price-asc") return Number(left.dataset.priceMin) - Number(right.dataset.priceMin);

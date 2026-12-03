@@ -7,6 +7,7 @@ import {
   saveFeaturedCreatorOrder,
 } from "../app/services/creator-content.server.ts";
 import {
+  creatorContentCombinedMatch,
   creatorContentHtml,
   creatorContentPaginationModel,
   parseProxyRoute,
@@ -853,6 +854,54 @@ test("Creator Content pagination model clamps pages and keeps 12 products per pa
   assert.equal(creatorContentPaginationModel(13, 99).page, 2);
   assert.equal(creatorContentPaginationModel(13, -2).page, 1);
   assert.equal(creatorContentPaginationModel(13, 1, 0.5).pageSize, 12);
+});
+
+test("Creator Content ORs main search with active filters", () => {
+  assert.equal(
+    creatorContentCombinedMatch({
+      hasQuery: true,
+      hasActiveFilters: true,
+      searchMatch: true,
+      filterMatch: false,
+    }),
+    true,
+  );
+  assert.equal(
+    creatorContentCombinedMatch({
+      hasQuery: true,
+      hasActiveFilters: true,
+      searchMatch: false,
+      filterMatch: true,
+    }),
+    true,
+  );
+  assert.equal(
+    creatorContentCombinedMatch({
+      hasQuery: true,
+      hasActiveFilters: true,
+      searchMatch: false,
+      filterMatch: false,
+    }),
+    false,
+  );
+  assert.equal(
+    creatorContentCombinedMatch({
+      hasQuery: true,
+      hasActiveFilters: false,
+      searchMatch: false,
+      filterMatch: true,
+    }),
+    false,
+  );
+  assert.equal(
+    creatorContentCombinedMatch({
+      hasQuery: false,
+      hasActiveFilters: true,
+      searchMatch: true,
+      filterMatch: false,
+    }),
+    false,
+  );
 });
 
 test("Creator Content keeps the desktop filter sidebar visible with collapsed option groups", async () => {
