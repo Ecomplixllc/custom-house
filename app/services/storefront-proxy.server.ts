@@ -1649,7 +1649,7 @@ export function creatorContentHtml(
               timer = window.setTimeout(async () => {
                 applyFilters();
                 await ensureCompleteCatalog();
-                restoreUrlState();
+                applyFilters();
               }, 180);
             });
             sort?.addEventListener("change", async () => {

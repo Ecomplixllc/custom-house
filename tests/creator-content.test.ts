@@ -1115,6 +1115,14 @@ test("Creator Content renderer provides responsive real-data discovery without c
   assert.match(markup, /@media\(max-width:767px\)/);
   assert.match(markup, /customhouse-creator-content__hero h1\{font-size:clamp\(44px,15vw,72px\)\}/);
   assert.match(markup, /setTimeout\(async \(\) =>/);
+  assert.match(
+    markup,
+    /search\?\.addEventListener\("input", \(\) => \{[\s\S]*?applyFilters\(\);[\s\S]*?await ensureCompleteCatalog\(\);[\s\S]*?applyFilters\(\);[\s\S]*?\}, 180\);/,
+  );
+  assert.doesNotMatch(
+    markup,
+    /search\?\.addEventListener\("input", \(\) => \{[\s\S]*?await ensureCompleteCatalog\(\);[\s\S]*?restoreUrlState\(\);[\s\S]*?\}, 180\);/,
+  );
   assert.match(markup, /ensureCompleteCatalog/);
   assert.match(markup, /sourcePriceGroup/);
   assert.match(markup, /minValue \? Number\(minValue\) : Number\.NaN/);
