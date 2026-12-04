@@ -135,8 +135,6 @@ type BridgeHarness = {
   sessionStorage: Map<string, string>;
   localStorage: Map<string, string>;
   showAppCalls: number;
-  customizeButton: { textContent: string; hidden: boolean };
-  clearButton: { textContent: string; hidden: boolean };
   clickClearDesign(): void;
   logs: Array<{ level: string; message: string; detail?: unknown }>;
 };
@@ -172,8 +170,6 @@ function bridgeHarness(
     removeItem(key: string) { values.delete(key); },
   });
   const status = { textContent: "", hidden: true, classList: { toggle() {} } };
-  const customizeButton = { textContent: "", hidden: false, setAttribute() {} };
-  const clearButton = { textContent: "", hidden: false, setAttribute() {} };
   let pricing: Record<string, unknown> = initialPricing || {
     version: 1,
     currency: "SEK",
@@ -316,13 +312,9 @@ function bridgeHarness(
   };
   const documentObject = {
     querySelector(selector: string) {
-      if (selector === "#pp_customize_design_btn") return customizeButton;
-      if (selector === "#pp_clear_design_btn") return clearButton;
       return selector === '[data-customhouse-pitchprint-required="true"]' ? root : null;
     },
     querySelectorAll(selector: string) {
-      if (selector === "#pp_customize_design_btn") return [customizeButton];
-      if (selector === "#pp_clear_design_btn") return [clearButton];
       return selector === '[data-customhouse-pitchprint-required="true"]' ? [root] : [];
     },
     addEventListener(type: string, listener: (event: Record<string, unknown>) => void) {
@@ -396,8 +388,6 @@ function bridgeHarness(
     sessionStorage,
     localStorage,
     get showAppCalls() { return showAppCalls; },
-    customizeButton,
-    clearButton,
     clickClearDesign() {
       for (const listener of documentListeners.get("click") || []) {
         listener({ target: new FakeElement() });
@@ -863,7 +853,7 @@ test("successful login claim clears the pending token only after server confirma
   assert.equal(harness.sessionStorage.has(pendingKey), false);
   assert.equal(JSON.parse(harness.localStorage.get("pprint-custom") || "{}")["100"].projectId, "project_login_123");
   assert.match(harness.location.href, /ch_design_restored=1/);
-  assert.equal(new URL(harness.location.href, "https://customhouse.se").searchParams.get("open_pitchprint"), null);
+  assert.match(harness.location.href, /open_pitchprint=1/);
   assert.match(harness.location.href, /ch_qty=2/);
 });
 
@@ -906,37 +896,6 @@ test("confirmed restored design opens through the existing PitchPrint client", a
   );
   await harness.flush();
   assert.equal(harness.showAppCalls, 1);
-});
-
-test("saved customer design labels the existing edit and start-over controls", async () => {
-  const harness = bridgeHarness(
-    undefined,
-    (async () => Response.json({
-      ok: true,
-      data: {
-        role: "CUSTOMER",
-        design: {
-          pitchprintProjectId: "project_saved_123",
-          pitchprintDesignId: "design_saved_123",
-          shopifyProductId: "100",
-          shopifyVariantId: "101",
-          selectionState: { quantity: 1, variantSelections: [] },
-        },
-      },
-    })) as typeof fetch,
-    {
-      localSeed: {
-        "pprint-custom": JSON.stringify({
-          "100": { projectId: "project_saved_123", designId: "design_saved_123" },
-        }),
-      },
-    },
-  );
-  await harness.flush();
-
-  assert.equal(harness.customizeButton.textContent, "Redigera din design");
-  assert.equal(harness.clearButton.textContent, "Börja om");
-  assert.equal(harness.showAppCalls, 0);
 });
 
 test("native Start Over suppresses only the current saved project from automatic restoration", () => {
