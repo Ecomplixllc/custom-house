@@ -31,9 +31,6 @@
   const PITCHPRINT_BUTTON_LABEL = 'Designa nu';
   const CUSTOMER_EDIT_BUTTON_LABEL = 'Redigera din design';
   const CUSTOMER_START_OVER_BUTTON_LABEL = 'Börja om';
-  const CUSTOMER_ACTIONS_SELECTOR = '[data-customhouse-customer-design-actions]';
-  const CUSTOMER_EDIT_SELECTOR = '[data-customhouse-customer-edit]';
-  const CUSTOMER_START_OVER_SELECTOR = '[data-customhouse-customer-start-over]';
   const log = (message, detail) => {
     if (detail) {
       console.log(`[CustomHouse PitchPrint] ${message}`, detail);
@@ -418,9 +415,6 @@
     const hasSavedDesign = Boolean(productId && currentNativeSavedProjectId(productId));
     const customizeButtons = Array.from(document.querySelectorAll(PITCHPRINT_BUTTON_SELECTOR));
     const clearButtons = Array.from(document.querySelectorAll('#pp_clear_design_btn'));
-    const customerActions = root?.querySelector?.(CUSTOMER_ACTIONS_SELECTOR);
-
-    if (customerActions) customerActions.hidden = !hasSavedDesign;
 
     for (const button of customizeButtons) {
       button.textContent = hasSavedDesign ? CUSTOMER_EDIT_BUTTON_LABEL : PITCHPRINT_BUTTON_LABEL;
@@ -438,32 +432,6 @@
       button.removeAttribute?.('hidden');
     }
   }
-
-  const clearNativeSavedDesign = (productId) => {
-    const storage = localStore();
-    const normalizedProductId = numericId(productId);
-    if (!storage || !normalizedProductId) return;
-    const records = parseJson(storage.getItem(PITCHPRINT_CUSTOM_STORAGE_KEY), {}) || {};
-    if (!records?.[normalizedProductId]) return;
-    delete records[normalizedProductId];
-    storage.setItem(PITCHPRINT_CUSTOM_STORAGE_KEY, JSON.stringify(records));
-  };
-
-  const openCustomerPitchPrint = (root) => {
-    const client = window.ppclient;
-    if (client && typeof client.showApp === 'function') {
-      client.showApp();
-      return true;
-    }
-
-    const trigger = root?.querySelector?.(triggerSelector) || document.querySelector(triggerSelector);
-    if (trigger && typeof trigger.click === 'function') {
-      trigger.click();
-      return true;
-    }
-
-    return false;
-  };
 
   const cleanResumeUrl = () => {
     try {
@@ -1457,36 +1425,6 @@
 
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
-    const customerEditButton = target?.closest?.(CUSTOMER_EDIT_SELECTOR);
-    if (customerEditButton) {
-      event.preventDefault?.();
-      const root = customerEditButton.closest(rootSelector) || document.querySelector(rootSelector);
-      if (!openCustomerPitchPrint(root)) {
-        setStatus(root, 'The designer is still loading. Please try again.', true);
-      }
-      return;
-    }
-
-    const customerStartOverButton = target?.closest?.(CUSTOMER_START_OVER_SELECTOR);
-    if (customerStartOverButton) {
-      event.preventDefault?.();
-      const root = customerStartOverButton.closest(rootSelector) || document.querySelector(rootSelector);
-      const productId = numericId(getRootProductId(root));
-      const projectId = currentNativeSavedProjectId(productId) || String(state.lastSaved?.projectId || '');
-      if (productId && projectId) {
-        sessionStore()?.setItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`, projectId);
-        sessionStore()?.removeItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`);
-        clearNativeSavedDesign(productId);
-      }
-      state.customerResumeReady = false;
-      state.customerResumeOpened = false;
-      applyCustomerDesignActionLabels();
-      if (!openCustomerPitchPrint(root)) {
-        setStatus(root, 'The designer is still loading. Please try again.', true);
-      }
-      return;
-    }
-
     const clearButton = target?.closest?.('#pp_clear_design_btn');
     if (clearButton) {
       const root = document.querySelector(rootSelector);
