@@ -34,7 +34,6 @@
   const CUSTOMER_ACTIONS_SELECTOR = '[data-customhouse-customer-design-actions]';
   const CUSTOMER_EDIT_SELECTOR = '[data-customhouse-customer-edit]';
   const CUSTOMER_START_OVER_SELECTOR = '[data-customhouse-customer-start-over]';
-  const CUSTOMER_DESIGN_LAUNCH_SELECTOR = '[data-customhouse-design-launch]';
   const log = (message, detail) => {
     if (detail) {
       console.log(`[CustomHouse PitchPrint] ${message}`, detail);
@@ -420,15 +419,8 @@
     const customizeButtons = Array.from(document.querySelectorAll(PITCHPRINT_BUTTON_SELECTOR));
     const clearButtons = Array.from(document.querySelectorAll('#pp_clear_design_btn'));
     const customerActions = root?.querySelector?.(CUSTOMER_ACTIONS_SELECTOR);
-    const designLaunchButtons = root ? Array.from(root.querySelectorAll(CUSTOMER_DESIGN_LAUNCH_SELECTOR)) : [];
 
     if (customerActions) customerActions.hidden = !hasSavedDesign;
-
-    for (const button of designLaunchButtons) {
-      const label = hasSavedDesign ? CUSTOMER_EDIT_BUTTON_LABEL : PITCHPRINT_BUTTON_LABEL;
-      button.textContent = label;
-      button.setAttribute('aria-label', label);
-    }
 
     for (const button of customizeButtons) {
       button.textContent = hasSavedDesign ? CUSTOMER_EDIT_BUTTON_LABEL : PITCHPRINT_BUTTON_LABEL;
