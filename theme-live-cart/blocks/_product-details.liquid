@@ -272,25 +272,6 @@
           <p class="marked-product-actions__cart-status" data-cart-status role="status" aria-live="polite" hidden></p>
         </div>
 
-        {% if is_pitchprint_required_product %}
-          <div class="marked-product-actions__customer-design" data-customhouse-customer-design-actions hidden>
-            <button
-              class="marked-product-actions__customer-design-button marked-product-actions__customer-design-button--edit"
-              type="button"
-              data-customhouse-customer-edit
-            >
-              Redigera din design
-            </button>
-            <button
-              class="marked-product-actions__customer-design-button marked-product-actions__customer-design-button--start-over"
-              type="button"
-              data-customhouse-customer-start-over
-            >
-              Börja om
-            </button>
-          </div>
-        {% endif %}
-
         {% unless is_pitchprint_required_product %}
           <div class="marked-product-actions__block marked-product-actions__block--buy-now">
             <div class="marked-product-actions__buy-now">
@@ -888,37 +869,6 @@
 
   #ProductInformation-{{ section.id }} .marked-product-actions__cart-status[hidden] {
     display: none !important;
-  }
-
-  #ProductInformation-{{ section.id }} .marked-product-actions__customer-design[hidden] {
-    display: none !important;
-  }
-
-  #ProductInformation-{{ section.id }} .marked-product-actions__customer-design {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    margin-top: 10px !important;
-  }
-
-  #ProductInformation-{{ section.id }} .marked-product-actions__customer-design-button {
-    min-height: 44px !important;
-    border: 1px solid rgba(200, 255, 0, 0.72) !important;
-    border-radius: 8px !important;
-    padding: 0 14px !important;
-    background: rgba(200, 255, 0, 0.08) !important;
-    color: currentColor !important;
-    font: inherit !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    text-transform: uppercase !important;
-    cursor: pointer !important;
-  }
-
-  #ProductInformation-{{ section.id }} .marked-product-actions__customer-design-button:hover,
-  #ProductInformation-{{ section.id }} .marked-product-actions__customer-design-button:focus-visible {
-    background: rgba(200, 255, 0, 0.18) !important;
   }
 
   #ProductInformation-{{ section.id }} .marked-product-actions__buy-now .shopify-payment-button__button,

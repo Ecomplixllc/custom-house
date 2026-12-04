@@ -137,7 +137,6 @@ type BridgeHarness = {
   showAppCalls: number;
   customizeButton: { textContent: string; hidden: boolean };
   clearButton: { textContent: string; hidden: boolean };
-  customerActions: { hidden: boolean };
   clickClearDesign(): void;
   logs: Array<{ level: string; message: string; detail?: unknown }>;
 };
@@ -175,7 +174,6 @@ function bridgeHarness(
   const status = { textContent: "", hidden: true, classList: { toggle() {} } };
   const customizeButton = { textContent: "", hidden: false, setAttribute() {} };
   const clearButton = { textContent: "", hidden: false, setAttribute() {} };
-  const customerActions = { hidden: true };
   let pricing: Record<string, unknown> = initialPricing || {
     version: 1,
     currency: "SEK",
@@ -237,7 +235,6 @@ function bridgeHarness(
       if (selector === "[data-marked-product-actions]") return actions;
       if (selector === 'form[data-customhouse-pitchprint-form="true"]') return form;
       if (selector === "[data-cart-status]") return status;
-      if (selector === "[data-customhouse-customer-design-actions]") return customerActions;
       return null;
     },
     querySelectorAll() {
@@ -401,7 +398,6 @@ function bridgeHarness(
     get showAppCalls() { return showAppCalls; },
     customizeButton,
     clearButton,
-    customerActions,
     clickClearDesign() {
       for (const listener of documentListeners.get("click") || []) {
         listener({ target: new FakeElement() });
@@ -940,7 +936,6 @@ test("saved customer design labels the existing edit and start-over controls", a
 
   assert.equal(harness.customizeButton.textContent, "Redigera din design");
   assert.equal(harness.clearButton.textContent, "Börja om");
-  assert.equal(harness.customerActions.hidden, false);
   assert.equal(harness.showAppCalls, 0);
 });
 

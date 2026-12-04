@@ -30,9 +30,6 @@ test("product page uses the approved Swedish action labels", () => {
     productDetails,
     /addButtonLabel\.textContent = canAttemptPurchase \? 'Lägg i varukorg' : 'Slutsåld';/,
   );
-  assert.match(productDetails, /data-customhouse-customer-design-actions hidden/);
-  assert.match(productDetails, /data-customhouse-customer-edit[\s\S]*?Redigera din design/);
-  assert.match(productDetails, /data-customhouse-customer-start-over[\s\S]*?Börja om/);
   assert.doesNotMatch(
     productDetails,
     /if \(pitchPrintRequired\) \{[\s\S]*?openPitchPrintCustomize\(\);[\s\S]*?return;/,
@@ -40,8 +37,5 @@ test("product page uses the approved Swedish action labels", () => {
   assert.match(productDetails, /fetch\(cartAddUrl, \{[\s\S]*?method: 'POST'/);
   assert.match(pitchPrintHandoff, /#pp_customize_design_btn/);
   assert.match(pitchPrintHandoff, /PITCHPRINT_BUTTON_LABEL = 'Designa nu'/);
-  assert.match(pitchPrintHandoff, /CUSTOMER_ACTIONS_SELECTOR/);
-  assert.match(pitchPrintHandoff, /CUSTOMER_EDIT_SELECTOR/);
-  assert.match(pitchPrintHandoff, /CUSTOMER_START_OVER_SELECTOR/);
   assert.match(pitchPrintHandoff, /new MutationObserver/);
 });
