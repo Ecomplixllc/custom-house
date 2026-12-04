@@ -250,6 +250,20 @@
           </div>
         </div>
 
+        {% if is_pitchprint_required_product %}
+          <div class="marked-product-actions__block marked-product-actions__block--customize">
+            <button
+              class="marked-product-actions__customize"
+              type="button"
+              data-pitchprint-customize-trigger
+              data-customhouse-design-launch
+              aria-label="Designa nu"
+            >
+              Designa nu
+            </button>
+          </div>
+        {% endif %}
+
         <div class="marked-product-actions__block marked-product-actions__block--add">
           <button
             class="marked-product-actions__add"
@@ -837,6 +851,7 @@
   }
 
   #ProductInformation-{{ section.id }} .marked-product-actions__add,
+  #ProductInformation-{{ section.id }} .marked-product-actions__customize,
   #ProductInformation-{{ section.id }} .marked-product-actions__buy-now .shopify-payment-button__button,
   #ProductInformation-{{ section.id }} .marked-product-actions__buy-now button {
     display: inline-flex !important;
@@ -863,6 +878,17 @@
     border: 1px solid #c8ff00 !important;
     background: #000 !important;
     color: #fff !important;
+  }
+
+  #ProductInformation-{{ section.id }} .marked-product-actions__customize {
+    border: 1px solid rgba(164, 66, 255, 0.9) !important;
+    background: rgba(164, 66, 255, 0.16) !important;
+    color: currentColor !important;
+  }
+
+  #ProductInformation-{{ section.id }} .marked-product-actions__customize:hover,
+  #ProductInformation-{{ section.id }} .marked-product-actions__customize:focus-visible {
+    background: rgba(164, 66, 255, 0.3) !important;
   }
 
   #ProductInformation-{{ section.id }} .marked-product-actions__add:disabled {
