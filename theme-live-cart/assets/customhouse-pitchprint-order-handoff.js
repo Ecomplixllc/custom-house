@@ -29,6 +29,8 @@
   const formSelector = 'form[data-customhouse-pitchprint-form="true"]';
   const PITCHPRINT_BUTTON_SELECTOR = '#pp_customize_design_btn';
   const PITCHPRINT_BUTTON_LABEL = 'Designa nu';
+  const CUSTOMER_EDIT_BUTTON_LABEL = 'Redigera din design';
+  const CUSTOMER_START_OVER_BUTTON_LABEL = 'Börja om';
   const log = (message, detail) => {
     if (detail) {
       console.log(`[CustomHouse PitchPrint] ${message}`, detail);
@@ -66,9 +68,15 @@
   if (typeof MutationObserver === 'function') {
     const pitchPrintButtonObserver = new MutationObserver((records) => {
       for (const record of records) {
-        if (record.target instanceof Element) applyPitchPrintButtonLabel(record.target);
+        if (record.target instanceof Element) {
+          applyPitchPrintButtonLabel(record.target);
+          applyCustomerDesignActionLabels(record.target);
+        }
         for (const node of record.addedNodes) {
-          if (node instanceof Element) applyPitchPrintButtonLabel(node);
+          if (node instanceof Element) {
+            applyPitchPrintButtonLabel(node);
+            applyCustomerDesignActionLabels(node);
+          }
         }
       }
     });
@@ -401,6 +409,30 @@
     return String(records?.[numericId(productId)]?.projectId || '').trim();
   };
 
+  function applyCustomerDesignActionLabels() {
+    const root = document.querySelector(rootSelector);
+    const productId = numericId(getRootProductId(root));
+    const hasSavedDesign = Boolean(productId && currentNativeSavedProjectId(productId));
+    const customizeButtons = Array.from(document.querySelectorAll(PITCHPRINT_BUTTON_SELECTOR));
+    const clearButtons = Array.from(document.querySelectorAll('#pp_clear_design_btn'));
+
+    for (const button of customizeButtons) {
+      button.textContent = hasSavedDesign ? CUSTOMER_EDIT_BUTTON_LABEL : PITCHPRINT_BUTTON_LABEL;
+      button.setAttribute('aria-label', button.textContent);
+      if (hasSavedDesign) {
+        button.hidden = false;
+        button.removeAttribute?.('hidden');
+      }
+    }
+    for (const button of clearButtons) {
+      if (!hasSavedDesign) continue;
+      button.textContent = CUSTOMER_START_OVER_BUTTON_LABEL;
+      button.setAttribute('aria-label', CUSTOMER_START_OVER_BUTTON_LABEL);
+      button.hidden = false;
+      button.removeAttribute?.('hidden');
+    }
+  }
+
   const cleanResumeUrl = () => {
     try {
       const url = new URL(window.location.href);
@@ -416,6 +448,7 @@
   const reopenUrlForDesign = (design, openDesigner) => {
     const url = new URL(window.location.href);
     url.searchParams.delete('ch_design_resume');
+    url.searchParams.delete('open_pitchprint');
     url.searchParams.set('ch_design_restored', '1');
     if (openDesigner) url.searchParams.set('open_pitchprint', '1');
     const variantId = numericId(design?.shopifyVariantId);
@@ -428,7 +461,6 @@
   const loginUrlForPendingDesign = (design) => {
     const returnUrl = new URL(window.location.href);
     returnUrl.searchParams.set('ch_design_resume', '1');
-    returnUrl.searchParams.set('open_pitchprint', '1');
     if (design.shopifyVariantId) returnUrl.searchParams.set('variant', design.shopifyVariantId);
     if (design.quantity) returnUrl.searchParams.set('ch_qty', String(design.quantity));
     const relativeReturn = `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`;
@@ -474,6 +506,7 @@
     const root = document.querySelector(rootSelector);
     const productId = numericId(getRootProductId(root));
     if (!root || !productId) return;
+    applyCustomerDesignActionLabels();
 
     const url = new URL(window.location.href);
     const resumeState = url.searchParams.get('ch_design_resume');
@@ -504,7 +537,7 @@
         }
         sessionStore()?.removeItem(CUSTOMER_PENDING_KEY);
         sessionStore()?.setItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`, response.design.pitchprintProjectId);
-        window.location.href = reopenUrlForDesign(response.design, true);
+        window.location.href = reopenUrlForDesign(response.design, false);
       } catch (error) {
         warn(`Customer design recovery failed: ${error?.message || 'request failed'}`);
         setStatus(root, 'Your design is still saved. Please sign in and try again.', true);
