@@ -11,6 +11,8 @@
     loggedRevision: '',
     lastSaved: null,
     pendingPublicCart: null,
+    customerResumeReady: false,
+    customerResumeOpened: false,
     publicSaveInFlight: false,
     inFlight: false,
     handledProjects: new Set(),
@@ -37,6 +39,11 @@
   const warn = (message) => console.warn(`[CustomHouse PitchPrint] ${message}`);
   const publicContract = window.CustomHousePublicPitchPrintContract;
   const PENDING_PUBLIC_SAVE_ID = '__CUSTOMHOUSE_PUBLIC_SAVE_PENDING__';
+  const CUSTOMER_DESIGN_ENDPOINT = routePath => route(`apps/customhouse/api/customer-pitchprint-designs${routePath || ''}`);
+  const CUSTOMER_PENDING_KEY = 'customhouse:pitchprint:pending-customer-design';
+  const CUSTOMER_RESTORED_PREFIX = 'customhouse:pitchprint:restored:';
+  const CUSTOMER_SUPPRESSED_PREFIX = 'customhouse:pitchprint:suppressed:';
+  const PITCHPRINT_CUSTOM_STORAGE_KEY = 'pprint-custom';
 
   const applyPitchPrintButtonLabel = (root = document) => {
     const candidates = [];
@@ -79,6 +86,26 @@
   const route = (path) => {
     const root = window.Shopify?.routes?.root || '/';
     return root.replace(/\/?$/, '/') + String(path || '').replace(/^\//, '');
+  };
+
+  const browserStorage = (kind) => {
+    try {
+      const storage = window[kind];
+      const probe = '__customhouse_storage_probe__';
+      storage?.setItem(probe, '1');
+      storage?.removeItem(probe);
+      return storage || null;
+    } catch {
+      return null;
+    }
+  };
+
+  const sessionStore = () => browserStorage('sessionStorage');
+  const localStore = () => browserStorage('localStorage');
+
+  const numericId = (value) => {
+    const match = String(value || '').trim().match(/(\d+)$/);
+    return match ? match[1] : '';
   };
 
   const PITCHPRINT_ORIGIN = 'https://pitchprint.io';
@@ -309,6 +336,201 @@
     request.timeout = 20000;
     request.send(JSON.stringify(payload));
   });
+
+  const apiData = (response) => response?.data && typeof response.data === 'object'
+    ? response.data
+    : response;
+
+  const currentCustomerSelection = (value, source) => {
+    const snapshot = state.snapshot;
+    const contract = publicContract.buildCartSelectionContract({
+      value,
+      source,
+      snapshot,
+      config: refreshPublicConfig() || state.config || {},
+    });
+    return {
+      productId: numericId(snapshot?.productId || state.config?.productId || getRootProductId(snapshot?.root)),
+      variantId: numericId(snapshot?.variantId),
+      quantity: Number(snapshot?.quantity || contract?.totalQuantity || 1),
+      variantSelections: Array.isArray(contract?.selections) ? contract.selections : [],
+    };
+  };
+
+  const customerDesignPayload = (projectId, designId, value, source) => {
+    const selection = currentCustomerSelection(value, source);
+    return {
+      intent: 'save',
+      pitchprintProjectId: projectId,
+      pitchprintDesignId: designId,
+      shopifyProductId: selection.productId,
+      shopifyVariantId: selection.variantId || null,
+      quantity: selection.quantity,
+      variantSelections: selection.variantSelections,
+      previewUrl: firstPreviewUrl(value?.previews || source?.previews || value?.previewUrl || source?.previewUrl),
+    };
+  };
+
+  const writeNativeSavedDesign = (design) => {
+    const productId = numericId(design?.shopifyProductId);
+    const projectId = String(design?.pitchprintProjectId || '').trim();
+    const designId = String(design?.pitchprintDesignId || '').trim();
+    const storage = localStore();
+    if (!storage || !productId || !projectId || !designId) return false;
+
+    const records = parseJson(storage.getItem(PITCHPRINT_CUSTOM_STORAGE_KEY), {}) || {};
+    const selectionState = design?.selectionState && typeof design.selectionState === 'object'
+      ? design.selectionState
+      : {};
+    records[productId] = {
+      ...(records[productId] || {}),
+      productId,
+      projectId,
+      designId,
+      previews: design.previewUrl ? [design.previewUrl] : (records[productId]?.previews || []),
+      variantSelections: Array.isArray(selectionState.variantSelections)
+        ? selectionState.variantSelections
+        : [],
+    };
+    storage.setItem(PITCHPRINT_CUSTOM_STORAGE_KEY, JSON.stringify(records));
+    return true;
+  };
+
+  const currentNativeSavedProjectId = (productId) => {
+    const records = parseJson(localStore()?.getItem(PITCHPRINT_CUSTOM_STORAGE_KEY), {}) || {};
+    return String(records?.[numericId(productId)]?.projectId || '').trim();
+  };
+
+  const cleanResumeUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      for (const name of ['ch_design_resume', 'ch_design_restored', 'ch_qty', 'open_pitchprint']) {
+        url.searchParams.delete(name);
+      }
+      window.history?.replaceState?.({}, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      // URL cleanup is cosmetic; recovery state is already server-confirmed.
+    }
+  };
+
+  const reopenUrlForDesign = (design, openDesigner) => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('ch_design_resume');
+    url.searchParams.set('ch_design_restored', '1');
+    if (openDesigner) url.searchParams.set('open_pitchprint', '1');
+    const variantId = numericId(design?.shopifyVariantId);
+    const quantity = Number(design?.selectionState?.quantity || 1);
+    if (variantId) url.searchParams.set('variant', variantId);
+    if (Number.isSafeInteger(quantity) && quantity > 0) url.searchParams.set('ch_qty', String(quantity));
+    return `${url.pathname}${url.search}${url.hash}`;
+  };
+
+  const loginUrlForPendingDesign = (design) => {
+    const returnUrl = new URL(window.location.href);
+    returnUrl.searchParams.set('ch_design_resume', '1');
+    returnUrl.searchParams.set('open_pitchprint', '1');
+    if (design.shopifyVariantId) returnUrl.searchParams.set('variant', design.shopifyVariantId);
+    if (design.quantity) returnUrl.searchParams.set('ch_qty', String(design.quantity));
+    const relativeReturn = `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`;
+    return `${route('customer_authentication/login')}?return_to=${encodeURIComponent(relativeReturn)}`;
+  };
+
+  const persistRegularCustomerDesign = async (projectId, designId, value, source) => {
+    const payload = customerDesignPayload(projectId, designId, value, source);
+    if (!payload.shopifyProductId) throw new Error('The product identity is unavailable.');
+    const response = apiData(await postJson(CUSTOMER_DESIGN_ENDPOINT(''), payload));
+    if (response?.ignored || response?.role === 'CREATOR') return;
+    const design = response?.design || payload;
+    const productId = numericId(payload.shopifyProductId);
+    sessionStore()?.removeItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`);
+
+    if (response?.requiresLogin) {
+      const pendingToken = String(response.pendingToken || '').trim();
+      if (!pendingToken) throw new Error('The login recovery token was not returned.');
+      sessionStore()?.setItem(CUSTOMER_PENDING_KEY, JSON.stringify({
+        token: pendingToken,
+        productId,
+        projectId,
+      }));
+      window.location.href = loginUrlForPendingDesign(payload);
+      return;
+    }
+
+    writeNativeSavedDesign(design);
+    sessionStore()?.setItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`, projectId);
+    setStatus(state.snapshot?.root, 'Design saved.', false);
+  };
+
+  const openResumedCustomerDesign = (client) => {
+    if (!state.customerResumeReady || state.customerResumeOpened) return;
+    if (!client || typeof client.showApp !== 'function') return;
+    state.customerResumeOpened = true;
+    client.showApp();
+    cleanResumeUrl();
+  };
+
+  const bootstrapCustomerDesign = async () => {
+    if (typeof fetch !== 'function') return;
+    const root = document.querySelector(rootSelector);
+    const productId = numericId(getRootProductId(root));
+    if (!root || !productId) return;
+
+    const url = new URL(window.location.href);
+    const resumeState = url.searchParams.get('ch_design_resume');
+    const restoredState = url.searchParams.get('ch_design_restored');
+    const quantity = Number(url.searchParams.get('ch_qty') || 0);
+    if (Number.isSafeInteger(quantity) && quantity > 0) {
+      const quantityInput = root.querySelector(`${formSelector} input[name="quantity"]`);
+      if (quantityInput) {
+        quantityInput.value = String(quantity);
+        quantityInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    if (restoredState === '1' && url.searchParams.get('open_pitchprint') === '1') {
+      state.customerResumeReady = true;
+      openResumedCustomerDesign(window.ppclient);
+      return;
+    }
+
+    const pending = parseJson(sessionStore()?.getItem(CUSTOMER_PENDING_KEY), null);
+    if (resumeState === '1' && pending?.token && numericId(pending.productId) === productId) {
+      try {
+        const response = apiData(await postJson(CUSTOMER_DESIGN_ENDPOINT(''), {
+          intent: 'claim',
+          pendingToken: pending.token,
+        }));
+        if (!response?.design || !writeNativeSavedDesign(response.design)) {
+          throw new Error('The saved design could not be restored.');
+        }
+        sessionStore()?.removeItem(CUSTOMER_PENDING_KEY);
+        sessionStore()?.setItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`, response.design.pitchprintProjectId);
+        window.location.href = reopenUrlForDesign(response.design, true);
+      } catch (error) {
+        warn(`Customer design recovery failed: ${error?.message || 'request failed'}`);
+        setStatus(root, 'Your design is still saved. Please sign in and try again.', true);
+      }
+      return;
+    }
+
+    try {
+      const response = await fetch(`${CUSTOMER_DESIGN_ENDPOINT('')}?product_id=${encodeURIComponent(productId)}`, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      });
+      const payload = apiData(await response.json());
+      const design = payload?.role === 'CUSTOMER' ? payload.design : null;
+      if (!design) return;
+      const projectId = String(design.pitchprintProjectId || '');
+      const suppressed = sessionStore()?.getItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`);
+      const restored = sessionStore()?.getItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`);
+      if (suppressed === projectId || restored === projectId || currentNativeSavedProjectId(productId) === projectId) return;
+      if (!writeNativeSavedDesign(design)) return;
+      sessionStore()?.setItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`, projectId);
+      window.location.href = reopenUrlForDesign(design, false);
+    } catch (error) {
+      warn(`Customer saved-design lookup failed: ${error?.message || 'request failed'}`);
+    }
+  };
 
   const normalizeProductionMethods = publicContract.normalizeProductionMethods;
 
@@ -966,7 +1188,19 @@
 
     const pending = state.pendingPublicCart;
     if (!pending) {
-      setStatus(state.snapshot?.root, 'Design saved. Preparing your cart...', false);
+      const designId = String(
+        value?.designId || value?.pitchprintDesignId || source?.designId || source?.pitchprintDesignId || ''
+      ).trim();
+      if (!designId) {
+        warn('Missing design ID for customer save');
+        setStatus(state.snapshot?.root, 'Your design was saved in the editor, but it could not be linked to your account.', true);
+        return;
+      }
+      setStatus(state.snapshot?.root, 'Saving design to your account...', false);
+      void persistRegularCustomerDesign(projectId, designId, value, source).catch((error) => {
+        warn(`Customer design persistence failed: ${error?.message || 'request failed'}`);
+        setStatus(state.snapshot?.root, 'Your design could not be linked to your account. Please try again.', true);
+      });
       return;
     }
 
@@ -1092,7 +1326,11 @@
 
     try {
       for (const ready of ['lib-ready', 'before-show', 'app-shown', 'editor-shown']) {
-        client.on(ready, () => { sendLatestProductConfig(); void loadCanonicalMethods(); });
+        client.on(ready, () => {
+          sendLatestProductConfig();
+          void loadCanonicalMethods();
+          openResumedCustomerDesign(client);
+        });
       }
       client.on('project-saved', handleProjectSaved);
       client.on('save-failed', handleProjectSaveFailed);
@@ -1104,6 +1342,7 @@
         LISTENER_EVENT_NAME: 'cart-ready, CUSTOMHOUSE_PP_CART_READY',
         LISTENER_BOUND: true,
       });
+      openResumedCustomerDesign(client);
       return true;
     } catch (error) {
       warn(`Client unavailable: ${error?.message || 'listener registration failed'}`);
@@ -1153,6 +1392,20 @@
 
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
+    const clearButton = target?.closest?.('#pp_clear_design_btn');
+    if (clearButton) {
+      const root = document.querySelector(rootSelector);
+      const productId = numericId(getRootProductId(root));
+      const projectId = currentNativeSavedProjectId(productId) || String(state.lastSaved?.projectId || '');
+      if (productId && projectId) {
+        sessionStore()?.setItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`, projectId);
+        sessionStore()?.removeItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`);
+      }
+      state.customerResumeReady = false;
+      state.customerResumeOpened = false;
+      cleanResumeUrl();
+      return;
+    }
     const root = target?.closest(triggerSelector)?.closest?.(rootSelector);
     if (!root) return;
 
@@ -1222,4 +1475,5 @@
   refreshPublicConfig();
   void loadCanonicalMethods();
   ensurePitchPrintListener();
+  void bootstrapCustomerDesign();
 })();
