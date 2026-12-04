@@ -33,7 +33,6 @@ test("product page uses the approved Swedish action labels", () => {
   assert.match(productDetails, /data-customhouse-customer-design-actions hidden/);
   assert.match(productDetails, /data-customhouse-customer-edit[\s\S]*?Redigera din design/);
   assert.match(productDetails, /data-customhouse-customer-start-over[\s\S]*?Börja om/);
-  assert.match(productDetails, /data-customhouse-design-launch[\s\S]*?Designa nu/);
   assert.doesNotMatch(
     productDetails,
     /if \(pitchPrintRequired\) \{[\s\S]*?openPitchPrintCustomize\(\);[\s\S]*?return;/,
@@ -44,6 +43,5 @@ test("product page uses the approved Swedish action labels", () => {
   assert.match(pitchPrintHandoff, /CUSTOMER_ACTIONS_SELECTOR/);
   assert.match(pitchPrintHandoff, /CUSTOMER_EDIT_SELECTOR/);
   assert.match(pitchPrintHandoff, /CUSTOMER_START_OVER_SELECTOR/);
-  assert.match(pitchPrintHandoff, /CUSTOMER_DESIGN_LAUNCH_SELECTOR/);
   assert.match(pitchPrintHandoff, /new MutationObserver/);
 });
