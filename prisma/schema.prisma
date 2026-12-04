@@ -515,6 +515,48 @@ model DesignSession {
   @@index([globalProductMappingId])
 }
 
+// Regular-customer PitchPrint projects are deliberately isolated from Creator
+// DesignSession records. Ownership is established only from a verified Shopify
+// app-proxy customer identity.
+model CustomerPitchPrintDesign {
+  id                  String   @id @default(cuid())
+  shop                String
+  customerId          String
+  pitchprintProjectId String
+  pitchprintDesignId  String
+  shopifyProductId    String
+  shopifyVariantId    String?
+  selectionStateJson  String   @default("{}") @db.Text
+  previewUrl          String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([shop, pitchprintProjectId])
+  @@index([shop, customerId, shopifyProductId, updatedAt])
+}
+
+// A short-lived opaque-token handoff keeps a guest save recoverable across the
+// Shopify customer-account redirect without trusting a browser customer ID.
+model PendingCustomerPitchPrintDesign {
+  id                  String    @id @default(cuid())
+  shop                String
+  tokenHash           String    @unique
+  pitchprintProjectId String
+  pitchprintDesignId  String
+  shopifyProductId    String
+  shopifyVariantId    String?
+  selectionStateJson  String    @default("{}") @db.Text
+  previewUrl          String?
+  expiresAt           DateTime
+  claimedAt           DateTime?
+  claimedCustomerId   String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@unique([shop, pitchprintProjectId])
+  @@index([shop, expiresAt])
+}
+
 model CreatorDesign {
   id                           String                  @id @default(cuid())
   shop                         String

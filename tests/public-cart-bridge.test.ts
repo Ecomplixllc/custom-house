@@ -132,16 +132,43 @@ type BridgeHarness = {
   acknowledgements: Array<Record<string, unknown>>;
   clientFires: Array<{ eventName: string; data: Record<string, unknown> }>;
   location: { href: string; origin: string };
+  sessionStorage: Map<string, string>;
+  localStorage: Map<string, string>;
+  showAppCalls: number;
+  clickClearDesign(): void;
   logs: Array<{ level: string; message: string; detail?: unknown }>;
 };
 
-function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: typeof fetch): BridgeHarness {
+type BridgeOptions = {
+  locationHref?: string;
+  customerResponse?: (payload: Record<string, unknown>) => {
+    status?: number;
+    body: Record<string, unknown>;
+  };
+  sessionSeed?: Record<string, string>;
+  localSeed?: Record<string, string>;
+};
+
+function bridgeHarness(
+  initialPricing?: Record<string, unknown>,
+  fetchConfig?: typeof fetch,
+  options: BridgeOptions = {},
+): BridgeHarness {
   const listeners = new Map<string, Array<(event: Record<string, unknown>) => void>>();
+  const documentListeners = new Map<string, Array<(event: Record<string, unknown>) => void>>();
   const requests: Array<{ url: string; payload: Record<string, unknown> }> = [];
   const acknowledgements: Array<Record<string, unknown>> = [];
   const clientFires: Array<{ eventName: string; data: Record<string, unknown> }> = [];
   const clientListeners = new Map<string, Array<(event: Record<string, unknown>) => void>>();
   const logs: Array<{ level: string; message: string; detail?: unknown }> = [];
+  let showAppCalls = 0;
+  const sessionStorage = new Map(Object.entries(options.sessionSeed || {}));
+  const localStorage = new Map(Object.entries(options.localSeed || {}));
+  const storage = (values: Map<string, string>) => ({
+    getItem(key: string) { return values.get(key) ?? null; },
+    setItem(key: string, value: string) { values.set(key, String(value)); },
+    removeItem(key: string) { values.delete(key); },
+  });
   const status = { textContent: "", hidden: true, classList: { toggle() {} } };
   let pricing: Record<string, unknown> = initialPricing || {
     version: 1,
@@ -210,7 +237,10 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
       return [];
     },
   };
-  const location = { href: "https://customhouse.se/products/t-shirt", origin: "https://customhouse.se" };
+  const location = {
+    href: options.locationHref || "https://customhouse.se/products/t-shirt",
+    origin: "https://customhouse.se",
+  };
 
   class FakeXmlHttpRequest {
     status = 0;
@@ -227,7 +257,11 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
     send(body: string) {
       const payload = JSON.parse(body) as Record<string, unknown>;
       requests.push({ url: this.url, payload });
-      if (this.url.includes("public-production-cart")) {
+      if (this.url.includes("customer-pitchprint-designs") && options.customerResponse) {
+        const response = options.customerResponse(payload);
+        this.status = response.status ?? 200;
+        this.responseText = JSON.stringify(response.body);
+      } else if (this.url.includes("public-production-cart")) {
         this.status = 200;
         this.responseText = JSON.stringify({
           ok: true,
@@ -258,9 +292,13 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
     __customHousePitchPrintOrderHandoffState?: { snapshot: unknown };
   } = {
     location,
+    sessionStorage: storage(sessionStorage),
+    localStorage: storage(localStorage),
+    history: { replaceState() {} },
     Shopify: { routes: { root: "/" } },
     ppclient: {
       vars: { designId: "base_design_123", projectId: "" },
+      showApp() { showAppCalls += 1; },
       on(eventName: string, listener: (event: Record<string, unknown>) => void) {
         clientListeners.set(eventName, [...(clientListeners.get(eventName) || []), listener]);
       },
@@ -279,8 +317,15 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
     querySelectorAll(selector: string) {
       return selector === '[data-customhouse-pitchprint-required="true"]' ? [root] : [];
     },
-    addEventListener() {},
+    addEventListener(type: string, listener: (event: Record<string, unknown>) => void) {
+      documentListeners.set(type, [...(documentListeners.get(type) || []), listener]);
+    },
   };
+  class FakeElement {
+    closest(selector: string) {
+      return selector === "#pp_clear_design_btn" ? this : null;
+    }
+  }
   const sandbox: Record<string, unknown> = {
     window: windowObject,
     document: documentObject,
@@ -289,7 +334,15 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
     Intl,
     Map,
     Set,
-    Element: class {},
+    Element: FakeElement,
+    Event: class {
+      type: string;
+      options?: unknown;
+      constructor(type: string, options?: unknown) {
+        this.type = type;
+        this.options = options;
+      }
+    },
     requestAnimationFrame(callback: () => void) { callback(); },
     queueMicrotask,
     console: {
@@ -332,6 +385,14 @@ function bridgeHarness(initialPricing?: Record<string, unknown>, fetchConfig?: t
     acknowledgements,
     clientFires,
     location,
+    sessionStorage,
+    localStorage,
+    get showAppCalls() { return showAppCalls; },
+    clickClearDesign() {
+      for (const listener of documentListeners.get("click") || []) {
+        listener({ target: new FakeElement() });
+      }
+    },
     logs,
   };
 }
@@ -675,5 +736,205 @@ test("public cart artwork summary includes only the claimed designed placements"
         },
       ],
     },
+  );
+});
+
+test("guest Save Design stores a pending token and returns through Shopify login", async () => {
+  const token = "pending_customer_design_token_1234567890";
+  const harness = bridgeHarness(undefined, undefined, {
+    customerResponse: () => ({
+      status: 201,
+      body: {
+        ok: true,
+        data: { role: "GUEST", requiresLogin: true, pendingToken: token },
+      },
+    }),
+  });
+
+  harness.emitClient("project-saved", {
+    projectId: "project_guest_123",
+    designId: "design_guest_123",
+    previews: ["https://pitchprint.io/previews/project_guest_123.jpg"],
+    source: {
+      designId: "design_guest_123",
+      variantSelections: [
+        { variantId: "101", color: "Green", size: "M", quantity: 1 },
+      ],
+    },
+  });
+  await harness.flush();
+
+  const saveRequest = harness.requests.find(({ url }) => url.includes("customer-pitchprint-designs"));
+  assert.equal(saveRequest?.payload.intent, "save");
+  assert.equal(saveRequest?.payload.shopifyProductId, "100");
+  assert.equal(saveRequest?.payload.pitchprintProjectId, "project_guest_123");
+  const pending = JSON.parse(
+    harness.sessionStorage.get("customhouse:pitchprint:pending-customer-design") || "{}",
+  );
+  assert.equal(pending.token, token);
+  assert.match(harness.location.href, /^\/customer_authentication\/login\?return_to=/);
+  const returnTo = new URL(
+    harness.location.href,
+    "https://customhouse.se",
+  ).searchParams.get("return_to") || "";
+  assert.match(returnTo, /^\/products\/t-shirt\?/);
+  assert.equal(new URL(returnTo, "https://customhouse.se").searchParams.get("ch_design_resume"), "1");
+});
+
+test("logged-in Save Design persists and primes the existing native PitchPrint project", async () => {
+  const harness = bridgeHarness(undefined, undefined, {
+    customerResponse: (payload) => ({
+      body: {
+        ok: true,
+        data: {
+          role: "CUSTOMER",
+          requiresLogin: false,
+          design: {
+            pitchprintProjectId: payload.pitchprintProjectId,
+            pitchprintDesignId: payload.pitchprintDesignId,
+            shopifyProductId: "100",
+            shopifyVariantId: "101",
+            selectionState: {
+              quantity: 1,
+              variantSelections: [{ variantId: "101", quantity: 1, color: "Green", size: "M" }],
+            },
+          },
+        },
+      },
+    }),
+  });
+
+  harness.emitClient("project-saved", {
+    projectId: "project_customer_123",
+    designId: "design_customer_123",
+    source: { designId: "design_customer_123" },
+  });
+  await harness.flush();
+
+  assert.equal(harness.location.href, "https://customhouse.se/products/t-shirt");
+  const nativeProjects = JSON.parse(harness.localStorage.get("pprint-custom") || "{}");
+  assert.equal(nativeProjects["100"].projectId, "project_customer_123");
+  assert.equal(nativeProjects["100"].designId, "design_customer_123");
+});
+
+test("successful login claim clears the pending token only after server confirmation", async () => {
+  const pendingKey = "customhouse:pitchprint:pending-customer-design";
+  const token = "pending_customer_design_token_1234567890";
+  const harness = bridgeHarness(
+    undefined,
+    (async () => Response.json({ ok: true, data: { role: "CUSTOMER", design: null } })) as typeof fetch,
+    {
+      locationHref: "https://customhouse.se/products/t-shirt?ch_design_resume=1&open_pitchprint=1&variant=101&ch_qty=2",
+      sessionSeed: {
+        [pendingKey]: JSON.stringify({ token, productId: "100", projectId: "project_login_123" }),
+      },
+      customerResponse: () => ({
+        body: {
+          ok: true,
+          data: {
+            role: "CUSTOMER",
+            design: {
+              pitchprintProjectId: "project_login_123",
+              pitchprintDesignId: "design_login_123",
+              shopifyProductId: "100",
+              shopifyVariantId: "101",
+              selectionState: { quantity: 2, variantSelections: [] },
+            },
+          },
+        },
+      }),
+    },
+  );
+  await harness.flush();
+
+  const claim = harness.requests.find(({ url }) => url.includes("customer-pitchprint-designs"));
+  assert.equal(claim?.payload.intent, "claim");
+  assert.equal(claim?.payload.pendingToken, token);
+  assert.equal(harness.sessionStorage.has(pendingKey), false);
+  assert.equal(JSON.parse(harness.localStorage.get("pprint-custom") || "{}")["100"].projectId, "project_login_123");
+  assert.match(harness.location.href, /ch_design_restored=1/);
+  assert.match(harness.location.href, /open_pitchprint=1/);
+  assert.match(harness.location.href, /ch_qty=2/);
+});
+
+test("failed login claim keeps the pending token for retry and does not prime native storage", async () => {
+  const pendingKey = "customhouse:pitchprint:pending-customer-design";
+  const token = "pending_customer_design_token_1234567890";
+  const harness = bridgeHarness(
+    undefined,
+    (async () => Response.json({ ok: true, data: { role: "CUSTOMER", design: null } })) as typeof fetch,
+    {
+      locationHref: "https://customhouse.se/products/t-shirt?ch_design_resume=1",
+      sessionSeed: {
+        [pendingKey]: JSON.stringify({ token, productId: "100", projectId: "project_retry_123" }),
+      },
+      customerResponse: () => ({
+        status: 503,
+        body: { ok: false, error: { code: "TEMPORARY_FAILURE", message: "Try again." } },
+      }),
+    },
+  );
+  await harness.flush();
+
+  assert.equal(harness.sessionStorage.has(pendingKey), true);
+  assert.equal(harness.localStorage.has("pprint-custom"), false);
+  assert.equal(harness.location.href.includes("ch_design_resume=1"), true);
+});
+
+test("confirmed restored design opens through the existing PitchPrint client", async () => {
+  const harness = bridgeHarness(
+    undefined,
+    (async () => Response.json({ ok: true, data: { role: "CUSTOMER", design: null } })) as typeof fetch,
+    {
+      locationHref: "https://customhouse.se/products/t-shirt?ch_design_restored=1&open_pitchprint=1",
+      localSeed: {
+        "pprint-custom": JSON.stringify({
+          "100": { projectId: "project_open_123", designId: "design_open_123" },
+        }),
+      },
+    },
+  );
+  await harness.flush();
+  assert.equal(harness.showAppCalls, 1);
+});
+
+test("native Start Over suppresses only the current saved project from automatic restoration", () => {
+  const harness = bridgeHarness(undefined, undefined, {
+    localSeed: {
+      "pprint-custom": JSON.stringify({
+        "100": { projectId: "project_start_over_123", designId: "design_start_over_123" },
+      }),
+    },
+  });
+  harness.clickClearDesign();
+  assert.equal(
+    harness.sessionStorage.get("customhouse:pitchprint:suppressed:100"),
+    "project_start_over_123",
+  );
+});
+
+test("cart continuation does not invoke the separate customer-account save flow", async () => {
+  const harness = bridgeHarness();
+  harness.dispatchMessage({
+    origin: "https://pitchprint.io",
+    source: { postMessage() {} },
+    data: {
+      type: "CUSTOMHOUSE_PP_CART_READY",
+      payload: {
+        projectId: "project_cart_only_123",
+        designId: "design_cart_only_123",
+        productionMethod: "DTG",
+        placementCount: 1,
+        totalQuantity: 1,
+        legalConfirmations: { rightsAccepted: true, termsAccepted: true },
+        artworkSource: { pages: [{ name: "Front", objects: [{ type: "text" }] }] },
+        variantSelections: [{ variantId: "101", color: "Green", size: "M", quantity: 1 }],
+      },
+    },
+  });
+  await harness.flush();
+  assert.equal(
+    harness.requests.some(({ url }) => url.includes("customer-pitchprint-designs")),
+    false,
   );
 });

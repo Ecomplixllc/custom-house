@@ -6,6 +6,8 @@ export async function action({ request }: ActionFunctionArgs) {
   const { shop } = await authenticate.webhook(request);
   await db.$transaction([
     db.session.deleteMany({ where: { shop } }),
+    db.pendingCustomerPitchPrintDesign.deleteMany({ where: { shop } }),
+    db.customerPitchPrintDesign.deleteMany({ where: { shop } }),
     db.creatorSaleAdjustment.deleteMany({ where: { shop } }),
     db.creatorOrderItem.deleteMany({ where: { shop } }),
     db.creatorSale.deleteMany({ where: { shop } }),
