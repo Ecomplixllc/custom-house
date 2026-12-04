@@ -952,7 +952,6 @@
   (function () {
     const productInfo = document.getElementById('ProductInformation-{{ section.id }}');
     const localizedText = {
-      customizeFirst: {{ 'customhouse.customize_first' | t | json }},
       variantAddRejected: {{ 'customhouse.variant_add_rejected' | t | json }},
       addedRedirecting: {{ 'customhouse.added_redirecting' | t | json }},
       variantAddError: {{ 'customhouse.variant_add_error' | t | json }}
@@ -970,9 +969,6 @@
     const cartStatus = productInfo.querySelector('[data-cart-status]');
     const forceAllowPurchase = Boolean(
       productActions && productActions.dataset.forceAllowPurchase === 'true'
-    );
-    const pitchPrintRequired = Boolean(
-      productActions && productActions.dataset.customhousePitchprintRequired === 'true'
     );
     let isAddingToCart = false;
 
@@ -1013,19 +1009,6 @@
 
     function redirectToCart() {
       window.location.href = getShopifyRoute('cart');
-    }
-
-    function openPitchPrintCustomize() {
-      const productRoot = productInfo.closest('[data-customhouse-pitchprint-required="true"]');
-      const trigger = productRoot && productRoot.querySelector('[data-pitchprint-customize-trigger]');
-
-      if (!trigger) {
-        setCartStatus(localizedText.customizeFirst, true);
-        return;
-      }
-
-      setCartStatus('', false);
-      trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
     }
 
     async function cartContainsVariant(variantId) {
@@ -1180,11 +1163,6 @@
     async function addCurrentVariantToCart() {
       if (!productForm || !addButton) return;
       if (isAddingToCart) return;
-
-      if (pitchPrintRequired) {
-        openPitchPrintCustomize();
-        return;
-      }
 
       const variantInput = productForm.querySelector('[name="id"]');
       const variantId = Number.parseInt(variantInput && variantInput.value, 10);
