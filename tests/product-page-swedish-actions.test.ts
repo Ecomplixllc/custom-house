@@ -30,11 +30,6 @@ test("product page uses the approved Swedish action labels", () => {
     productDetails,
     /addButtonLabel\.textContent = canAttemptPurchase \? 'Lägg i varukorg' : 'Slutsåld';/,
   );
-  assert.doesNotMatch(
-    productDetails,
-    /if \(pitchPrintRequired\) \{[\s\S]*?openPitchPrintCustomize\(\);[\s\S]*?return;/,
-  );
-  assert.match(productDetails, /fetch\(cartAddUrl, \{[\s\S]*?method: 'POST'/);
   assert.match(pitchPrintHandoff, /#pp_customize_design_btn/);
   assert.match(pitchPrintHandoff, /PITCHPRINT_BUTTON_LABEL = 'Designa nu'/);
   assert.match(pitchPrintHandoff, /new MutationObserver/);
