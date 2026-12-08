@@ -8173,6 +8173,7 @@
                 
                 <button data-balloon-pos="down" rv-data-balloon="model.lang.opacity_tip" rv-if="model.context.buttons.opacity" data-anchor="b" class="btn" data-cmd="opacity"><i class="icon-loader"></i></button>
                 <button data-balloon-pos="down" rv-data-balloon="model.lang.transform_tip | or 'Transform'" rv-if="model.context.buttons.transform" data-anchor="b" class="btn" data-cmd="transform"><i class="icon-zap"></i></button>
+                <button data-balloon-pos="down" rv-data-balloon="model.lang.delete_tip | or 'Delete selected item'" rv-if="model.context.buttons.remove" rv-aria-label="model.lang.delete_tip | or 'Delete selected item'" class="btn ch-text-delete-control" data-cmd="delete"><i class="icon-trash-2"></i></button>
                 <button data-balloon-pos="down" rv-data-balloon="model.lang.group_tip | or 'Group Items'" rv-if="model.context.many" class="btn" data-cmd="group"><i class="icon-p-ungrouped"></i></button>
                 <button data-balloon-pos="down" rv-data-balloon="model.lang.ungroup_tip | or 'UnGroup Items'" rv-if="model.context.buttons.ungroup" class="btn" data-cmd="ungroup"><i class="icon-p-grouped"></i></button>
                 <div rv-if="model.context.buttons.text" class="divider"></div>
@@ -9835,7 +9836,7 @@
 }
 
 /* V10.94: keep text editing focused without hiding native image tools. */
-#container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > :not([data-cmd="fonts"]):not([data-cmd="colors"]):not([data-cmd="size"]):not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="align"]):not([data-cmd="alignment"]):not([data-cmd="transform"]) {
+#container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > :not([data-cmd="fonts"]):not([data-cmd="colors"]):not([data-cmd="size"]):not([data-cmd="bold"]):not([data-cmd="italic"]):not([data-cmd="align"]):not([data-cmd="alignment"]):not([data-cmd="transform"]):not(.ch-text-delete-control) {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -9849,6 +9850,24 @@
 #container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > [data-cmd="align"],
 #container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > [data-cmd="alignment"] { order: 6 !important; }
 #container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > [data-cmd="transform"] { order: 7 !important; }
+
+#container [data-module="context"] > .ch-text-delete-control {
+  display: none !important;
+}
+
+#container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > .ch-text-delete-control {
+  display: inline-flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  order: 8 !important;
+  position: sticky !important;
+  right: 0;
+  z-index: 3;
+  flex: 0 0 44px !important;
+  color: #c72b45 !important;
+  background: #fff !important;
+  box-shadow: -5px 0 0 #fff;
+}
 
 #container:not(.ch-save-preview-open) [data-module="context"].ch-context-text-mode > .font-display {
   width: 148px !important;
