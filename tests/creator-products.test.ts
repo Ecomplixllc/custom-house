@@ -3182,9 +3182,8 @@ test("published metadata edit preserves status artwork project and public detail
       title: "New Public Title",
       descriptionHtml: "New public description.",
       seo: {
-        title: "New Public Title by Creator A Designs | Custom House",
-        description:
-          "New public description. Designed by Creator A Designs for Custom House.",
+        title: "New Public Title – Creator A Designs | Custom House",
+        description: "New public description.",
       },
     },
   ]);
@@ -4155,6 +4154,18 @@ test("native Creator publishing emits a versioned immutable cart validation cont
   assert.equal(
     metafields.find((item) => item.key === "creator_pricing_mode")?.value,
     "BAKED_IN_V1",
+  );
+  assert.deepEqual(
+    metafields.find(
+      (item) => item.namespace === "seo" && item.key === "hidden",
+    ),
+    {
+      ownerId: "gid://shopify/Product/500",
+      namespace: "seo",
+      key: "hidden",
+      type: "number_integer",
+      value: "1",
+    },
   );
 });
 

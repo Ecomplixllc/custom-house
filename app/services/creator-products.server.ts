@@ -306,6 +306,7 @@ export type PublicCreatorProductVariant = {
   numericId: string;
   title: string;
   availableForSale: boolean;
+  sku: string | null;
   price: {
     amount: string;
     currencyCode: string;
@@ -1692,6 +1693,7 @@ async function publicBaseProduct(
           legacyResourceId: string;
           title: string;
           availableForSale: boolean;
+          sku: string | null;
           price: string;
           selectedOptions: Array<{ name: string; value: string }>;
         }>;
@@ -1715,6 +1717,7 @@ async function publicBaseProduct(
             legacyResourceId
             title
             availableForSale
+            sku
             price
             selectedOptions { name value }
           }
@@ -1745,6 +1748,7 @@ async function publicBaseProduct(
       numericId: variant.legacyResourceId,
       title: variant.title,
       availableForSale: variant.availableForSale,
+      sku: variant.sku,
       price: {
         amount: variant.price,
         currencyCode: product.priceRangeV2.minVariantPrice.currencyCode,
