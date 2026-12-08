@@ -109,8 +109,10 @@ function liquidString(value: string) {
 
 export function creatorProductLiquidSeo(seo: CreatorProductSeo) {
   return [
-    `{%- assign page_title = ${liquidString(seo.title)} -%}`,
-    `{%- assign page_description = ${liquidString(seo.description)} -%}`,
+    `{%- assign customhouse_page_title = ${liquidString(seo.title)} -%}`,
+    "{%- capture page_title -%}{{ customhouse_page_title }}{%- endcapture -%}",
+    `{%- assign customhouse_page_description = ${liquidString(seo.description)} -%}`,
+    "{%- capture page_description -%}{{ customhouse_page_description }}{%- endcapture -%}",
   ].join("\n");
 }
 
