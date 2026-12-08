@@ -144,10 +144,15 @@ export async function storefrontThemeResponse(
   options?: { seo?: CreatorProductSeo },
 ) {
   if (!context.liquid) return response;
-  const pageSeo = options?.seo
-    ? `${creatorProductLiquidSeo(options.seo)}\n`
-    : "";
-  const content = `${pageSeo}${storefrontThemeContent(await response.text())}`;
+  const themeContent = storefrontThemeContent(await response.text());
+  const content = options?.seo
+    ? [
+        creatorProductLiquidSeo(options.seo),
+        "{% capture content_for_layout %}",
+        themeContent,
+        "{% endcapture %}",
+      ].join("\n")
+    : themeContent;
   return context.liquid(content, {
     status: response.status,
     headers: {
