@@ -1,3 +1,5 @@
+import { Buffer } from "node:buffer";
+
 const SEO_TITLE_LIMIT = 70;
 const SEO_DESCRIPTION_LIMIT = 160;
 const BRAND_SUFFIX = " | Custom House";
@@ -100,20 +102,14 @@ export function creatorProductSeo(
   };
 }
 
-function liquidString(value: string) {
-  return `"${value
-    .replaceAll("\\", "\\\\")
-    .replaceAll('"', '\\"')
-    .replace(/[\r\n]+/g, " ")}"`;
+function base64(value: string) {
+  return Buffer.from(value, "utf8").toString("base64");
 }
 
 export function creatorProductLiquidSeo(seo: CreatorProductSeo) {
-  return [
-    `{%- assign customhouse_page_title = ${liquidString(seo.title)} -%}`,
-    "{%- capture page_title -%}{{ customhouse_page_title }}{%- endcapture -%}",
-    `{%- assign customhouse_page_description = ${liquidString(seo.description)} -%}`,
-    "{%- capture page_description -%}{{ customhouse_page_description }}{%- endcapture -%}",
-  ].join("\n");
+  const title = base64(seo.title);
+  const description = base64(seo.description);
+  return `<template data-customhouse-seo-title="${title}" data-customhouse-seo-description="${description}"></template>`;
 }
 
 function publicHttpUrl(value: string) {

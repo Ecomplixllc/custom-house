@@ -147,8 +147,8 @@ export async function storefrontThemeResponse(
   const themeContent = storefrontThemeContent(await response.text());
   const content = options?.seo
     ? [
-        creatorProductLiquidSeo(options.seo),
         "{% capture content_for_layout %}",
+        creatorProductLiquidSeo(options.seo),
         themeContent,
         "{% endcapture %}",
       ].join("\n")

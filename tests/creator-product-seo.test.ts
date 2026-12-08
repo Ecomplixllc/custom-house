@@ -80,18 +80,30 @@ test("creator product SEO localizes missing-description fallbacks", () => {
   );
 });
 
-test("Creator Product Liquid SEO safely quotes special characters", () => {
+test("Creator Product Liquid SEO emits an inert encoded theme bridge", () => {
   const liquid = creatorProductLiquidSeo({
     title: 'North "Studio" {{ 7 | plus: 3 }}',
     description: "Creator's <limited> design",
   });
 
-  assert.match(liquid, /assign customhouse_page_title = "North \\"Studio\\" \{\{/);
-  assert.match(liquid, /capture page_title/);
-  assert.match(liquid, /assign customhouse_page_description = "Creator's <limited> design"/);
-  assert.match(liquid, /capture page_description/);
-  assert.equal((liquid.match(/capture page_title/g) || []).length, 1);
-  assert.equal((liquid.match(/capture page_description/g) || []).length, 1);
+  const title = liquid.match(/data-customhouse-seo-title="([^"]+)"/)?.[1];
+  const description = liquid.match(
+    /data-customhouse-seo-description="([^"]+)"/,
+  )?.[1];
+  assert.equal(
+    Buffer.from(title || "", "base64").toString("utf8"),
+    'North "Studio" {{ 7 | plus: 3 }}',
+  );
+  assert.equal(
+    Buffer.from(description || "", "base64").toString("utf8"),
+    "Creator's <limited> design",
+  );
+  assert.match(liquid, /^<template\b[^>]*><\/template>$/);
+  assert.ok(
+    title?.endsWith("=") || description?.endsWith("="),
+    "uses standard padded Base64",
+  );
+  assert.doesNotMatch(liquid, /<script|<title|<meta|\{\{/i);
 });
 
 test("Creator Product structured data uses real offers, currency, availability, images, and SKU", () => {

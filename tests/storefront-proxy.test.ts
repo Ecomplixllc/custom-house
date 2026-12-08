@@ -166,7 +166,7 @@ test("Shopify Liquid response keeps the published theme layout enabled", async (
   assert.doesNotMatch(liquidBody, /<!doctype|<html|<body|<main/i);
 });
 
-test("Shopify Liquid response assigns Creator Product SEO before the theme layout renders", async () => {
+test("Shopify Liquid response places encoded Creator Product SEO inside captured layout content", async () => {
   let liquidBody = "";
   await storefrontThemeResponse(
     new Response(
@@ -188,21 +188,21 @@ test("Shopify Liquid response assigns Creator Product SEO before the theme layou
     },
   );
 
-  assert.match(liquidBody, /^\{%- assign customhouse_page_title =/);
-  assert.match(liquidBody, /capture page_title/);
-  assert.match(liquidBody, /assign customhouse_page_description =/);
-  assert.match(liquidBody, /capture page_description/);
-  assert.match(liquidBody, /\{% capture content_for_layout %\}/);
+  assert.match(liquidBody, /^\{% capture content_for_layout %\}/);
+  assert.match(liquidBody, /data-customhouse-seo-title="[A-Za-z0-9+/]+={0,2}"/);
+  assert.match(
+    liquidBody,
+    /data-customhouse-seo-description="[A-Za-z0-9+/]+={0,2}"/,
+  );
   assert.match(liquidBody, /\{% endcapture %\}$/);
   assert.doesNotMatch(liquidBody, /Discarded shell title/);
-  assert.equal((liquidBody.match(/capture page_title/g) || []).length, 1);
-  assert.equal((liquidBody.match(/capture page_description/g) || []).length, 1);
-  assert.ok(
-    liquidBody.indexOf("capture page_description") <
-      liquidBody.indexOf("capture content_for_layout"),
-  );
+  assert.doesNotMatch(liquidBody, /<title|<meta\b|<script/i);
   assert.ok(
     liquidBody.indexOf("capture content_for_layout") <
+      liquidBody.indexOf("data-customhouse-seo-title"),
+  );
+  assert.ok(
+    liquidBody.indexOf("data-customhouse-seo-title") <
       liquidBody.indexOf("<div data-customhouse>"),
   );
 });

@@ -4155,17 +4155,11 @@ test("native Creator publishing emits a versioned immutable cart validation cont
     metafields.find((item) => item.key === "creator_pricing_mode")?.value,
     "BAKED_IN_V1",
   );
-  assert.deepEqual(
-    metafields.find(
+  assert.equal(
+    metafields.some(
       (item) => item.namespace === "seo" && item.key === "hidden",
     ),
-    {
-      ownerId: "gid://shopify/Product/500",
-      namespace: "seo",
-      key: "hidden",
-      type: "number_integer",
-      value: "1",
-    },
+    false,
   );
 });
 

@@ -1,0 +1,102 @@
+diff --git a/layout/theme.liquid b/layout/theme.liquid
+--- a/layout/theme.liquid
++++ b/layout/theme.liquid
+@@ -24,7 +24,30 @@
+       >
+     {% endif %}
+ 
+-    {%- render 'meta-tags' -%}
++    {%- assign customhouse_creator_product_proxy = false -%}
++    {%- if request.path contains '/apps/customhouse/creators/' and request.path contains '/products/' -%}
++      {%- assign customhouse_creator_product_proxy = true -%}
++      {%- capture customhouse_proxy_layout -%}{{ content_for_layout }}{%- endcapture -%}
++      {%- if customhouse_proxy_layout contains 'data-customhouse-seo-title="' and customhouse_proxy_layout contains 'data-customhouse-seo-description="' -%}
++        {%- assign customhouse_encoded_title = customhouse_proxy_layout | split: 'data-customhouse-seo-title="' | last | split: '"' | first -%}
++        {%- assign customhouse_encoded_description = customhouse_proxy_layout | split: 'data-customhouse-seo-description="' | last | split: '"' | first -%}
++        {%- assign customhouse_decoded_title = customhouse_encoded_title | base64_decode -%}
++        {%- assign customhouse_decoded_description = customhouse_encoded_description | base64_decode -%}
++        {%- assign customhouse_reencoded_title = customhouse_decoded_title | base64_encode -%}
++        {%- assign customhouse_reencoded_description = customhouse_decoded_description | base64_encode -%}
++        {%- if customhouse_decoded_title != blank and customhouse_decoded_description != blank -%}
++          {%- if customhouse_reencoded_title == customhouse_encoded_title and customhouse_reencoded_description == customhouse_encoded_description -%}
++            {%- assign customhouse_seo_title = customhouse_decoded_title -%}
++            {%- assign customhouse_seo_description = customhouse_decoded_description -%}
++          {%- endif -%}
++        {%- endif -%}
++      {%- endif -%}
++    {%- endif -%}
++
++    {%- render 'meta-tags',
++      customhouse_seo_title: customhouse_seo_title,
++      customhouse_seo_description: customhouse_seo_description
++    -%}
+     {%- render 'stylesheets' -%}
+     {%- render 'fonts' -%}
+     {%- render 'scripts' -%}
+@@ -124,6 +147,10 @@
+         data-template="{{ template }}"
+       >
+-        {{ content_for_layout }}
++        {%- if customhouse_creator_product_proxy -%}
++          {{ customhouse_proxy_layout }}
++        {%- else -%}
++          {{ content_for_layout }}
++        {%- endif -%}
+       </main>
+ 
+       <footer>
+diff --git a/snippets/meta-tags.liquid b/snippets/meta-tags.liquid
+--- a/snippets/meta-tags.liquid
++++ b/snippets/meta-tags.liquid
+@@ -1,6 +1,8 @@
+ {% doc %}
+   Renders all meta tags for the page including Open Graph, Twitter Cards, and SEO tags.
+ 
+   @param {object} [product] - The product object, available on product pages for price meta tags.
++  @param {string} [customhouse_seo_title] - Optional Creator Product proxy title.
++  @param {string} [customhouse_seo_description] - Optional Creator Product proxy description.
+ {% enddoc %}
+ 
+@@ -23,6 +23,7 @@
+ 
+ {%- liquid
+-  assign seo_title = page_title | default: shop.name
++  assign seo_title = customhouse_seo_title | default: page_title | default: shop.name
++  assign seo_description = customhouse_seo_description | default: page_description
+ 
+   if request.page_type == 'page'
+     case page.handle
+@@ -45,7 +46,7 @@
+   assign og_title = seo_title
+   assign og_url = canonical_url | default: request.origin
+   assign og_type = 'website'
+-  assign og_description = page_description | default: shop.description | default: shop.name
++  assign og_description = seo_description | default: shop.description | default: shop.name
+ 
+   if request.page_type == 'product'
+     assign og_type = 'product'
+@@ -127,7 +128,11 @@
+ >
+ 
+ <title>
+-  {{ seo_title }}
++  {%- if customhouse_seo_title != blank -%}
++    {{- customhouse_seo_title | escape -}}
++  {%- else -%}
++    {{- seo_title -}}
++  {%- endif -%}
+   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+   {%- unless seo_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+@@ -138,9 +143,9 @@
+   href="{{ canonical_url }}"
+ >
+ 
+-{% if page_description %}
++{% if seo_description %}
+   <meta
+     name="description"
+-    content="{{ page_description | escape }}"
++    content="{{ seo_description | escape }}"
+   >
+ {% endif %}
