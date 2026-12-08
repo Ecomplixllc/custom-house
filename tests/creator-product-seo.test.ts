@@ -86,10 +86,12 @@ test("Creator Product Liquid SEO safely quotes special characters", () => {
     description: "Creator's <limited> design",
   });
 
-  assert.match(liquid, /assign page_title = "North \\"Studio\\" \{\{/);
-  assert.match(liquid, /assign page_description = "Creator's <limited> design"/);
-  assert.equal((liquid.match(/assign page_title/g) || []).length, 1);
-  assert.equal((liquid.match(/assign page_description/g) || []).length, 1);
+  assert.match(liquid, /assign customhouse_page_title = "North \\"Studio\\" \{\{/);
+  assert.match(liquid, /capture page_title/);
+  assert.match(liquid, /assign customhouse_page_description = "Creator's <limited> design"/);
+  assert.match(liquid, /capture page_description/);
+  assert.equal((liquid.match(/capture page_title/g) || []).length, 1);
+  assert.equal((liquid.match(/capture page_description/g) || []).length, 1);
 });
 
 test("Creator Product structured data uses real offers, currency, availability, images, and SKU", () => {
