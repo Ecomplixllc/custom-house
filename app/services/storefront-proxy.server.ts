@@ -16,7 +16,13 @@ import {
 import { formatMinorMoney } from "./money.ts";
 import { listPublicCreatorDirectory } from "./creator-discovery.server.ts";
 import { loadPublicCreatorContent } from "./creator-content.server.ts";
-import { creatorProductSeo } from "./creator-product-seo.ts";
+import {
+  creatorProductJsonLd,
+  creatorProductLiquidSeo,
+  creatorProductSeo,
+  SHOPIFY_CANONICAL_URL_TOKEN,
+  type CreatorProductSeo,
+} from "./creator-product-seo.ts";
 import {
   DEFAULT_CREATOR_TERMS_BODY,
   DEFAULT_CREATOR_TERMS_TITLE,
@@ -135,9 +141,13 @@ export function storefrontThemeContent(document: string) {
 export async function storefrontThemeResponse(
   response: Response,
   context: VerifiedProxyContext,
+  options?: { seo?: CreatorProductSeo },
 ) {
   if (!context.liquid) return response;
-  const content = storefrontThemeContent(await response.text());
+  const pageSeo = options?.seo
+    ? `${creatorProductLiquidSeo(options.seo)}\n`
+    : "";
+  const content = `${pageSeo}${storefrontThemeContent(await response.text())}`;
   return context.liquid(content, {
     status: response.status,
     headers: {
@@ -174,6 +184,15 @@ function formatMoney(amount: string, currencyCode: string) {
 
 function formatMinorAmount(amountMinor: bigint, currencyCode: string) {
   return formatMinorMoney(amountMinor, currencyCode);
+}
+
+function decimalAmountWithMinorSurcharge(amount: string, surchargeMinor: bigint) {
+  const value = Number(amount);
+  const baseMinor = BigInt(Math.round((Number.isFinite(value) ? value : 0) * 100));
+  const totalMinor = baseMinor + surchargeMinor;
+  const major = totalMinor / 100n;
+  const minor = (totalMinor % 100n).toString().padStart(2, "0");
+  return `${major}.${minor}`;
 }
 
 function methodLabel(method: string, locale: AppLocale = "sv") {
@@ -2061,6 +2080,7 @@ function productHtml(input: {
   id: string;
   title: string;
   description: string | null;
+  seo?: CreatorProductSeo;
   creatorPricingMode?: string | null;
   baseProductTitle: string;
   previewUrl: string | null;
@@ -2091,6 +2111,7 @@ function productHtml(input: {
       title: string;
       availableForSale: boolean;
       price: { amount: string; currencyCode: string };
+      sku?: string | null;
       selectedOptions: Array<{ name: string; value: string }>;
     }>;
   };
@@ -2110,12 +2131,12 @@ function productHtml(input: {
   } | null;
 }, locale: AppLocale = "sv") {
   const copy = storefrontCopy(locale);
-  const seo = creatorProductSeo({
+  const seo = input.seo || creatorProductSeo({
     title: input.title,
     description: input.description,
     creatorName: input.creator.displayName,
     baseProductTitle: input.baseProductTitle,
-  });
+  }, locale);
   const setup =
     input.creatorSetup ||
     creatorProductSetupFromRecord(
@@ -2272,6 +2293,21 @@ function productHtml(input: {
   const priceLabel = variantPriceLabel(firstAvailable);
   const previewImages = productPreviewImages(input);
   const mainPreviewImage = previewImages[0] || null;
+  const jsonLd = creatorProductJsonLd({
+    name: input.title,
+    description: seo.description,
+    imageUrls: previewImages,
+    canonicalUrl: SHOPIFY_CANONICAL_URL_TOKEN,
+    offers: variants.map((variant) => ({
+      price: decimalAmountWithMinorSurcharge(
+        variant.price.amount,
+        defaultProductionSurchargeMinor,
+      ),
+      priceCurrency: variant.price.currencyCode,
+      availableForSale: variant.availableForSale,
+      sku: variant.sku,
+    })),
+  });
   const thumbnails = previewImages.length
     ? previewImages
         .map(
@@ -2347,6 +2383,7 @@ function productHtml(input: {
         ${publicCss()}
       </head>
       <body>
+        ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ""}
         <main class="customhouse-product-page" data-customhouse>
           <section class="customhouse-product-layout">
             <div>
@@ -3188,6 +3225,12 @@ export async function handleStorefrontProxy(
             route.creatorHandle,
             context.client,
           );
+          const seo = creatorProductSeo({
+            title: product.title,
+            description: product.description,
+            creatorName: product.creator.displayName,
+            baseProductTitle: product.baseProductTitle,
+          }, locale);
           const data = {
             route: "creatorProduct",
             product: {
@@ -3239,11 +3282,13 @@ export async function handleStorefrontProxy(
           return storefrontThemeResponse(
             productHtml({
               ...product,
+              seo,
               relatedProducts: related.products
                 .filter((item) => item.id !== product.id)
                 .slice(0, 12),
             }, locale),
             context,
+            { seo },
           );
         }
       case "creatorProductCart":

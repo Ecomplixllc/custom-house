@@ -166,6 +166,35 @@ test("Shopify Liquid response keeps the published theme layout enabled", async (
   assert.doesNotMatch(liquidBody, /<!doctype|<html|<body|<main/i);
 });
 
+test("Shopify Liquid response assigns Creator Product SEO before the theme layout renders", async () => {
+  let liquidBody = "";
+  await storefrontThemeResponse(
+    new Response(
+      "<!doctype html><html><head><title>Discarded shell title</title></head><body><main data-customhouse>Product</main></body></html>",
+    ),
+    {
+      shop: "example.myshopify.com",
+      customerId: null,
+      liquid(body) {
+        liquidBody = body;
+        return new Response(body);
+      },
+    },
+    {
+      seo: {
+        title: "Mountain Hoodie – Maya | Custom House",
+        description: "A warm creator hoodie.",
+      },
+    },
+  );
+
+  assert.match(liquidBody, /^\{%- assign page_title =/);
+  assert.match(liquidBody, /assign page_description =/);
+  assert.doesNotMatch(liquidBody, /Discarded shell title/);
+  assert.equal((liquidBody.match(/assign page_title/g) || []).length, 1);
+  assert.equal((liquidBody.match(/assign page_description/g) || []).length, 1);
+});
+
 test("public collection share targets encode the canonical collection URL", () => {
   const collectionUrl =
     "https://customhouse.se/apps/customhouse/creators/jane-smith?ref=creator&campaign=launch";
@@ -261,6 +290,12 @@ test("public Creator product page emits generated SEO title and meta description
   assert.match(
     source,
     /<meta name="description" content="\$\{escapeHtml\(seo\.description\)\}">/,
+  );
+  assert.match(source, /creatorProductJsonLd\(\{/);
+  assert.match(source, /description: seo\.description/);
+  assert.match(
+    source,
+    /<script type="application\/ld\+json">\$\{jsonLd\}<\/script>/,
   );
 });
 

@@ -246,6 +246,13 @@ export function nativeCreatorProductMetafields(input: {
   });
   metafields.push({
     ownerId: input.productId,
+    namespace: "seo",
+    key: "hidden",
+    type: "number_integer",
+    value: "1",
+  });
+  metafields.push({
+    ownerId: input.productId,
     namespace: "customhouse",
     key: "creator_design_metadata",
     type: "json",
