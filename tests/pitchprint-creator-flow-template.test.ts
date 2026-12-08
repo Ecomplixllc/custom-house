@@ -86,3 +86,24 @@ test("mobile public checkout makes required confirmations difficult to miss", ()
     /continueButton\.disabled = productionBlocked \|\| \(state\.active \? !enabled : false\);/,
   );
 });
+
+test("selected text exposes a native delete action at the end of its context toolbar", () => {
+  assert.match(
+    template,
+    /<button(?=[^>]*rv-if="model\.context\.buttons\.remove")(?=[^>]*class="btn ch-text-delete-control")(?=[^>]*data-cmd="delete")[^>]*><i class="icon-trash-2"><\/i><\/button>/,
+  );
+  assert.match(
+    template,
+    /ch-context-text-mode > [^{\r\n]*:not\(\.ch-text-delete-control\) \{/,
+  );
+  assert.match(
+    template,
+    /ch-context-text-mode > \.ch-text-delete-control \{[^}]*display: inline-flex !important;[^}]*order: 8 !important;[^}]*position: sticky !important;[^}]*right: 0/,
+  );
+
+  const transformControl = template.indexOf('data-cmd="transform"');
+  const textDeleteControl = template.indexOf('class="btn ch-text-delete-control"');
+  const groupControl = template.indexOf('data-cmd="group"', transformControl);
+  assert.ok(transformControl >= 0 && textDeleteControl > transformControl);
+  assert.ok(groupControl > textDeleteControl);
+});
