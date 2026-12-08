@@ -190,9 +190,19 @@ test("Shopify Liquid response assigns Creator Product SEO before the theme layou
 
   assert.match(liquidBody, /^\{%- assign page_title =/);
   assert.match(liquidBody, /assign page_description =/);
+  assert.match(liquidBody, /\{% capture content_for_layout %\}/);
+  assert.match(liquidBody, /\{% endcapture %\}$/);
   assert.doesNotMatch(liquidBody, /Discarded shell title/);
   assert.equal((liquidBody.match(/assign page_title/g) || []).length, 1);
   assert.equal((liquidBody.match(/assign page_description/g) || []).length, 1);
+  assert.ok(
+    liquidBody.indexOf("assign page_description") <
+      liquidBody.indexOf("capture content_for_layout"),
+  );
+  assert.ok(
+    liquidBody.indexOf("capture content_for_layout") <
+      liquidBody.indexOf("<div data-customhouse>"),
+  );
 });
 
 test("public collection share targets encode the canonical collection URL", () => {
