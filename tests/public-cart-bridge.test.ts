@@ -676,6 +676,85 @@ test("new public design saves first, then adds real PitchPrint identity to cart"
   assert.equal(harness.location.href, "/cart");
 });
 
+test("starting over invalidates the prior saved project before cart handoff", async () => {
+  const harness = bridgeHarness();
+  harness.emitClient("project-saved", {
+    projectId: "project_before_start_over",
+    designId: "design_before_start_over",
+    source: { projectId: "project_before_start_over", designId: "design_before_start_over" },
+  });
+  await harness.flush();
+  harness.requests.length = 0;
+  harness.clickClearDesign();
+
+  harness.dispatchMessage({
+    origin: "https://pitchprint.io",
+    source: { postMessage() {} },
+    data: {
+      type: "CUSTOMHOUSE_PP_CART_READY",
+      payload: {
+        projectId: "project_before_start_over",
+        designId: "design_before_start_over",
+        productionMethod: "DTG",
+        placementCount: 1,
+        totalQuantity: 1,
+        legalConfirmations: { rightsAccepted: true, termsAccepted: true },
+        artworkSource: { pages: [{ name: "Front", objects: [{ type: "image" }] }] },
+        variantSelections: [{ variantId: "101", color: "Green", size: "M", quantity: 1 }],
+      },
+    },
+  });
+  await harness.flush();
+
+  assert.deepEqual(JSON.parse(JSON.stringify(harness.clientFires.at(-1))), {
+    eventName: "start-save",
+    data: {},
+  });
+  assert.equal(harness.requests.length, 0);
+
+  harness.emitClient("project-saved", {
+    projectId: "project_after_start_over",
+    designId: "design_after_start_over",
+    source: { projectId: "project_after_start_over", designId: "design_after_start_over" },
+  });
+  await harness.flush();
+
+  assert.equal(harness.requests[0]?.payload.pitchprintProjectId, "project_after_start_over");
+  assert.equal(harness.requests[0]?.payload.pitchprintDesignId, "design_after_start_over");
+});
+
+test("cart handoff prefers the latest project-saved identity over stale cart payload IDs", async () => {
+  const harness = bridgeHarness();
+  harness.emitClient("project-saved", {
+    projectId: "project_latest_save",
+    designId: "design_latest_save",
+    source: { projectId: "project_latest_save", designId: "design_latest_save" },
+  });
+  await harness.flush();
+
+  harness.dispatchMessage({
+    origin: "https://pitchprint.io",
+    source: { postMessage() {} },
+    data: {
+      type: "CUSTOMHOUSE_PP_CART_READY",
+      payload: {
+        projectId: "project_stale_cart_event",
+        designId: "design_stale_cart_event",
+        productionMethod: "DTG",
+        placementCount: 1,
+        totalQuantity: 1,
+        legalConfirmations: { rightsAccepted: true, termsAccepted: true },
+        artworkSource: { pages: [{ name: "Front", objects: [{ type: "image" }] }] },
+        variantSelections: [{ variantId: "101", color: "Green", size: "M", quantity: 1 }],
+      },
+    },
+  });
+  await harness.flush();
+
+  assert.equal(harness.requests[1]?.payload.pitchprintProjectId, "project_latest_save");
+  assert.equal(harness.requests[1]?.payload.pitchprintDesignId, "design_latest_save");
+});
+
 test("public cart artwork summary includes only the claimed designed placements", async () => {
   const harness = bridgeHarness();
   const source = {
