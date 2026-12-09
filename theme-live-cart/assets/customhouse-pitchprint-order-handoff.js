@@ -11,16 +11,19 @@
     loggedRevision: '',
     lastSaved: null,
     projectRevision: 0,
+    invalidatedProjectIds: new Set(),
     needsFreshSave: false,
     pendingPublicCart: null,
     customerResumeReady: false,
     customerResumeOpened: false,
     publicSaveInFlight: false,
+    projectSaveTimeoutId: null,
     inFlight: false,
     handledProjects: new Set(),
   };
 
   if (!(state.handledProjects instanceof Set)) state.handledProjects = new Set();
+  if (!(state.invalidatedProjectIds instanceof Set)) state.invalidatedProjectIds = new Set();
   if (!('pendingPublicCart' in state)) state.pendingPublicCart = null;
   if (!('publicSaveInFlight' in state)) state.publicSaveInFlight = false;
   if (!Number.isSafeInteger(state.projectRevision)) state.projectRevision = 0;
@@ -133,6 +136,15 @@
     return locale === 'sv' || locale.startsWith('sv-') || locale.startsWith('sv_')
       ? 'Det gick inte att lägga till din anpassade produkt i varukorgen. Försök igen.'
       : 'Unable to add this customization to your cart. Please try again.';
+  };
+
+  const projectSaveFailureMessage = () => {
+    const locale = String(
+      document.documentElement?.lang || window.Shopify?.locale || '',
+    ).trim().toLowerCase();
+    return locale === 'sv' || locale.startsWith('sv-') || locale.startsWith('sv_')
+      ? 'Din design kunde inte sparas. Försök igen innan du lägger produkten i varukorgen.'
+      : 'Your design could not be saved. Please try again before adding the product to your cart.';
   };
 
   const validUrl = (value) => {
@@ -973,6 +985,10 @@
 
   const failPendingPublicSave = (stage, message) => {
     const pending = state.pendingPublicCart;
+    if (state.projectSaveTimeoutId !== null) {
+      window.clearTimeout(state.projectSaveTimeoutId);
+      state.projectSaveTimeoutId = null;
+    }
     state.pendingPublicCart = null;
     state.publicSaveInFlight = false;
     if (pending) sendCartFailureAcknowledgement(pending.acknowledgement, stage, message);
@@ -983,8 +999,13 @@
   const requestPendingPublicSave = () => {
     const client = window.ppclient;
     if (!client || typeof client.fire !== 'function') return false;
+    if (state.projectSaveTimeoutId !== null) window.clearTimeout(state.projectSaveTimeoutId);
     state.publicSaveInFlight = true;
     client.fire('start-save', {});
+    state.projectSaveTimeoutId = window.setTimeout(() => {
+      if (!state.pendingPublicCart || !state.publicSaveInFlight) return;
+      failPendingPublicSave('PUBLIC_PROJECT_SAVE_TIMEOUT', projectSaveFailureMessage());
+    }, 30000);
     log('PUBLIC_PROJECT_SAVE_REQUESTED', { PUBLIC_PROJECT_SAVE_REQUESTED: true });
     return true;
   };
@@ -1151,9 +1172,17 @@
       sendCartFailureAcknowledgement(
         acknowledgement,
         safeCode,
-        cartFailureMessage()
+        /^PITCHPRINT_(?:PROJECT|NOT_CONFIGURED)/.test(safeCode)
+          ? projectSaveFailureMessage()
+          : cartFailureMessage()
       );
-      setStatus(root, cartFailureMessage(), true);
+      setStatus(
+        root,
+        /^PITCHPRINT_(?:PROJECT|NOT_CONFIGURED)/.test(safeCode)
+          ? projectSaveFailureMessage()
+          : cartFailureMessage(),
+        true,
+      );
       return;
     }
 
@@ -1188,6 +1217,10 @@
       setStatus(state.snapshot?.root, 'We could not receive your saved design. Please try submitting it again.', true);
       return;
     }
+    if (state.invalidatedProjectIds.has(projectId)) {
+      warn('Ignored a saved-project callback for an invalidated design');
+      return;
+    }
     state.lastSaved = { projectId, value, source, revision: state.projectRevision };
     state.needsFreshSave = false;
 
@@ -1215,11 +1248,15 @@
     if (!projectId || !designId) {
       failPendingPublicSave(
         'PUBLIC_PROJECT_IDENTITY_MISSING',
-        'PitchPrint saved the artwork but did not return its project identity. Please try again.'
+        projectSaveFailureMessage()
       );
       return;
     }
 
+    if (state.projectSaveTimeoutId !== null) {
+      window.clearTimeout(state.projectSaveTimeoutId);
+      state.projectSaveTimeoutId = null;
+    }
     state.pendingPublicCart = null;
     state.publicSaveInFlight = false;
     const mergedSource = {
@@ -1257,7 +1294,7 @@
     if (!state.pendingPublicCart) return;
     failPendingPublicSave(
       'PUBLIC_PROJECT_SAVE_FAILED',
-      'PitchPrint could not save this design. Please try again.'
+      projectSaveFailureMessage()
     );
   }
 
@@ -1411,7 +1448,11 @@
     const clearButton = target?.closest?.('#pp_clear_design_btn');
     if (clearButton) {
       const previousSavedProjectId = String(state.lastSaved?.projectId || '');
+      const productId = numericId(getRootProductId(document.querySelector(rootSelector)));
+      const nativeSavedProjectId = productId ? currentNativeSavedProjectId(productId) : '';
       state.projectRevision += 1;
+      if (previousSavedProjectId) state.invalidatedProjectIds.add(previousSavedProjectId);
+      if (nativeSavedProjectId) state.invalidatedProjectIds.add(nativeSavedProjectId);
       state.lastSaved = null;
       state.needsFreshSave = true;
       if (state.pendingPublicCart) {
@@ -1420,9 +1461,7 @@
           'Your design changed. Please add it to the cart again.'
         );
       }
-      const root = document.querySelector(rootSelector);
-      const productId = numericId(getRootProductId(root));
-      const projectId = currentNativeSavedProjectId(productId) || previousSavedProjectId;
+      const projectId = nativeSavedProjectId || previousSavedProjectId;
       if (productId && projectId) {
         sessionStore()?.setItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`, projectId);
         sessionStore()?.removeItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`);

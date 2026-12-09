@@ -132,9 +132,11 @@ type BridgeHarness = {
   acknowledgements: Array<Record<string, unknown>>;
   clientFires: Array<{ eventName: string; data: Record<string, unknown> }>;
   location: { href: string; origin: string };
+  status: { textContent: string; hidden: boolean };
   sessionStorage: Map<string, string>;
   localStorage: Map<string, string>;
   showAppCalls: number;
+  fireSaveTimeout(): void;
   clickClearDesign(): void;
   logs: Array<{ level: string; message: string; detail?: unknown }>;
 };
@@ -147,6 +149,7 @@ type BridgeOptions = {
   };
   sessionSeed?: Record<string, string>;
   localSeed?: Record<string, string>;
+  locale?: string;
 };
 
 function bridgeHarness(
@@ -160,6 +163,8 @@ function bridgeHarness(
   const acknowledgements: Array<Record<string, unknown>> = [];
   const clientFires: Array<{ eventName: string; data: Record<string, unknown> }> = [];
   const clientListeners = new Map<string, Array<(event: Record<string, unknown>) => void>>();
+  const timers = new Map<number, () => void>();
+  let nextTimerId = 1;
   const logs: Array<{ level: string; message: string; detail?: unknown }> = [];
   let showAppCalls = 0;
   const sessionStorage = new Map(Object.entries(options.sessionSeed || {}));
@@ -241,6 +246,11 @@ function bridgeHarness(
     href: options.locationHref || "https://customhouse.se/products/t-shirt",
     origin: "https://customhouse.se",
   };
+  const setTimer = (callback: () => void) => {
+    const timerId = nextTimerId++;
+    timers.set(timerId, callback);
+    return timerId;
+  };
 
   class FakeXmlHttpRequest {
     status = 0;
@@ -292,10 +302,12 @@ function bridgeHarness(
     __customHousePitchPrintOrderHandoffState?: { snapshot: unknown };
   } = {
     location,
+    setTimeout: setTimer,
+    clearTimeout(timerId: number) { timers.delete(timerId); },
     sessionStorage: storage(sessionStorage),
     localStorage: storage(localStorage),
     history: { replaceState() {} },
-    Shopify: { routes: { root: "/" } },
+    Shopify: { routes: { root: "/" }, locale: options.locale || "" },
     ppclient: {
       vars: { designId: "base_design_123", projectId: "" },
       showApp() { showAppCalls += 1; },
@@ -311,6 +323,7 @@ function bridgeHarness(
     },
   };
   const documentObject = {
+    documentElement: { lang: options.locale || "" },
     querySelector(selector: string) {
       return selector === '[data-customhouse-pitchprint-required="true"]' ? root : null;
     },
@@ -385,9 +398,17 @@ function bridgeHarness(
     acknowledgements,
     clientFires,
     location,
+    status,
     sessionStorage,
     localStorage,
     get showAppCalls() { return showAppCalls; },
+    fireSaveTimeout() {
+      const entry = timers.entries().next().value as [number, () => void] | undefined;
+      if (!entry) return;
+      const [timerId, callback] = entry;
+      timers.delete(timerId);
+      callback();
+    },
     clickClearDesign() {
       for (const listener of documentListeners.get("click") || []) {
         listener({ target: new FakeElement() });
@@ -676,6 +697,64 @@ test("new public design saves first, then adds real PitchPrint identity to cart"
   assert.equal(harness.location.href, "/cart");
 });
 
+test("failed or timed out PitchPrint save blocks cart and keeps retry available", async () => {
+  const harness = bridgeHarness(undefined, undefined, { locale: "sv-SE" });
+  const cartReady = () => harness.dispatchMessage({
+    origin: "https://pitchprint.io",
+    source: { postMessage() {} },
+    data: {
+      type: "CUSTOMHOUSE_PP_CART_READY",
+      payload: {
+        projectId: "__CUSTOMHOUSE_PUBLIC_SAVE_PENDING__",
+        designId: "base_design_123",
+        productionMethod: "DTF",
+        placementCount: 1,
+        totalQuantity: 1,
+        copyrightConfirmed: true,
+        nonReturnConfirmed: true,
+        artworkSummary: {
+          hasText: true,
+          hasImage: false,
+          printableObjectCount: 1,
+          objectTypes: ["text"],
+        },
+        variantSelections: [
+          { variantId: "101", color: "Green", size: "M", quantity: 1 },
+        ],
+      },
+    },
+  });
+
+  cartReady();
+  harness.emitClient("save-failed", {});
+  await harness.flush();
+  assert.equal(harness.requests.length, 0);
+  assert.equal(
+    harness.status.textContent,
+    "Din design kunde inte sparas. Försök igen innan du lägger produkten i varukorgen.",
+  );
+
+  cartReady();
+  harness.fireSaveTimeout();
+  await harness.flush();
+  assert.equal(harness.requests.length, 0);
+  assert.equal(
+    harness.status.textContent,
+    "Din design kunde inte sparas. Försök igen innan du lägger produkten i varukorgen.",
+  );
+
+  cartReady();
+  harness.emitClient("project-saved", {
+    projectId: "project_retry_123",
+    designId: "design_retry_123",
+    source: { projectId: "project_retry_123", designId: "design_retry_123" },
+  });
+  await harness.flush();
+  assert.equal(harness.requests.filter(({ url }) => url.includes("public-production-cart")).length, 1);
+  assert.equal(harness.requests.filter(({ url }) => url.includes("cart/add.js")).length, 1);
+  assert.equal(harness.location.href, "/cart");
+});
+
 test("starting over invalidates the prior saved project before cart handoff", async () => {
   const harness = bridgeHarness();
   harness.emitClient("project-saved", {
@@ -686,6 +765,11 @@ test("starting over invalidates the prior saved project before cart handoff", as
   await harness.flush();
   harness.requests.length = 0;
   harness.clickClearDesign();
+  harness.emitClient("project-saved", {
+    projectId: "project_before_start_over",
+    designId: "design_before_start_over",
+    source: { projectId: "project_before_start_over", designId: "design_before_start_over" },
+  });
 
   harness.dispatchMessage({
     origin: "https://pitchprint.io",

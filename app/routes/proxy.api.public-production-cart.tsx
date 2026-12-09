@@ -4,6 +4,7 @@ import {
   preparePublicProductionCart,
   type PublicProductionCartInput,
 } from "../services/production-method-cart.server";
+import { verifyPitchPrintProjectSource } from "../services/pitchprint-project-fetch.server";
 import {
   apiData,
   apiError,
@@ -16,9 +17,14 @@ export async function action({ request }: ActionFunctionArgs) {
   try {
     const context = await proxyContext(request, false);
     enforceRateLimit(`${context.shop}:public-production-cart`);
+    const input = (await jsonBody(request)) as PublicProductionCartInput;
+    await verifyPitchPrintProjectSource(
+      input.pitchprintProjectId,
+      input.pitchprintDesignId,
+    );
     const cart = await preparePublicProductionCart(
       context.shop,
-      (await jsonBody(request)) as PublicProductionCartInput,
+      input,
       context.client,
     );
     return apiData({

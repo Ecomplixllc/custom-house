@@ -126,7 +126,7 @@ function createCreatorProductDraft(
 function prepareCreatorProductCart(
   ...args: Parameters<typeof prepareCreatorProductCartService>
 ) {
-  const [shopKey, input, client, cloner, database] = args;
+  const [shopKey, input, client, cloner, database, verifySource] = args;
   return prepareCreatorProductCartService(
     shopKey,
     {
@@ -137,6 +137,7 @@ function prepareCreatorProductCart(
     client,
     cloner,
     database,
+    verifySource || (async (projectId, designId) => ({ projectId, designId })),
   );
 }
 const baseProduct = {
@@ -4372,6 +4373,7 @@ test("baked native Creator purchase adds the published variant without a fee lin
       return "pp_native_order";
     },
     database,
+    async (projectId, designId) => ({ projectId, designId }),
   );
 
   assert.equal(cart.items[0].id, "6001");
@@ -5027,6 +5029,49 @@ test("creator buy-only production fee quantity uses saved designed placement cou
   assert.equal(cart.items[1].quantity, 12);
   assert.equal(feeProperties._designed_placement_count, "3");
   assert.equal("Designed placements" in feeProperties, false);
+});
+
+test("Creator cart refuses a project whose original PitchPrint source is unavailable", async () => {
+  const db = fakeDb();
+  const draft = await createCreatorProductDraft(
+    shop,
+    "gid://shopify/Customer/1",
+    { shopifyProductId: baseProduct.id },
+    fakeClient(),
+    db,
+  );
+  draft.id = "cmcreatorproduct00000021";
+  draft.status = "PUBLISHED";
+  draft.pitchprintProjectId = "pp_preview_only";
+  draft.designVariantSelectionsJson = creatorSetupJson("White", "DTF", 1);
+  let cloneCalls = 0;
+
+  await assert.rejects(
+    () =>
+      prepareCreatorProductCart(
+        shop,
+        {
+          creatorHandle: "creator-a",
+          creatorProductId: draft.id,
+          selectedVariantId: "gid://shopify/ProductVariant/2001",
+        },
+        fakePublicProductClient(),
+        async () => {
+          cloneCalls += 1;
+          return "pp_order_clone";
+        },
+        db,
+        async () => {
+          throw new DomainError(
+            "PITCHPRINT_PROJECT_UNAVAILABLE",
+            "Saved design unavailable.",
+            409,
+          );
+        },
+      ),
+    (error) => error instanceof DomainError && error.code === "PITCHPRINT_PROJECT_UNAVAILABLE",
+  );
+  assert.equal(cloneCalls, 0);
 });
 
 test("Embroidery cart uses the saved subtype price and retains canonical production metadata", async () => {
