@@ -4648,7 +4648,8 @@ test("cart prep validates variant ownership and locks creator artwork", async ()
   assert.equal(cart.items[1].id, "9002");
   assert.equal(cart.items[1].quantity, 2);
   assert.equal(feeProperties._customhouse_production_fee, "true");
-  assert.equal(feeProperties._pitchprint, "pp_order_clone");
+  assert.equal(feeProperties._customhouse_parent_project_id, "pp_order_clone");
+  assert.equal("_pitchprint" in feeProperties, false);
   assert.equal(feeProperties._customhouse_fee_key, cart.properties._customhouse_fee_key);
   assert.equal(feeProperties._creator_product_id, draft.id);
   assert.equal(typeof cart.properties._customhouse_attribution, "string");

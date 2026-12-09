@@ -10,6 +10,8 @@
     acknowledgedRevision: '',
     loggedRevision: '',
     lastSaved: null,
+    projectRevision: 0,
+    needsFreshSave: false,
     pendingPublicCart: null,
     customerResumeReady: false,
     customerResumeOpened: false,
@@ -21,6 +23,8 @@
   if (!(state.handledProjects instanceof Set)) state.handledProjects = new Set();
   if (!('pendingPublicCart' in state)) state.pendingPublicCart = null;
   if (!('publicSaveInFlight' in state)) state.publicSaveInFlight = false;
+  if (!Number.isSafeInteger(state.projectRevision)) state.projectRevision = 0;
+  if (!('needsFreshSave' in state)) state.needsFreshSave = false;
   if (state.initialized) return;
   state.initialized = true;
 
@@ -1184,7 +1188,8 @@
       setStatus(state.snapshot?.root, 'We could not receive your saved design. Please try submitting it again.', true);
       return;
     }
-    state.lastSaved = { projectId, value, source };
+    state.lastSaved = { projectId, value, source, revision: state.projectRevision };
+    state.needsFreshSave = false;
 
     const pending = state.pendingPublicCart;
     if (!pending) {
@@ -1261,15 +1266,21 @@
     log('PUBLIC_CART_BRIDGE_RECEIVED', { PUBLIC_CART_BRIDGE_RECEIVED: true });
     const message = event?.detail ?? event?.data ?? event ?? {};
     const payload = message?.payload ?? message?.value ?? message?.data ?? message ?? {};
-    const savedValue = state.lastSaved?.value || {};
+    const currentSave = state.lastSaved?.revision === state.projectRevision && !state.needsFreshSave
+      ? state.lastSaved
+      : null;
+    const savedValue = currentSave?.value || {};
     const value = { ...savedValue, ...payload };
-    const source = value?.source ?? state.lastSaved?.source ?? {};
+    const source = {
+      ...(value?.source || {}),
+      ...(currentSave?.source || {}),
+    };
     const projectId = String(
+      currentSave?.projectId ||
       value?.projectId ||
       value?.pitchprintProjectId ||
       source?.projectId ||
       source?.pitchprintProjectId ||
-      state.lastSaved?.projectId ||
       ''
     ).trim();
 
@@ -1278,15 +1289,20 @@
       setStatus(state.snapshot?.root, 'Please customize this product again before adding it to the cart.', true);
       return;
     }
-    if (!projectId) {
-      warn('Missing project ID');
-      setStatus(state.snapshot?.root, 'We could not receive your saved design. Please try submitting it again.', true);
-      return;
-    }
     const designId = String(
+      currentSave?.value?.designId || currentSave?.value?.pitchprintDesignId ||
+      currentSave?.source?.designId || currentSave?.source?.pitchprintDesignId ||
       value?.designId || value?.pitchprintDesignId || source?.designId || source?.pitchprintDesignId || ''
     ).trim();
-    if (isPendingPublicIdentity(projectId) || isPendingPublicIdentity(designId)) {
+    value.projectId = projectId;
+    value.pitchprintProjectId = projectId;
+    value.designId = designId;
+    value.pitchprintDesignId = designId;
+    value.source = source;
+    if (
+      state.needsFreshSave || !projectId || !designId ||
+      isPendingPublicIdentity(projectId) || isPendingPublicIdentity(designId)
+    ) {
       if (state.pendingPublicCart || state.publicSaveInFlight) return;
       state.pendingPublicCart = {
         value,
@@ -1394,9 +1410,19 @@
     const target = event.target instanceof Element ? event.target : null;
     const clearButton = target?.closest?.('#pp_clear_design_btn');
     if (clearButton) {
+      const previousSavedProjectId = String(state.lastSaved?.projectId || '');
+      state.projectRevision += 1;
+      state.lastSaved = null;
+      state.needsFreshSave = true;
+      if (state.pendingPublicCart) {
+        failPendingPublicSave(
+          'PUBLIC_PROJECT_CHANGED',
+          'Your design changed. Please add it to the cart again.'
+        );
+      }
       const root = document.querySelector(rootSelector);
       const productId = numericId(getRootProductId(root));
-      const projectId = currentNativeSavedProjectId(productId) || String(state.lastSaved?.projectId || '');
+      const projectId = currentNativeSavedProjectId(productId) || previousSavedProjectId;
       if (productId && projectId) {
         sessionStore()?.setItem(`${CUSTOMER_SUPPRESSED_PREFIX}${productId}`, projectId);
         sessionStore()?.removeItem(`${CUSTOMER_RESTORED_PREFIX}${productId}`);
@@ -1409,6 +1435,9 @@
     const root = target?.closest(triggerSelector)?.closest?.(rootSelector);
     if (!root) return;
 
+    state.projectRevision += 1;
+    state.lastSaved = null;
+    state.needsFreshSave = true;
     state.configTargets.clear();
     void loadCanonicalMethods(true);
     captureSnapshotFromRoot(root, 'Variant snapshot', true);
