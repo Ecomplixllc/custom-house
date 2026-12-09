@@ -42,7 +42,10 @@ import {
   type EmbroiderySubtype,
 } from "./production-method-pricing.server.ts";
 import { classifyPitchPrintProjectSource } from "./pitchprint-project-metadata.ts";
-import { fetchPitchPrintProjectSource } from "./pitchprint-project-fetch.server.ts";
+import {
+  fetchPitchPrintProjectSource,
+  verifyPitchPrintProjectSource,
+} from "./pitchprint-project-fetch.server.ts";
 import { creatorProductSeo } from "./creator-product-seo.ts";
 import {
   canonicalVariantIdentity,
@@ -53,6 +56,11 @@ import {
   normalizeCreatorContentBoolean,
   normalizeCreatorContentTags,
 } from "./creator-content-metadata.ts";
+
+type PitchPrintProjectSourceVerifier = (
+  projectId: string,
+  designId: string,
+) => Promise<{ projectId: string; designId: string }>;
 
 export type CreatorProductRecord = {
   id: string;
@@ -1513,10 +1521,19 @@ function numericVariantId(variantGid: string) {
 }
 async function preparePitchPrintOrderProject(
   masterProjectId: string,
+  designId: string,
   cloner: PitchPrintProjectCloner,
+  verifySource: PitchPrintProjectSourceVerifier,
 ) {
+  await verifySource(masterProjectId, designId);
   try {
-    return await cloner(masterProjectId);
+    const orderProjectId = await cloner(masterProjectId);
+    try {
+      await verifySource(orderProjectId, designId);
+      return orderProjectId;
+    } catch {
+      return masterProjectId;
+    }
   } catch (error) {
     if (
       error instanceof DomainError &&
@@ -1532,6 +1549,15 @@ async function preparePitchPrintOrderProject(
     }
     throw error;
   }
+}
+
+async function verifyCreatorCartPitchPrintProject(
+  projectId: string,
+  designId: string,
+) {
+  return verifyPitchPrintProjectSource(projectId, designId, fetch, {
+    timeoutMs: 3000,
+  });
 }
 
 async function verifyNativeVariant(
@@ -3490,6 +3516,7 @@ export async function prepareCreatorProductCart(
   client: ShopifyGraphqlClient,
   cloner: PitchPrintProjectCloner = clonePitchPrintProject,
   database: CreatorProductDb = db,
+  verifySource: PitchPrintProjectSourceVerifier = verifyCreatorCartPitchPrintProject,
 ): Promise<PreparedCreatorProductCart> {
   const creatorHandle =
     typeof input.publicHandle === "string"
@@ -3625,6 +3652,7 @@ export async function prepareCreatorProductCart(
       client,
       cloner,
       database,
+      verifySource,
     );
   }
   let pricing = await getProductionPricing(
@@ -3712,7 +3740,9 @@ export async function prepareCreatorProductCart(
   }
   const orderProjectId = await preparePitchPrintOrderProject(
     product.pitchprintProjectId,
+    product.pitchprintDesignId || "",
     cloner,
+    verifySource,
   );
   const previewUrl = creatorCartPreviewUrl(product);
   let attribution: string;
@@ -3824,6 +3854,7 @@ export async function prepareNativeCreatorProductCart(
   client: ShopifyGraphqlClient,
   cloner: PitchPrintProjectCloner = clonePitchPrintProject,
   database: CreatorProductDb = db,
+  verifySource: PitchPrintProjectSourceVerifier = verifyCreatorCartPitchPrintProject,
 ): Promise<PreparedCreatorProductCart> {
   const shopifyProductId = cleanProductGidOrNumeric(input.shopifyProductId);
   const selectedVariantId = cleanVariantGidOrNumeric(input.selectedVariantId);
@@ -3894,7 +3925,9 @@ export async function prepareNativeCreatorProductCart(
       : null;
     const orderProjectId = await preparePitchPrintOrderProject(
       product.pitchprintProjectId,
+      product.pitchprintDesignId || "",
       cloner,
+      verifySource,
     );
     const feeKey = [
       "ch-creator-baked",
