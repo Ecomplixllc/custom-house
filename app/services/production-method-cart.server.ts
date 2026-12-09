@@ -522,7 +522,6 @@ export async function preparePublicProductionCart(
             _customhouse_parent_product_id: productId,
             _customhouse_parent_project_id: pitchprintProjectId,
             _customhouse_fee_key: feeKey,
-            _pitchprint: pitchprintProjectId,
             _production_method: productionMethod,
             _designed_placement_count: String(placementCount),
             ...(embroiderySubtype ? { _embroidery_subtype: embroiderySubtype } : {}),

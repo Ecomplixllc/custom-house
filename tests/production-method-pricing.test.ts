@@ -1471,8 +1471,16 @@ test("trusted cart prep ignores browser price tampering", async () => {
   assert.equal(cart.totals.productionSurchargeMinor, 5500n);
   assert.equal(cart.totals.totalMinor, 15500n);
   assert.equal(cart.items[0]?.id, "1");
+  const productProperties = cart.items[0]?.properties as Record<string, string>;
+  assert.equal(productProperties._pitchprint, "pp_123");
   assert.equal(cart.items[1]?.id, "9004");
   assert.equal(cart.items[1]?.quantity, 1);
+  const feeProperties = cart.items[1]?.properties as Record<string, string>;
+  assert.equal(feeProperties._customhouse_production_fee, "true");
+  assert.equal(feeProperties._customhouse_parent_project_id, "pp_123");
+  assert.equal(feeProperties._customhouse_fee_key, productProperties._customhouse_fee_key);
+  assert.equal(feeProperties._production_method, "EMBROIDERY");
+  assert.equal("_pitchprint" in feeProperties, false);
 });
 
 test("public production cart response payload is JSON serializable", async () => {
