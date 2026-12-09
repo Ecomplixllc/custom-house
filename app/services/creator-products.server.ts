@@ -3773,7 +3773,6 @@ export async function prepareCreatorProductCart(
             _customhouse_parent_product_id: product.shopifyProductId,
             _customhouse_parent_project_id: orderProjectId,
             _customhouse_fee_key: feeKey,
-            _pitchprint: orderProjectId,
             _production_method: productionMethod,
             _fixed_color: setup.fixedColor,
             _designed_placement_count: String(setup.placementCount),

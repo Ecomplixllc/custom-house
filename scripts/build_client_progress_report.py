@@ -7,6 +7,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "client" / "Custom_House_Project_Progress_Report_2026-07-23.docx"
 
